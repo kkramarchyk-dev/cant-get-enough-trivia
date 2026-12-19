@@ -1,0 +1,119 @@
+// Live question sources, used in the browser.
+import { normalizeOTDB, otdQuestion, birthQuestion, makeQ, shuffle, hashStr } from './shared.js';
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function getJSON(url, timeout = 10000) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeout);
+  try {
+    const r = await fetch(url, { signal: ctl.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+// ---------- Open Trivia Database (opentdb.com): free, no key, ~5k questions ----------
+// It allows one request per 5 seconds per device, and a "session token" that stops
+// it from repeating questions this device has already seen.
+const OTDB = 'https://opentdb.com';
+let lastOTDB = 0;
+async function otdbToken(reset = false) {
+  let t = localStorage.getItem('otdbToken');
+  if (t && reset) {
+    try { await getJSON(`${OTDB}/api_token.php?command=reset&token=${t}`); return t; } catch { t = null; }
+  }
+  if (!t) {
+    const r = await getJSON(`${OTDB}/api_token.php?command=request`);
+    t = r.token; localStorage.setItem('otdbToken', t);
+  }
+  return t;
+}
+export async function fetchOTDB(catIds, amount = 10) {
+  const cat = catIds && catIds.length ? catIds[Math.floor(Math.random() * catIds.length)] : null;
+  let token = await otdbToken().catch(() => null);
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const wait = lastOTDB + 5200 - Date.now();
+    if (wait > 0) await sleep(wait);
+    lastOTDB = Date.now();
+    const url = `${OTDB}/api.php?amount=${amount}&type=multiple&encode=url3986`
+      + (cat ? `&category=${cat}` : '') + (token ? `&token=${token}` : '');
+    const r = await getJSON(url);
+    switch (r.response_code) {
+      case 0: return normalizeOTDB(r.results);
+      case 1: amount = Math.max(1, Math.floor(amount / 2)); break; // not enough left: ask for fewer
+      case 3: localStorage.removeItem('otdbToken'); token = await otdbToken().catch(() => null); break;
+      case 4: token = await otdbToken(true).catch(() => null); break; // seen everything: start over
+      case 5: break; // rate limited: loop waits and retries
+      default: throw new Error('Open Trivia DB error ' + r.response_code);
+    }
+  }
+  throw new Error('Open Trivia DB unavailable');
+}
+
+// ---------- Wikipedia "On this day" ----------
+const otdCache = new Map();
+export async function fetchOnThisDay(dateKey) {
+  const [, m, d] = dateKey.split('-');
+  const key = `${m}/${d}`;
+  if (!otdCache.has(key)) {
+    otdCache.set(key, getJSON(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/all/${key}`)
+      .then(j => ({
+        events: [...(j.selected || []), ...(j.events || [])].map(e => ({ text: e.text, year: e.year })),
+        births: (j.births || []).map(e => ({ text: e.text, year: e.year })),
+      }))
+      .catch(err => { otdCache.delete(key); throw err; }));
+  }
+  return otdCache.get(key);
+}
+const otdUsed = new Set();
+export async function onThisDayBatch(dateKey, n = 8) {
+  const { events, births } = await fetchOnThisDay(dateKey);
+  const out = [];
+  let guard = 0;
+  while (out.length < n && guard++ < n * 6) {
+    const q = Math.random() < 0.75 ? otdQuestion(events, dateKey, Math.random, otdUsed)
+      : birthQuestion(births, dateKey, Math.random, otdUsed);
+    if (q) out.push(q);
+  }
+  if (!out.length) { otdUsed.clear(); }
+  return out;
+}
+
+// ---------- Name That Tune: Apple's free 30-second previews ----------
+// Uses the iTunes Search API via JSONP (works from any website without a key).
+let jsonpN = 0;
+function jsonp(url, timeout = 8000) {
+  return new Promise((resolve, reject) => {
+    const cb = '__jp' + (++jsonpN) + '_' + Date.now();
+    const s = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, timeout);
+    function cleanup() { clearTimeout(timer); delete window[cb]; s.remove(); }
+    window[cb] = data => { cleanup(); resolve(data); };
+    s.onerror = () => { cleanup(); reject(new Error('jsonp failed')); };
+    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+const norm = s => String(s).toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+export const songLabel = s => `${s.t.replace(/\s*\(feat\..*?\)/i, '')} · ${s.a}`;
+export async function findPreview(song) {
+  const term = encodeURIComponent(`${song.a} ${song.t.replace(/\(feat\..*?\)/i, '')}`);
+  const r = await jsonp(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=15&country=US`);
+  const results = (r.results || []).filter(x => x.previewUrl);
+  const a = norm(song.a), t = norm(song.t).slice(0, 12);
+  const best = results.find(x => norm(x.artistName).includes(a.slice(0, 8)) && norm(x.trackName).startsWith(t))
+    || results.find(x => norm(x.trackName).startsWith(t))
+    || null;
+  if (!best) throw new Error('no preview');
+  return { previewUrl: best.previewUrl, artwork: (best.artworkUrl100 || '').replace('100x100', '300x300'),
+    trackUrl: best.trackViewUrl };
+}
+export function tuneQuestion(song, all) {
+  const decade = Math.floor(song.y / 10);
+  const near = all.filter(s => s !== song && s.a !== song.a && Math.abs(Math.floor(s.y / 10) - decade) <= 1);
+  const pool = shuffle(near.length >= 3 ? near : all.filter(s => s !== song));
+  const wrong = [];
+  for (const s of pool) { if (wrong.length < 3 && !wrong.includes(songLabel(s))) wrong.push(songLabel(s)); }
+  return makeQ('Name That Tune', 'Name that tune!', songLabel(song), wrong, Math.random,
+    { song, id: 'tune' + hashStr(song.a + song.t).toString(36) });
+}

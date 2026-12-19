@@ -1,0 +1,8 @@
+{
+  "name": "cant-get-enough",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "weekly": "node scripts/build-weekly.mjs"
+  }
+}

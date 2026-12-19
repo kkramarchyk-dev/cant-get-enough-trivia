@@ -1,0 +1,962 @@
+[
+{
+"a": "Bad Company",
+"t": "Can't Get Enough",
+"y": 1974
+},
+{
+"a": "Bad Company",
+"t": "Feel Like Makin' Love",
+"y": 1975
+},
+{
+"a": "Bad Company",
+"t": "Shooting Star",
+"y": 1975
+},
+{
+"a": "Bad Company",
+"t": "Ready for Love",
+"y": 1974
+},
+{
+"a": "Bad Company",
+"t": "Rock 'n' Roll Fantasy",
+"y": 1979
+},
+{
+"a": "Bad Company",
+"t": "Movin' On",
+"y": 1974
+},
+{
+"a": "Bad Company",
+"t": "Bad Company",
+"y": 1974
+},
+{
+"a": "Bad Company",
+"t": "Run with the Pack",
+"y": 1976
+},
+{
+"a": "Bad Company",
+"t": "Good Lovin' Gone Bad",
+"y": 1975
+},
+{
+"a": "Free",
+"t": "All Right Now",
+"y": 1970
+},
+{
+"a": "Mott the Hoople",
+"t": "All the Young Dudes",
+"y": 1972
+},
+{
+"a": "Led Zeppelin",
+"t": "Whole Lotta Love",
+"y": 1969
+},
+{
+"a": "Led Zeppelin",
+"t": "Stairway to Heaven",
+"y": 1971
+},
+{
+"a": "Led Zeppelin",
+"t": "Rock and Roll",
+"y": 1971
+},
+{
+"a": "The Rolling Stones",
+"t": "(I Can't Get No) Satisfaction",
+"y": 1965
+},
+{
+"a": "The Rolling Stones",
+"t": "Paint It Black",
+"y": 1966
+},
+{
+"a": "The Rolling Stones",
+"t": "Brown Sugar",
+"y": 1971
+},
+{
+"a": "The Rolling Stones",
+"t": "Start Me Up",
+"y": 1981
+},
+{
+"a": "The Beatles",
+"t": "Hey Jude",
+"y": 1968
+},
+{
+"a": "The Beatles",
+"t": "Come Together",
+"y": 1969
+},
+{
+"a": "The Beatles",
+"t": "Let It Be",
+"y": 1970
+},
+{
+"a": "The Beatles",
+"t": "Twist and Shout",
+"y": 1963
+},
+{
+"a": "The Beatles",
+"t": "Here Comes the Sun",
+"y": 1969
+},
+{
+"a": "The Who",
+"t": "Baba O'Riley",
+"y": 1971
+},
+{
+"a": "The Who",
+"t": "Pinball Wizard",
+"y": 1969
+},
+{
+"a": "Queen",
+"t": "Bohemian Rhapsody",
+"y": 1975
+},
+{
+"a": "Queen",
+"t": "We Will Rock You",
+"y": 1977
+},
+{
+"a": "Queen",
+"t": "Another One Bites the Dust",
+"y": 1980
+},
+{
+"a": "Queen",
+"t": "Don't Stop Me Now",
+"y": 1978
+},
+{
+"a": "Eagles",
+"t": "Hotel California",
+"y": 1976
+},
+{
+"a": "Eagles",
+"t": "Take It Easy",
+"y": 1972
+},
+{
+"a": "Eagles",
+"t": "Life in the Fast Lane",
+"y": 1976
+},
+{
+"a": "Fleetwood Mac",
+"t": "Go Your Own Way",
+"y": 1977
+},
+{
+"a": "Fleetwood Mac",
+"t": "Dreams",
+"y": 1977
+},
+{
+"a": "Fleetwood Mac",
+"t": "Rhiannon",
+"y": 1975
+},
+{
+"a": "Lynyrd Skynyrd",
+"t": "Sweet Home Alabama",
+"y": 1974
+},
+{
+"a": "Lynyrd Skynyrd",
+"t": "Free Bird",
+"y": 1973
+},
+{
+"a": "The Allman Brothers Band",
+"t": "Ramblin' Man",
+"y": 1973
+},
+{
+"a": "Creedence Clearwater Revival",
+"t": "Fortunate Son",
+"y": 1969
+},
+{
+"a": "Creedence Clearwater Revival",
+"t": "Proud Mary",
+"y": 1969
+},
+{
+"a": "Creedence Clearwater Revival",
+"t": "Bad Moon Rising",
+"y": 1969
+},
+{
+"a": "AC/DC",
+"t": "Back in Black",
+"y": 1980
+},
+{
+"a": "AC/DC",
+"t": "Highway to Hell",
+"y": 1979
+},
+{
+"a": "AC/DC",
+"t": "Thunderstruck",
+"y": 1990
+},
+{
+"a": "Aerosmith",
+"t": "Dream On",
+"y": 1973
+},
+{
+"a": "Aerosmith",
+"t": "Walk This Way",
+"y": 1975
+},
+{
+"a": "Boston",
+"t": "More Than a Feeling",
+"y": 1976
+},
+{
+"a": "Foreigner",
+"t": "Cold as Ice",
+"y": 1977
+},
+{
+"a": "Foreigner",
+"t": "Juke Box Hero",
+"y": 1981
+},
+{
+"a": "Journey",
+"t": "Don't Stop Believin'",
+"y": 1981
+},
+{
+"a": "Journey",
+"t": "Any Way You Want It",
+"y": 1980
+},
+{
+"a": "Styx",
+"t": "Come Sail Away",
+"y": 1977
+},
+{
+"a": "REO Speedwagon",
+"t": "Keep On Loving You",
+"y": 1980
+},
+{
+"a": "Steve Miller Band",
+"t": "The Joker",
+"y": 1973
+},
+{
+"a": "Steve Miller Band",
+"t": "Fly Like an Eagle",
+"y": 1976
+},
+{
+"a": "Tom Petty and the Heartbreakers",
+"t": "American Girl",
+"y": 1976
+},
+{
+"a": "Tom Petty",
+"t": "Free Fallin'",
+"y": 1989
+},
+{
+"a": "Bruce Springsteen",
+"t": "Born to Run",
+"y": 1975
+},
+{
+"a": "Bruce Springsteen",
+"t": "Born in the U.S.A.",
+"y": 1984
+},
+{
+"a": "Bruce Springsteen",
+"t": "Dancing in the Dark",
+"y": 1984
+},
+{
+"a": "Bob Seger",
+"t": "Old Time Rock & Roll",
+"y": 1978
+},
+{
+"a": "Bob Seger",
+"t": "Night Moves",
+"y": 1976
+},
+{
+"a": "ZZ Top",
+"t": "La Grange",
+"y": 1973
+},
+{
+"a": "ZZ Top",
+"t": "Sharp Dressed Man",
+"y": 1983
+},
+{
+"a": "Van Halen",
+"t": "Jump",
+"y": 1984
+},
+{
+"a": "Van Halen",
+"t": "Panama",
+"y": 1984
+},
+{
+"a": "Def Leppard",
+"t": "Pour Some Sugar on Me",
+"y": 1987
+},
+{
+"a": "Bon Jovi",
+"t": "Livin' on a Prayer",
+"y": 1986
+},
+{
+"a": "Bon Jovi",
+"t": "You Give Love a Bad Name",
+"y": 1986
+},
+{
+"a": "Guns N' Roses",
+"t": "Sweet Child o' Mine",
+"y": 1987
+},
+{
+"a": "Guns N' Roses",
+"t": "Welcome to the Jungle",
+"y": 1987
+},
+{
+"a": "Pink Floyd",
+"t": "Another Brick in the Wall, Pt. 2",
+"y": 1979
+},
+{
+"a": "Pink Floyd",
+"t": "Money",
+"y": 1973
+},
+{
+"a": "Deep Purple",
+"t": "Smoke on the Water",
+"y": 1972
+},
+{
+"a": "Black Sabbath",
+"t": "Paranoid",
+"y": 1970
+},
+{
+"a": "The Doobie Brothers",
+"t": "Long Train Runnin'",
+"y": 1973
+},
+{
+"a": "The Doobie Brothers",
+"t": "China Grove",
+"y": 1973
+},
+{
+"a": "Thin Lizzy",
+"t": "The Boys Are Back in Town",
+"y": 1976
+},
+{
+"a": "Kansas",
+"t": "Carry On Wayward Son",
+"y": 1976
+},
+{
+"a": "Kansas",
+"t": "Dust in the Wind",
+"y": 1977
+},
+{
+"a": "Bachman-Turner Overdrive",
+"t": "Takin' Care of Business",
+"y": 1973
+},
+{
+"a": "Heart",
+"t": "Barracuda",
+"y": 1977
+},
+{
+"a": "Pat Benatar",
+"t": "Hit Me with Your Best Shot",
+"y": 1980
+},
+{
+"a": "Joan Jett & the Blackhearts",
+"t": "I Love Rock 'n' Roll",
+"y": 1981
+},
+{
+"a": "Survivor",
+"t": "Eye of the Tiger",
+"y": 1982
+},
+{
+"a": "Toto",
+"t": "Africa",
+"y": 1982
+},
+{
+"a": "Toto",
+"t": "Hold the Line",
+"y": 1978
+},
+{
+"a": "The Police",
+"t": "Every Breath You Take",
+"y": 1983
+},
+{
+"a": "The Police",
+"t": "Roxanne",
+"y": 1978
+},
+{
+"a": "Dire Straits",
+"t": "Sultans of Swing",
+"y": 1978
+},
+{
+"a": "Dire Straits",
+"t": "Money for Nothing",
+"y": 1985
+},
+{
+"a": "Billy Joel",
+"t": "Piano Man",
+"y": 1973
+},
+{
+"a": "Billy Joel",
+"t": "Uptown Girl",
+"y": 1983
+},
+{
+"a": "Elton John",
+"t": "Rocket Man (I Think It's Going to Be a Long, Long Time)",
+"y": 1972
+},
+{
+"a": "Elton John",
+"t": "Tiny Dancer",
+"y": 1971
+},
+{
+"a": "Elton John",
+"t": "Bennie and the Jets",
+"y": 1973
+},
+{
+"a": "David Bowie",
+"t": "Heroes",
+"y": 1977
+},
+{
+"a": "David Bowie",
+"t": "Let's Dance",
+"y": 1983
+},
+{
+"a": "Rod Stewart",
+"t": "Maggie May",
+"y": 1971
+},
+{
+"a": "Eric Clapton",
+"t": "Layla",
+"y": 1970
+},
+{
+"a": "Cream",
+"t": "Sunshine of Your Love",
+"y": 1967
+},
+{
+"a": "Jimi Hendrix",
+"t": "Purple Haze",
+"y": 1967
+},
+{
+"a": "The Doors",
+"t": "Light My Fire",
+"y": 1967
+},
+{
+"a": "The Doors",
+"t": "Break On Through (To the Other Side)",
+"y": 1967
+},
+{
+"a": "Simon & Garfunkel",
+"t": "Mrs. Robinson",
+"y": 1968
+},
+{
+"a": "The Beach Boys",
+"t": "Good Vibrations",
+"y": 1966
+},
+{
+"a": "The Beach Boys",
+"t": "Surfin' U.S.A.",
+"y": 1963
+},
+{
+"a": "Chuck Berry",
+"t": "Johnny B. Goode",
+"y": 1958
+},
+{
+"a": "Elvis Presley",
+"t": "Jailhouse Rock",
+"y": 1957
+},
+{
+"a": "Elvis Presley",
+"t": "Hound Dog",
+"y": 1956
+},
+{
+"a": "Johnny Cash",
+"t": "Ring of Fire",
+"y": 1963
+},
+{
+"a": "Johnny Cash",
+"t": "Folsom Prison Blues",
+"y": 1955
+},
+{
+"a": "Roy Orbison",
+"t": "Oh, Pretty Woman",
+"y": 1964
+},
+{
+"a": "The Temptations",
+"t": "My Girl",
+"y": 1964
+},
+{
+"a": "Marvin Gaye",
+"t": "What's Going On",
+"y": 1971
+},
+{
+"a": "Marvin Gaye",
+"t": "I Heard It Through the Grapevine",
+"y": 1968
+},
+{
+"a": "Aretha Franklin",
+"t": "Respect",
+"y": 1967
+},
+{
+"a": "Otis Redding",
+"t": "(Sittin' On) The Dock of the Bay",
+"y": 1968
+},
+{
+"a": "Stevie Wonder",
+"t": "Superstition",
+"y": 1972
+},
+{
+"a": "Earth, Wind & Fire",
+"t": "September",
+"y": 1978
+},
+{
+"a": "Bee Gees",
+"t": "Stayin' Alive",
+"y": 1977
+},
+{
+"a": "ABBA",
+"t": "Dancing Queen",
+"y": 1976
+},
+{
+"a": "Gloria Gaynor",
+"t": "I Will Survive",
+"y": 1978
+},
+{
+"a": "Michael Jackson",
+"t": "Billie Jean",
+"y": 1982
+},
+{
+"a": "Michael Jackson",
+"t": "Beat It",
+"y": 1982
+},
+{
+"a": "Prince",
+"t": "Purple Rain",
+"y": 1984
+},
+{
+"a": "Prince",
+"t": "When Doves Cry",
+"y": 1984
+},
+{
+"a": "Madonna",
+"t": "Like a Prayer",
+"y": 1989
+},
+{
+"a": "Whitney Houston",
+"t": "I Wanna Dance with Somebody (Who Loves Me)",
+"y": 1987
+},
+{
+"a": "Cyndi Lauper",
+"t": "Girls Just Want to Have Fun",
+"y": 1983
+},
+{
+"a": "a-ha",
+"t": "Take On Me",
+"y": 1985
+},
+{
+"a": "Tears for Fears",
+"t": "Everybody Wants to Rule the World",
+"y": 1985
+},
+{
+"a": "U2",
+"t": "With or Without You",
+"y": 1987
+},
+{
+"a": "U2",
+"t": "I Still Haven't Found What I'm Looking For",
+"y": 1987
+},
+{
+"a": "John Mellencamp",
+"t": "Jack & Diane",
+"y": 1982
+},
+{
+"a": "John Mellencamp",
+"t": "Small Town",
+"y": 1985
+},
+{
+"a": "Huey Lewis & The News",
+"t": "The Power of Love",
+"y": 1985
+},
+{
+"a": "Hall & Oates",
+"t": "You Make My Dreams",
+"y": 1980
+},
+{
+"a": "Phil Collins",
+"t": "In the Air Tonight",
+"y": 1981
+},
+{
+"a": "Kenny Loggins",
+"t": "Danger Zone",
+"y": 1986
+},
+{
+"a": "Nirvana",
+"t": "Smells Like Teen Spirit",
+"y": 1991
+},
+{
+"a": "Pearl Jam",
+"t": "Alive",
+"y": 1991
+},
+{
+"a": "R.E.M.",
+"t": "Losing My Religion",
+"y": 1991
+},
+{
+"a": "Red Hot Chili Peppers",
+"t": "Under the Bridge",
+"y": 1991
+},
+{
+"a": "Metallica",
+"t": "Enter Sandman",
+"y": 1991
+},
+{
+"a": "Green Day",
+"t": "Basket Case",
+"y": 1994
+},
+{
+"a": "Oasis",
+"t": "Wonderwall",
+"y": 1995
+},
+{
+"a": "Hootie & the Blowfish",
+"t": "Hold My Hand",
+"y": 1994
+},
+{
+"a": "Matchbox Twenty",
+"t": "3AM",
+"y": 1996
+},
+{
+"a": "Goo Goo Dolls",
+"t": "Iris",
+"y": 1998
+},
+{
+"a": "Third Eye Blind",
+"t": "Semi-Charmed Life",
+"y": 1997
+},
+{
+"a": "Sugar Ray",
+"t": "Every Morning",
+"y": 1999
+},
+{
+"a": "Santana",
+"t": "Smooth (feat. Rob Thomas)",
+"y": 1999
+},
+{
+"a": "Backstreet Boys",
+"t": "I Want It That Way",
+"y": 1999
+},
+{
+"a": "Britney Spears",
+"t": "...Baby One More Time",
+"y": 1998
+},
+{
+"a": "Spice Girls",
+"t": "Wannabe",
+"y": 1996
+},
+{
+"a": "Shania Twain",
+"t": "Man! I Feel Like a Woman!",
+"y": 1997
+},
+{
+"a": "Garth Brooks",
+"t": "Friends in Low Places",
+"y": 1990
+},
+{
+"a": "Brooks & Dunn",
+"t": "Boot Scootin' Boogie",
+"y": 1992
+},
+{
+"a": "Alan Jackson",
+"t": "Chattahoochee",
+"y": 1993
+},
+{
+"a": "Dolly Parton",
+"t": "Jolene",
+"y": 1973
+},
+{
+"a": "Dolly Parton",
+"t": "9 to 5",
+"y": 1980
+},
+{
+"a": "Kenny Rogers",
+"t": "The Gambler",
+"y": 1978
+},
+{
+"a": "Willie Nelson",
+"t": "On the Road Again",
+"y": 1980
+},
+{
+"a": "John Denver",
+"t": "Take Me Home, Country Roads",
+"y": 1971
+},
+{
+"a": "Outkast",
+"t": "Hey Ya!",
+"y": 2003
+},
+{
+"a": "The White Stripes",
+"t": "Seven Nation Army",
+"y": 2003
+},
+{
+"a": "The Killers",
+"t": "Mr. Brightside",
+"y": 2004
+},
+{
+"a": "Kings of Leon",
+"t": "Use Somebody",
+"y": 2008
+},
+{
+"a": "Coldplay",
+"t": "Viva la Vida",
+"y": 2008
+},
+{
+"a": "Beyoncé",
+"t": "Crazy in Love (feat. Jay-Z)",
+"y": 2003
+},
+{
+"a": "Adele",
+"t": "Rolling in the Deep",
+"y": 2010
+},
+{
+"a": "Mark Ronson",
+"t": "Uptown Funk (feat. Bruno Mars)",
+"y": 2014
+},
+{
+"a": "Pharrell Williams",
+"t": "Happy",
+"y": 2013
+},
+{
+"a": "Taylor Swift",
+"t": "Shake It Off",
+"y": 2014
+},
+{
+"a": "Ed Sheeran",
+"t": "Shape of You",
+"y": 2017
+},
+{
+"a": "Lady Gaga",
+"t": "Poker Face",
+"y": 2008
+},
+{
+"a": "Lizzo",
+"t": "Truth Hurts",
+"y": 2017
+},
+{
+"a": "Harry Styles",
+"t": "As It Was",
+"y": 2022
+},
+{
+"a": "Miley Cyrus",
+"t": "Flowers",
+"y": 2023
+},
+{
+"a": "Morgan Wallen",
+"t": "Last Night",
+"y": 2023
+},
+{
+"a": "Luke Combs",
+"t": "Fast Car",
+"y": 2023
+},
+{
+"a": "Zach Bryan",
+"t": "Something in the Orange",
+"y": 2022
+},
+{
+"a": "Billie Eilish",
+"t": "bad guy",
+"y": 2019
+},
+{
+"a": "Dua Lipa",
+"t": "Levitating",
+"y": 2020
+},
+{
+"a": "The Weeknd",
+"t": "Blinding Lights",
+"y": 2019
+},
+{
+"a": "Sabrina Carpenter",
+"t": "Espresso",
+"y": 2024
+},
+{
+"a": "Chappell Roan",
+"t": "Good Luck, Babe!",
+"y": 2024
+},
+{
+"a": "Mariah Carey",
+"t": "All I Want for Christmas Is You",
+"y": 1994
+},
+{
+"a": "Brenda Lee",
+"t": "Rockin' Around the Christmas Tree",
+"y": 1958
+},
+{
+"a": "Bobby Helms",
+"t": "Jingle Bell Rock",
+"y": 1957
+},
+{
+"a": "Wham!",
+"t": "Last Christmas",
+"y": 1984
+}
+]

@@ -1,0 +1,259 @@
+// Logic shared by the app (browser) and the weekly GitHub job (Node).
+// Keep this file free of browser-only or Node-only APIs.
+
+export const TZ = 'America/New_York';
+export const QUIZ_OPEN_HOUR = 18;   // Sunday 6 PM Eastern
+export const QUIZ_CLOSE_HOUR = 19;  // Monday 7 PM Eastern
+export const QUIZ_RANDOM_COUNT = 12;
+export const QUIZ_HISTORY_COUNT = 3;
+
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+  'August', 'September', 'October', 'November', 'December'];
+
+// ---------- Eastern-time helpers ----------
+export function etParts(date = new Date()) {
+  const f = new Intl.DateTimeFormat('en-US', {
+    timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23',
+  });
+  const p = Object.fromEntries(f.formatToParts(date).map(x => [x.type, x.value]));
+  return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, min: +p.minute, wd: WD.indexOf(p.weekday) };
+}
+export const ymd = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+export function addDays(key, n) {
+  const [y, m, d] = key.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d + n));
+  return ymd(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate());
+}
+export function todayET(now = new Date()) { const p = etParts(now); return ymd(p.y, p.m, p.d); }
+// The real instant for a wall-clock hour in Eastern time on a given date.
+export function etToDate(key, hour) {
+  const [y, m, d] = key.split('-').map(Number);
+  let t = Date.UTC(y, m - 1, d, hour + 5);
+  for (let i = 0; i < 2; i++) {
+    const p = etParts(new Date(t));
+    const diff = (Date.UTC(y, m - 1, d, hour) - Date.UTC(p.y, p.m - 1, p.d, p.h)) / 3600000;
+    if (!diff) break;
+    t += diff * 3600000;
+  }
+  return new Date(t);
+}
+export function prettyDate(key) {
+  const [, m, d] = key.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${d}`;
+}
+
+// Where are we in the weekly cycle?
+//  open:     is the Sunday pop quiz live right now?
+//  liveKey:  the Sunday (YYYY-MM-DD) of the live quiz
+//  nextKey:  the Sunday of the next quiz to open (when not open)
+//  lastKey:  the most recent Sunday whose quiz has opened
+export function quizStatus(now = new Date()) {
+  const p = etParts(now);
+  const today = ymd(p.y, p.m, p.d);
+  const open = (p.wd === 0 && p.h >= QUIZ_OPEN_HOUR) || (p.wd === 1 && p.h < QUIZ_CLOSE_HOUR);
+  const liveKey = open ? (p.wd === 0 ? today : addDays(today, -1)) : null;
+  const nextKey = (p.wd === 0 && p.h < QUIZ_OPEN_HOUR) ? today : addDays(today, 7 - p.wd);
+  const lastKey = (p.wd === 0 && p.h >= QUIZ_OPEN_HOUR) ? today
+    : addDays(today, p.wd === 0 ? -7 : -p.wd);
+  return {
+    open, liveKey, nextKey: open ? addDays(liveKey, 7) : nextKey, lastKey,
+    opensAt: etToDate(open ? addDays(liveKey, 7) : nextKey, QUIZ_OPEN_HOUR),
+    closesAt: open ? etToDate(addDays(liveKey, 1), QUIZ_CLOSE_HOUR) : null,
+  };
+}
+// The Sunday a quiz built right now should be for (used by the weekly job).
+export function targetQuizKey(now = new Date()) {
+  const s = quizStatus(now);
+  return s.open ? s.liveKey : s.nextKey;
+}
+
+// ---------- Seeded randomness (same seed => same quiz for everyone) ----------
+export function hashStr(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0) * 4294967296 + (h1 >>> 0);
+}
+export function seededRng(seed) {
+  let a = hashStr(String(seed)) >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+export function shuffle(arr, rng = Math.random) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+export const pick = (arr, rng = Math.random) => arr[Math.floor(rng() * arr.length)];
+function pickDistinct(pool, n, exclude, rng) {
+  const out = [];
+  for (const x of shuffle(pool, rng)) {
+    if (out.length >= n) break;
+    if (!exclude.includes(x) && !out.includes(x)) out.push(x);
+  }
+  return out;
+}
+
+// ---------- Question objects ----------
+// { id, cat, q, answer, options[4], big?, note? }
+export function makeQ(cat, q, answer, wrong, rng = Math.random, extra = {}) {
+  return { id: 'q' + hashStr(cat + '|' + q + '|' + answer).toString(36), cat, q, answer,
+    options: shuffle([answer, ...wrong.slice(0, 3)], rng), ...extra };
+}
+// Bank rows look like ["question", "right answer", "wrong 1", "wrong 2", "wrong 3"]
+export const bankQ = (cat, row, rng) => makeQ(cat, row[0], row[1], row.slice(2), rng);
+
+export function flagEmoji(code) {
+  return String.fromCodePoint(...code.toUpperCase().split('').map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+}
+// countries rows: [ISO2, name, capital|null, region]
+export function flagQ(countries, rng = Math.random) {
+  const c = pick(countries, rng);
+  const sameRegion = countries.filter(x => x[3] === c[3] && x !== c);
+  const pool = sameRegion.length >= 3 ? sameRegion : countries.filter(x => x !== c);
+  const wrong = pickDistinct(pool, 3, [c], rng);
+  if (rng() < 0.7) {
+    return makeQ('World Flags', "Which country's flag is this?", c[1], wrong.map(x => x[1]), rng,
+      { big: flagEmoji(c[0]) });
+  }
+  return makeQ('World Flags', `Which of these is the flag of ${c[1]}?`, flagEmoji(c[0]),
+    wrong.map(x => flagEmoji(x[0])), rng, { flagOptions: true });
+}
+export function capitalQ(countries, rng = Math.random) {
+  const withCap = countries.filter(x => x[2]);
+  const c = pick(withCap, rng);
+  const pool = withCap.filter(x => x[3] === c[3] && x !== c);
+  const wrong = pickDistinct(pool.length >= 3 ? pool : withCap.filter(x => x !== c), 3, [c], rng);
+  if (rng() < 0.75) {
+    return makeQ('Geography', `What is the capital of ${c[1]}?`, c[2], wrong.map(x => x[2]), rng);
+  }
+  return makeQ('Geography', `${c[2]} is the capital of which country?`, c[1], wrong.map(x => x[1]), rng);
+}
+
+// ---------- "On This Day" questions from Wikipedia's feed ----------
+// events: [{ text, year }]  births: [{ text, year }]
+const cleanEvt = s => String(s || '').replace(/\s+/g, ' ').trim();
+export function otdQuestion(events, dateKey, rng = Math.random, used = new Set()) {
+  const day = prettyDate(dateKey);
+  const evs = events.filter(e => e && e.text && Number.isFinite(+e.year) && +e.year > 0)
+    .map(e => ({ text: cleanEvt(e.text), year: +e.year }));
+  const fresh = evs.filter(e => !used.has(e.text));
+  if (fresh.length < 1 || evs.length < 4) return null;
+  // Prefer events from 1700 on: more recognisable at a bar trivia night.
+  const modern = fresh.filter(e => e.year >= 1700);
+  const e = pick(modern.length ? modern : fresh, rng);
+  used.add(e.text);
+  const others = evs.filter(x => x.year !== e.year && x.text !== e.text);
+  const shortOthers = others.filter(x => x.text.length <= 120);
+  if (rng() < 0.5 && e.text.length <= 120 && shortOthers.length >= 3) {
+    const wrong = pickDistinct(shortOthers, 3, [], rng).map(x => x.text);
+    return makeQ('On This Day', `Which of these happened on ${day}, ${e.year}?`, e.text, wrong, rng,
+      { note: 'Tricky: every option happened on this date, just in different years.' });
+  }
+  if (e.text.includes(String(e.year))) return null;
+  const years = new Set([e.year]);
+  const spread = Math.max(6, Math.round((new Date().getFullYear() - e.year) / 6));
+  let guard = 0;
+  while (years.size < 4 && guard++ < 50) {
+    const off = Math.round((rng() * 2 - 1) * spread);
+    const y = e.year + off;
+    if (off !== 0 && y > 0 && y <= new Date().getFullYear()) years.add(y);
+  }
+  if (years.size < 4) return null;
+  const wrong = [...years].filter(y => y !== e.year).map(String);
+  return makeQ('On This Day', `On ${day}: ${e.text}\n\nIn what year did this happen?`, String(e.year), wrong, rng);
+}
+export function birthQuestion(births, dateKey, rng = Math.random, used = new Set()) {
+  const day = prettyDate(dateKey);
+  const people = births.filter(b => b && b.text && +b.year >= 1800).map(b => {
+    const [name, ...rest] = cleanEvt(b.text).split(',');
+    return { name: name.trim(), what: rest.join(',').replace(/\(.*?\)/g, '').trim(), year: +b.year };
+  }).filter(p => p.name && p.what && p.name.length < 40);
+  const fresh = people.filter(p => !used.has(p.name));
+  if (!fresh.length || people.length < 4) return null;
+  const p = pick(fresh, rng);
+  used.add(p.name);
+  const wrong = pickDistinct(people.filter(x => x.name !== p.name), 3, [], rng).map(x => x.name);
+  return makeQ('On This Day', `Born on ${day}, ${p.year}: which ${p.what} is it?`, p.name, wrong, rng,
+    { note: 'Every option was born on this date, in a different year.' });
+}
+
+// ---------- The Sunday pop quiz ----------
+// data: { otdb: [question objects], countries, maryland, food, classics: {cat: rows}, otdEvents: [] }
+export function assembleSundayQuiz(weekKey, data) {
+  const rng = seededRng('sunday-' + weekKey);
+  const seen = new Set();
+  const take = (q) => { if (q && !seen.has(q.id)) { seen.add(q.id); return q; } return null; };
+  const randoms = [];
+  for (const q of (data.otdb || [])) {
+    if (randoms.length >= 9) break;
+    if (take(q)) randoms.push(q);
+  }
+  // Fill any shortfall from the built-in classic questions (deterministic).
+  const classicRows = Object.entries(data.classics || {})
+    .filter(([cat]) => cat !== 'History')
+    .flatMap(([cat, rows]) => rows.map(r => [cat, r]));
+  for (const [cat, row] of shuffle(classicRows, rng)) {
+    if (randoms.length >= 9) break;
+    const q = take(bankQ(cat, row, rng)); if (q) randoms.push(q);
+  }
+  randoms.push(flagQ(data.countries, rng));
+  randoms.push(bankQ('Maryland & Local', pick(data.maryland, rng), rng));
+  randoms.push(bankQ('Food & Drink', pick(data.food, rng), rng));
+
+  const history = [];
+  const used = new Set();
+  const events = data.otdEvents || [];
+  let guard = 0;
+  while (history.length < QUIZ_HISTORY_COUNT && events.length >= 4 && guard++ < 40) {
+    const q = take(otdQuestion(events, weekKey, rng, used));
+    if (q) history.push(q);
+  }
+  for (const row of shuffle((data.classics && data.classics.History) || [], rng)) {
+    if (history.length >= QUIZ_HISTORY_COUNT) break;
+    const q = take(bankQ('History', row, rng)); if (q) history.push(q);
+  }
+  return shuffle([...randoms.slice(0, QUIZ_RANDOM_COUNT), ...history], rng);
+}
+
+// ---------- Open Trivia DB ----------
+export const OTDB_CATS = {
+  9: 'General Knowledge', 10: 'Literature', 11: 'Movies', 12: 'Music Trivia', 14: 'Television',
+  15: 'Pop Culture', 17: 'Science', 18: 'Science', 19: 'Science', 20: 'Art & Mythology',
+  21: 'Sports', 22: 'Geography', 23: 'History', 25: 'Art & Mythology', 26: 'Pop Culture',
+  27: 'Animals & Nature', 28: 'General Knowledge',
+};
+const OTDB_NAME_TO_CAT = {
+  'General Knowledge': 'General Knowledge', 'Entertainment: Books': 'Literature',
+  'Entertainment: Film': 'Movies', 'Entertainment: Music': 'Music Trivia',
+  'Entertainment: Television': 'Television', 'Entertainment: Video Games': 'Pop Culture',
+  'Entertainment: Board Games': 'Pop Culture', 'Entertainment: Comics': 'Pop Culture',
+  'Entertainment: Japanese Anime & Manga': 'Pop Culture', 'Entertainment: Cartoon & Animations': 'Pop Culture',
+  'Entertainment: Musicals & Theatres': 'Pop Culture', 'Science & Nature': 'Science',
+  'Science: Computers': 'Science', 'Science: Mathematics': 'Science', 'Science: Gadgets': 'Science',
+  'Mythology': 'Art & Mythology', 'Art': 'Art & Mythology', 'Sports': 'Sports',
+  'Geography': 'Geography', 'History': 'History', 'Politics': 'History',
+  'Celebrities': 'Pop Culture', 'Animals': 'Animals & Nature', 'Vehicles': 'General Knowledge',
+};
+const dec = s => { try { return decodeURIComponent(s); } catch { return s; } };
+// Turn Open Trivia DB results (encode=url3986) into our question objects.
+export function normalizeOTDB(results, rng = Math.random) {
+  return (results || []).filter(r => r.type === 'multiple' && r.incorrect_answers?.length >= 3).map(r => {
+    const cat = OTDB_NAME_TO_CAT[dec(r.category)] || 'General Knowledge';
+    return makeQ(cat, dec(r.question), dec(r.correct_answer), r.incorrect_answers.map(dec), rng);
+  });
+}

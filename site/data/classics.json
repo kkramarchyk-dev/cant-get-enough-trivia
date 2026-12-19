@@ -1,0 +1,915 @@
+{
+"History": [
+[
+"In what year did the Titanic sink?",
+"1912",
+"1905",
+"1915",
+"1920"
+],
+[
+"Who was the first President of the United States?",
+"George Washington",
+"John Adams",
+"Thomas Jefferson",
+"Benjamin Franklin"
+],
+[
+"In what year did World War II end?",
+"1945",
+"1944",
+"1946",
+"1939"
+],
+[
+"The Berlin Wall fell in which year?",
+"1989",
+"1991",
+"1985",
+"1979"
+],
+[
+"Who was the British Prime Minister for most of World War II?",
+"Winston Churchill",
+"Neville Chamberlain",
+"Clement Attlee",
+"Anthony Eden"
+],
+[
+"Which ancient civilization built Machu Picchu?",
+"The Inca",
+"The Maya",
+"The Aztecs",
+"The Olmec"
+],
+[
+"Which U.S. president delivered the Gettysburg Address?",
+"Abraham Lincoln",
+"Ulysses S. Grant",
+"Andrew Johnson",
+"James Buchanan"
+],
+[
+"In what year did Neil Armstrong first walk on the Moon?",
+"1969",
+"1967",
+"1971",
+"1965"
+],
+[
+"Who was the first woman to fly solo across the Atlantic Ocean?",
+"Amelia Earhart",
+"Bessie Coleman",
+"Harriet Quimby",
+"Jacqueline Cochran"
+],
+[
+"Which empire was ruled by Genghis Khan?",
+"Mongol Empire",
+"Ottoman Empire",
+"Persian Empire",
+"Byzantine Empire"
+],
+[
+"The Declaration of Independence was signed in which city?",
+"Philadelphia",
+"Boston",
+"New York",
+"Williamsburg"
+],
+[
+"Which French leader was defeated at the Battle of Waterloo in 1815?",
+"Napoleon Bonaparte",
+"Louis XVI",
+"Charles de Gaulle",
+"Louis XIV"
+],
+[
+"What was the name of the ship that carried the Pilgrims to America in 1620?",
+"Mayflower",
+"Santa Maria",
+"Endeavour",
+"Discovery"
+],
+[
+"Which U.S. president resigned in 1974 following the Watergate scandal?",
+"Richard Nixon",
+"Lyndon B. Johnson",
+"Gerald Ford",
+"Jimmy Carter"
+]
+],
+"Science": [
+[
+"What is the chemical symbol for gold?",
+"Au",
+"Ag",
+"Gd",
+"Go"
+],
+[
+"What planet is known as the Red Planet?",
+"Mars",
+"Jupiter",
+"Venus",
+"Mercury"
+],
+[
+"What is the hardest natural substance on Earth?",
+"Diamond",
+"Quartz",
+"Titanium",
+"Granite"
+],
+[
+"How many bones are in the adult human body?",
+"206",
+"198",
+"212",
+"180"
+],
+[
+"What gas do plants absorb from the atmosphere for photosynthesis?",
+"Carbon dioxide",
+"Oxygen",
+"Nitrogen",
+"Hydrogen"
+],
+[
+"What is the largest planet in our solar system?",
+"Jupiter",
+"Saturn",
+"Neptune",
+"Earth"
+],
+[
+"What is the speed of light, approximately, in miles per second?",
+"186,000",
+"86,000",
+"1,000,000",
+"66,000"
+],
+[
+"Who developed the theory of general relativity?",
+"Albert Einstein",
+"Isaac Newton",
+"Niels Bohr",
+"Stephen Hawking"
+],
+[
+"What is the most abundant gas in Earth's atmosphere?",
+"Nitrogen",
+"Oxygen",
+"Carbon dioxide",
+"Argon"
+],
+[
+"What part of the cell is known as the 'powerhouse'?",
+"Mitochondria",
+"Nucleus",
+"Ribosome",
+"Golgi apparatus"
+],
+[
+"What is H2O more commonly known as?",
+"Water",
+"Hydrogen peroxide",
+"Salt",
+"Ammonia"
+],
+[
+"Which element has the atomic number 1?",
+"Hydrogen",
+"Helium",
+"Oxygen",
+"Carbon"
+]
+],
+"Literature": [
+[
+"Who wrote 'Pride and Prejudice'?",
+"Jane Austen",
+"Charlotte Brontë",
+"Emily Brontë",
+"Mary Shelley"
+],
+[
+"What is the name of the whale in 'Moby-Dick'?",
+"Moby Dick",
+"Leviathan",
+"Ahab",
+"Queequeg"
+],
+[
+"Who wrote '1984' and 'Animal Farm'?",
+"George Orwell",
+"Aldous Huxley",
+"Ray Bradbury",
+"H.G. Wells"
+],
+[
+"Which Shakespeare play features the line 'To be, or not to be'?",
+"Hamlet",
+"Macbeth",
+"King Lear",
+"Othello"
+],
+[
+"Who wrote 'The Great Gatsby'?",
+"F. Scott Fitzgerald",
+"Ernest Hemingway",
+"John Steinbeck",
+"William Faulkner"
+],
+[
+"In 'To Kill a Mockingbird,' what is the name of Scout's father?",
+"Atticus Finch",
+"Boo Radley",
+"Tom Robinson",
+"Jem Finch"
+],
+[
+"Who wrote 'The Old Man and the Sea'?",
+"Ernest Hemingway",
+"John Steinbeck",
+"Herman Melville",
+"Jack London"
+],
+[
+"What is the first book of the Harry Potter series (U.S. title)?",
+"Harry Potter and the Sorcerer's Stone",
+"Harry Potter and the Chamber of Secrets",
+"Harry Potter and the Goblet of Fire",
+"Harry Potter and the Prisoner of Azkaban"
+],
+[
+"Who created Sherlock Holmes?",
+"Arthur Conan Doyle",
+"Agatha Christie",
+"Edgar Allan Poe",
+"Charles Dickens"
+],
+[
+"Which author wrote 'The Adventures of Tom Sawyer'?",
+"Mark Twain",
+"Charles Dickens",
+"Washington Irving",
+"Louisa May Alcott"
+]
+],
+"Geography": [
+[
+"What is the longest river in the world, by most measurements?",
+"Nile",
+"Amazon",
+"Yangtze",
+"Mississippi"
+],
+[
+"What is the largest ocean on Earth?",
+"Pacific",
+"Atlantic",
+"Indian",
+"Arctic"
+],
+[
+"What is the smallest country in the world by area?",
+"Vatican City",
+"Monaco",
+"San Marino",
+"Liechtenstein"
+],
+[
+"Mount Everest sits on the border of Nepal and which other country?",
+"China",
+"India",
+"Bhutan",
+"Pakistan"
+],
+[
+"What is the largest desert in the world (including polar deserts)?",
+"Antarctic Desert",
+"Sahara",
+"Gobi",
+"Arabian"
+],
+[
+"Which U.S. state has the most coastline?",
+"Alaska",
+"Florida",
+"California",
+"Hawaii"
+],
+[
+"Which country has the most people, according to the UN since 2023?",
+"India",
+"China",
+"United States",
+"Indonesia"
+],
+[
+"What is the largest country in the world by area?",
+"Russia",
+"Canada",
+"China",
+"United States"
+],
+[
+"Which African country was formerly known as Abyssinia?",
+"Ethiopia",
+"Eritrea",
+"Somalia",
+"Sudan"
+],
+[
+"How many U.S. states border Canada?",
+"13",
+"10",
+"12",
+"15"
+]
+],
+"Pop Culture": [
+[
+"Which video game character is a plumber who rescues Princess Peach?",
+"Mario",
+"Link",
+"Sonic",
+"Luigi"
+],
+[
+"Which social media app is known for short videos and is owned by ByteDance?",
+"TikTok",
+"Instagram",
+"Snapchat",
+"Vine"
+],
+[
+"What is the name of the toy cowboy in 'Toy Story'?",
+"Woody",
+"Buzz",
+"Jessie",
+"Bullseye"
+],
+[
+"Which singer is known as the 'Queen of Pop'?",
+"Madonna",
+"Britney Spears",
+"Lady Gaga",
+"Whitney Houston"
+],
+[
+"Which reality TV family stars Kim, Kourtney, and Khloé?",
+"The Kardashians",
+"The Osbournes",
+"The Duggars",
+"The Hiltons"
+],
+[
+"Which superhero's alter ego is Peter Parker?",
+"Spider-Man",
+"Batman",
+"Superman",
+"Iron Man"
+],
+[
+"Which board game features Colonel Mustard and Professor Plum?",
+"Clue",
+"Monopoly",
+"Risk",
+"Sorry!"
+],
+[
+"In the game Monopoly, what are the two most expensive properties?",
+"Boardwalk and Park Place",
+"Broadway and Fifth Avenue",
+"Pennsylvania Avenue and Marvin Gardens",
+"Atlantic Avenue and Ventnor Avenue"
+],
+[
+"What fictional city does Batman protect?",
+"Gotham City",
+"Metropolis",
+"Star City",
+"Central City"
+]
+],
+"Movies": [
+[
+"Which movie won the first Academy Award for Best Picture?",
+"Wings",
+"Sunrise",
+"The Jazz Singer",
+"Metropolis"
+],
+[
+"Who directed 'Jaws' and 'E.T.'?",
+"Steven Spielberg",
+"George Lucas",
+"Martin Scorsese",
+"Francis Ford Coppola"
+],
+[
+"In 'The Wizard of Oz,' what is the name of Dorothy's dog?",
+"Toto",
+"Spot",
+"Rex",
+"Buddy"
+],
+[
+"Which film features the line 'Here's looking at you, kid'?",
+"Casablanca",
+"Gone with the Wind",
+"Citizen Kane",
+"The Maltese Falcon"
+],
+[
+"Who played Jack Dawson in 'Titanic'?",
+"Leonardo DiCaprio",
+"Brad Pitt",
+"Matt Damon",
+"Johnny Depp"
+],
+[
+"What is the highest-grossing film of all time (not adjusted for inflation), as of 2025?",
+"Avatar",
+"Avengers: Endgame",
+"Titanic",
+"Star Wars: The Force Awakens"
+],
+[
+"Which actor played Rocky Balboa?",
+"Sylvester Stallone",
+"Arnold Schwarzenegger",
+"Robert De Niro",
+"Bruce Willis"
+],
+[
+"In 'The Godfather,' what is the family's last name?",
+"Corleone",
+"Soprano",
+"Gambino",
+"Tattaglia"
+],
+[
+"Which movie is about a shark terrorizing the town of Amity Island?",
+"Jaws",
+"The Meg",
+"Deep Blue Sea",
+"Open Water"
+],
+[
+"Who played the Terminator in 'The Terminator' (1984)?",
+"Arnold Schwarzenegger",
+"Sylvester Stallone",
+"Dolph Lundgren",
+"Jean-Claude Van Damme"
+]
+],
+"Television": [
+[
+"What is the name of the coffee shop in 'Friends'?",
+"Central Perk",
+"Monk's Café",
+"The Peach Pit",
+"Luke's Diner"
+],
+[
+"Which TV show features the Dunder Mifflin paper company?",
+"The Office",
+"Parks and Recreation",
+"30 Rock",
+"Superstore"
+],
+[
+"In 'Breaking Bad,' what is Walter White's alias?",
+"Heisenberg",
+"Pinkman",
+"Gus",
+"Saul"
+],
+[
+"What is the name of the bar in 'Cheers'?",
+"Cheers",
+"Moe's",
+"Paddy's Pub",
+"MacLaren's"
+],
+[
+"Which long-running animated show is set in Springfield?",
+"The Simpsons",
+"Family Guy",
+"King of the Hill",
+"Bob's Burgers"
+],
+[
+"What is the name of the diner in 'Seinfeld' where the friends often eat?",
+"Monk's Café",
+"Central Perk",
+"Al's Diner",
+"Arnold's"
+],
+[
+"Which game show has contestants answer in the form of a question?",
+"Jeopardy!",
+"Wheel of Fortune",
+"Family Feud",
+"The Price Is Right"
+],
+[
+"Who was the original host of 'The Tonight Show' for 30 years starting in 1962?",
+"Johnny Carson",
+"Jay Leno",
+"David Letterman",
+"Steve Allen"
+],
+[
+"Which TV series is set in the fictional continent of Westeros?",
+"Game of Thrones",
+"The Witcher",
+"Vikings",
+"The Last Kingdom"
+],
+[
+"In 'M*A*S*H,' what was Hawkeye Pierce's job?",
+"Surgeon",
+"Chaplain",
+"Cook",
+"Radio operator"
+]
+],
+"Music Trivia": [
+[
+"Which band released the album 'Abbey Road'?",
+"The Beatles",
+"The Rolling Stones",
+"The Who",
+"Led Zeppelin"
+],
+[
+"Who is known as the 'King of Rock and Roll'?",
+"Elvis Presley",
+"Chuck Berry",
+"Little Richard",
+"Jerry Lee Lewis"
+],
+[
+"Which singer founded Bad Company after leaving the band Free?",
+"Paul Rodgers",
+"Robert Plant",
+"Rod Stewart",
+"Joe Cocker"
+],
+[
+"Bad Company's 1974 debut album was released on which band's record label, Swan Song?",
+"Led Zeppelin",
+"The Rolling Stones",
+"Deep Purple",
+"The Who"
+],
+[
+"Which Bad Company song was the band's first big hit in 1974?",
+"Can't Get Enough",
+"Shooting Star",
+"Rock 'n' Roll Fantasy",
+"Feel Like Makin' Love"
+],
+[
+"Mick Ralphs of Bad Company had previously played guitar in which band?",
+"Mott the Hoople",
+"Free",
+"King Crimson",
+"Humble Pie"
+],
+[
+"Which artist released the album 'Thriller'?",
+"Michael Jackson",
+"Prince",
+"Lionel Richie",
+"Stevie Wonder"
+],
+[
+"What was the name of Queen's lead singer?",
+"Freddie Mercury",
+"Brian May",
+"Roger Taylor",
+"David Bowie"
+],
+[
+"Which band sang 'Hotel California'?",
+"Eagles",
+"Fleetwood Mac",
+"Lynyrd Skynyrd",
+"The Doobie Brothers"
+],
+[
+"How many strings does a standard guitar have?",
+"6",
+"4",
+"8",
+"12"
+],
+[
+"Which festival in 1969 drew about 400,000 people to a dairy farm in New York?",
+"Woodstock",
+"Monterey Pop",
+"Altamont",
+"Newport Folk Festival"
+]
+],
+"Sports": [
+[
+"How many players are on the field for one team in American football?",
+"11",
+"10",
+"12",
+"9"
+],
+[
+"Which country has won the most FIFA World Cups?",
+"Brazil",
+"Germany",
+"Italy",
+"Argentina"
+],
+[
+"How many holes are played in a standard round of golf?",
+"18",
+"9",
+"12",
+"20"
+],
+[
+"In which sport would you perform a 'slam dunk'?",
+"Basketball",
+"Volleyball",
+"Tennis",
+"Handball"
+],
+[
+"How often are the Summer Olympics held?",
+"Every 4 years",
+"Every 2 years",
+"Every 3 years",
+"Every 5 years"
+],
+[
+"Which MLB team has won the most World Series titles?",
+"New York Yankees",
+"St. Louis Cardinals",
+"Boston Red Sox",
+"Los Angeles Dodgers"
+],
+[
+"Which tennis tournament is played on grass in London?",
+"Wimbledon",
+"U.S. Open",
+"French Open",
+"Australian Open"
+],
+[
+"How many points is a touchdown worth (before the extra point)?",
+"6",
+"7",
+"3",
+"5"
+],
+[
+"Which sport uses the terms 'love,' 'deuce,' and 'ace'?",
+"Tennis",
+"Golf",
+"Cricket",
+"Badminton"
+],
+[
+"What is the term for three strikes in a row in bowling?",
+"Turkey",
+"Hat trick",
+"Triple",
+"Eagle"
+],
+[
+"What is a perfect score in ten-pin bowling?",
+"300",
+"200",
+"250",
+"360"
+]
+],
+"General Knowledge": [
+[
+"How many days are in a leap year?",
+"366",
+"365",
+"364",
+"367"
+],
+[
+"What color do you get by mixing blue and yellow?",
+"Green",
+"Purple",
+"Orange",
+"Brown"
+],
+[
+"How many minutes are in a full day?",
+"1,440",
+"1,200",
+"1,600",
+"2,400"
+],
+[
+"Which is the only U.S. state that begins with the letter 'P'?",
+"Pennsylvania",
+"Pittsburgh",
+"Providence",
+"Puerto Rico"
+],
+[
+"What is the tallest building in the world, as of 2025?",
+"Burj Khalifa",
+"Shanghai Tower",
+"One World Trade Center",
+"Taipei 101"
+],
+[
+"Which planet is closest to the Sun?",
+"Mercury",
+"Venus",
+"Mars",
+"Earth"
+],
+[
+"How many sides does a hexagon have?",
+"6",
+"5",
+"7",
+"8"
+],
+[
+"What is the largest internal organ in the human body?",
+"Liver",
+"Brain",
+"Lungs",
+"Stomach"
+],
+[
+"Which month has the fewest days?",
+"February",
+"April",
+"June",
+"November"
+],
+[
+"What is the currency of the United Kingdom?",
+"Pound sterling",
+"Euro",
+"Dollar",
+"Franc"
+]
+],
+"Art & Mythology": [
+[
+"Who painted the 'Mona Lisa'?",
+"Leonardo da Vinci",
+"Michelangelo",
+"Raphael",
+"Donatello"
+],
+[
+"Who painted the ceiling of the Sistine Chapel?",
+"Michelangelo",
+"Leonardo da Vinci",
+"Raphael",
+"Botticelli"
+],
+[
+"Which artist cut off part of his own ear?",
+"Vincent van Gogh",
+"Pablo Picasso",
+"Claude Monet",
+"Salvador Dalí"
+],
+[
+"Who is the king of the gods in Greek mythology?",
+"Zeus",
+"Poseidon",
+"Hades",
+"Apollo"
+],
+[
+"In Norse mythology, what is the name of Thor's hammer?",
+"Mjölnir",
+"Gungnir",
+"Excalibur",
+"Gram"
+],
+[
+"Which Greek hero had a weak heel?",
+"Achilles",
+"Hercules",
+"Perseus",
+"Odysseus"
+],
+[
+"What is the Roman name for the Greek goddess Aphrodite?",
+"Venus",
+"Minerva",
+"Juno",
+"Diana"
+],
+[
+"Which artist is known for painting soup cans?",
+"Andy Warhol",
+"Roy Lichtenstein",
+"Jackson Pollock",
+"Keith Haring"
+],
+[
+"Salvador Dalí's 'The Persistence of Memory' famously features what?",
+"Melting clocks",
+"Floating apples",
+"A screaming figure",
+"Sunflowers"
+],
+[
+"Who painted 'The Starry Night'?",
+"Vincent van Gogh",
+"Claude Monet",
+"Paul Cézanne",
+"Edvard Munch"
+]
+],
+"Animals & Nature": [
+[
+"What is the largest mammal on Earth?",
+"Blue whale",
+"African elephant",
+"Giraffe",
+"Sperm whale"
+],
+[
+"What is a group of lions called?",
+"A pride",
+"A pack",
+"A herd",
+"A flock"
+],
+[
+"What is the fastest land animal?",
+"Cheetah",
+"Lion",
+"Pronghorn",
+"Greyhound"
+],
+[
+"How many legs does a spider have?",
+"8",
+"6",
+"10",
+"12"
+],
+[
+"What is a baby kangaroo called?",
+"Joey",
+"Kit",
+"Cub",
+"Pup"
+],
+[
+"Which bird is a universal symbol of peace?",
+"Dove",
+"Eagle",
+"Swan",
+"Robin"
+],
+[
+"What do pandas mostly eat?",
+"Bamboo",
+"Eucalyptus",
+"Fish",
+"Berries"
+],
+[
+"Which animal is known as the 'ship of the desert'?",
+"Camel",
+"Horse",
+"Donkey",
+"Elephant"
+],
+[
+"What is the only mammal capable of true flight?",
+"Bat",
+"Flying squirrel",
+"Sugar glider",
+"Colugo"
+],
+[
+"How many hearts does an octopus have?",
+"3",
+"1",
+"2",
+"4"
+]
+]
+}
