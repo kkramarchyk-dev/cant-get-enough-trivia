@@ -7,7 +7,7 @@ A trivia web app for iPhone (or any phone). Free to run, hosted on GitHub Pages.
   hand-written Maryland & Local and Food & Drink banks.
 - **Name That Tune**: 12-second clips from Apple's free song previews.
 - **Sunday Pop Quiz**: opens Sunday 6 PM Eastern, closes Monday 7 PM. 15 questions
-  (12 random + 3 On This Day), the same for everyone, with a shared leaderboard.
+  (12 random + 3 "This Monday in History" questions about the Monday of trivia night), the same for everyone, with a shared leaderboard.
 - **Weekly Briefing**: 10 top stories from the past week (world, politics, business, tech,
   pop culture, sports…), from Wikipedia's Current Events portal.
 - **Christmas greeting** only for whoever opens the link ending in `?for=marty`.

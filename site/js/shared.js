@@ -39,6 +39,13 @@ export function etToDate(key, hour) {
   }
   return new Date(t);
 }
+// The Monday of the next trivia night: today if it's Monday (until 11:59 PM
+// Eastern), otherwise the coming Monday. Starting Tuesday it moves ahead a week.
+export function triviaMonday(today = todayET()) {
+  const [y, m, d] = today.split('-').map(Number);
+  const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0 = Sunday, 1 = Monday
+  return addDays(today, (8 - dow) % 7);
+}
 export function prettyDate(key) {
   const [, m, d] = key.split('-').map(Number);
   return `${MONTHS[m - 1]} ${d}`;
@@ -166,7 +173,7 @@ export function otdQuestion(events, dateKey, rng = Math.random, used = new Set()
   if (rng() < 0.5 && e.text.length <= 120 && fresh3.length >= 3) {
     const wrong = pickDistinct(fresh3, 3, [], rng).map(x => x.text);
     wrong.forEach(t => used.add(t)); // don't reuse these events in later questions
-    return makeQ('On This Day', `Which of these happened on ${day}, ${e.year}?`, e.text, wrong, rng,
+    return makeQ('This Monday in History', `Which of these happened on ${day}, ${e.year}?`, e.text, wrong, rng,
       { note: 'Every option happened on this date, in different years.' });
   }
   if (e.text.includes(String(e.year))) return null;
@@ -180,7 +187,7 @@ export function otdQuestion(events, dateKey, rng = Math.random, used = new Set()
   }
   if (years.size < 4) return null;
   const wrong = [...years].filter(y => y !== e.year).map(String);
-  return makeQ('On This Day', `On ${day}: ${e.text}\n\nIn what year did this happen?`, String(e.year), wrong, rng);
+  return makeQ('This Monday in History', `On ${day}: ${e.text}\n\nIn what year did this happen?`, String(e.year), wrong, rng);
 }
 export function birthQuestion(births, dateKey, rng = Math.random, used = new Set()) {
   const day = prettyDate(dateKey);
@@ -193,7 +200,7 @@ export function birthQuestion(births, dateKey, rng = Math.random, used = new Set
   const p = pick(fresh, rng);
   used.add(p.name);
   const wrong = pickDistinct(people.filter(x => x.name !== p.name), 3, [], rng).map(x => x.name);
-  return makeQ('On This Day', `Born on ${day}, ${p.year}: which ${p.what} is it?`, p.name, wrong, rng,
+  return makeQ('This Monday in History', `Born on ${day}, ${p.year}: which ${p.what} is it?`, p.name, wrong, rng,
     { note: 'Every option was born on this date, in a different year.' });
 }
 
@@ -233,7 +240,7 @@ export function assembleSundayQuiz(weekKey, data) {
   const events = data.otdEvents || [];
   let guard = 0;
   while (history.length < QUIZ_HISTORY_COUNT && events.length >= 4 && guard++ < 40) {
-    const q = take(otdQuestion(events, weekKey, rng, used));
+    const q = take(otdQuestion(events, addDays(weekKey, 1), rng, used)); // trivia is Monday
     if (q) history.push(q);
   }
   for (const row of shuffle((data.classics && data.classics.History) || [], rng)) {

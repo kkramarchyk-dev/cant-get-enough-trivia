@@ -64,7 +64,7 @@ function dieSVG(face = 5, cls = 'die') {
 // ============================================================
 const CATS = [
   { id: 'history', name: 'History', icon: '📜', otdb: [23], label: 'History' },
-  { id: 'onthisday', name: 'On This Day', icon: '📅', kind: 'otd', label: 'On This Day' },
+  { id: 'onthisday', name: 'This Monday in History', icon: '📅', kind: 'otd', label: 'This Monday in History' },
   { id: 'science', name: 'Science', icon: '🔬', otdb: [17, 18, 19], label: 'Science' },
   { id: 'geography', name: 'Geography', icon: '🗺️', otdb: [22], gen: 'capital', label: 'Geography' },
   { id: 'flags', name: 'World Flags', icon: '🏳️', kind: 'flags', label: 'World Flags' },
@@ -120,11 +120,11 @@ async function batchFor(cat) {
   if (cat.kind === 'local') return drawBank(DATA[cat.bank], cat.label, 10);
   if (cat.kind === 'otd') {
     try {
-      const qs = await onThisDayBatch(S.todayET(), 8);
+      const qs = await onThisDayBatch(S.triviaMonday(), 8);
       if (qs.length) return qs;
       throw new Error('empty');
     } catch {
-      offlineNotice = "Couldn't reach Wikipedia's On This Day feed, so here are built-in history questions.";
+      offlineNotice = "Couldn't reach Wikipedia's history feed, so here are built-in history questions.";
       return drawBank(classics('History'), 'History', 10);
     }
   }
@@ -293,7 +293,7 @@ function playHeader() {
   const s = session;
   return h('header', { class: 'bar' },
     h('button', { class: 'icon-btn', 'aria-label': 'Home', onclick: () => go('') }, '✕'),
-    h('div', { class: 'bar-title' }, `${s.cat.icon} ${s.cat.name}`),
+    h('div', { class: 'bar-title' }, `${s.cat.icon} ${s.cat.kind === 'otd' ? 'Monday ' + S.prettyDate(S.triviaMonday()) : s.cat.name}`),
     h('div', { class: 'bar-score' }, `${s.roundScore}/${s.roundCount}`),
   );
 }
@@ -369,7 +369,7 @@ async function quizFor(key, weekly) {
   // Fallback: build it on the phone from the built-in banks. Seeded by the date,
   // so everyone still gets the same questions.
   let otdEvents = [];
-  try { otdEvents = (await fetchOnThisDay(key)).events; } catch { /* use built-in history */ }
+  try { otdEvents = (await fetchOnThisDay(S.addDays(key, 1))).events; } catch { /* use built-in history */ }
   return S.assembleSundayQuiz(key, { ...DATA, otdb: [], otdEvents });
 }
 async function showSunday() {
@@ -652,7 +652,7 @@ function showAbout() {
       h('li', {}, 'Tap the Share button (the square with an arrow).'),
       h('li', {}, 'Scroll down and tap “Add to Home Screen”, then “Add”.')),
     h('h3', {}, 'How it works'),
-    h('p', {}, 'Practice any category as long as you like. Every Sunday at 6 PM Eastern a 15-question Pop Quiz opens (12 random, 3 On This Day). Everyone gets the same questions, and it closes Monday at 7 PM.'),
+    h('p', {}, 'Practice any category as long as you like. Every Sunday at 6 PM Eastern a 15-question Pop Quiz opens (12 random, 3 from This Monday in History). Everyone gets the same questions, and it closes Monday at 7 PM.'),
     h('h3', {}, 'Credits'),
     h('p', { class: 'muted' }, 'Questions from the Open Trivia Database (opentdb.com, CC BY-SA 4.0) plus hand-written ones. On This Day, the Weekly Briefing and element summaries come from Wikipedia (CC BY-SA). Element data from the open Periodic-Table-JSON and PubChem-based datasets. Song previews are provided courtesy of Apple Music. Not affiliated with the band Bad Company.'),
     leaderboardEnabled() ? h('h3', {}, 'Found a problem?') : null,

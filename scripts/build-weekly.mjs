@@ -122,7 +122,7 @@ async function main() {
   const rng = S.seededRng('otdb-' + key);
   const [countries, maryland, food, classics, elements] = await Promise.all(
     ['countries', 'maryland', 'food', 'classics', 'elements'].map(readData));
-  const [otdb, otdEvents, brief] = await Promise.all([openTriviaQuestions(rng), onThisDay(key), briefing(key)]);
+  const [otdb, otdEvents, brief] = await Promise.all([openTriviaQuestions(rng), onThisDay(S.addDays(key, 1)), briefing(key)]);
   const quiz = S.assembleSundayQuiz(key, { otdb, countries, maryland, food, classics, elements, otdEvents });
   const weekly = { weekKey: key, generatedAt: new Date().toISOString(), quiz, briefing: brief };
   await writeFile(out, JSON.stringify(weekly, null, 1) + '\n');
