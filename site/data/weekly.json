@@ -1,128 +1,139 @@
 {
  "weekKey": "2026-12-20",
- "generatedAt": "2026-12-20T05:15:55.269Z",
+ "generatedAt": "2026-12-20T05:21:29.875Z",
  "quiz": [
-  {
-   "id": "q2jvq9w3nt6000",
-   "cat": "Art & Mythology",
-   "q": "Who painted 'The Starry Night'?",
-   "answer": "Vincent van Gogh",
-   "options": [
-    "Claude Monet",
-    "Vincent van Gogh",
-    "Edvard Munch",
-    "Paul Cézanne"
-   ]
-  },
-  {
-   "id": "q34zvse9zl9i00",
-   "cat": "Art & Mythology",
-   "q": "Which artist cut off part of his own ear?",
-   "answer": "Vincent van Gogh",
-   "options": [
-    "Vincent van Gogh",
-    "Pablo Picasso",
-    "Salvador Dalí",
-    "Claude Monet"
-   ]
-  },
-  {
-   "id": "q2tv4d6nawoo0",
-   "cat": "World Flags",
-   "q": "Which country's flag is this?",
-   "answer": "Brunei",
-   "options": [
-    "Jordan",
-    "Pakistan",
-    "South Korea",
-    "Brunei"
-   ],
-   "big": "🇧🇳"
-  },
-  {
-   "id": "q1v6fsecjuahs0",
-   "cat": "This Monday in History",
-   "q": "Which of these happened on December 21, 1911?",
-   "answer": "Moscow's Cathedral of the Immaculate Conception was consecrated.",
-   "options": [
-    "The United Nations adopted the International Convention on the Elimination of All Forms of Racial Discrimination.",
-    "The world's heaviest aircraft, the Antonov An-225 Mriya, made its first flight.",
-    "The Pilgrims aboard the Mayflower landed at present-day Plymouth, Massachusetts, to establish the Plymouth Colony.",
-    "Moscow's Cathedral of the Immaculate Conception was consecrated."
-   ],
-   "note": "Every option happened on this date, in different years."
-  },
-  {
-   "id": "q2flydh5d1fr40",
-   "cat": "General Knowledge",
-   "q": "Which month has the fewest days?",
-   "answer": "February",
-   "options": [
-    "April",
-    "November",
-    "June",
-    "February"
-   ]
-  },
-  {
-   "id": "q3p8tvj4ka7s00",
-   "cat": "This Monday in History",
-   "q": "On December 21: Lieutenant Kijé, the first film composition by Sergei Prokofiev (pictured), premiered.\n\nIn what year did this happen?",
-   "answer": "1934",
-   "options": [
-    "1944",
-    "1928",
-    "1934",
-    "1932"
-   ]
-  },
   {
    "id": "q132ygnvc8mdc0",
    "cat": "Food & Drink",
    "q": "What kind of fish is traditionally used to make lox?",
    "answer": "Salmon",
    "options": [
-    "Trout",
-    "Cod",
     "Whitefish",
-    "Salmon"
+    "Cod",
+    "Salmon",
+    "Trout"
    ]
   },
   {
-   "id": "q34l5g69fgpc00",
+   "id": "q3md7prnpuuw00",
    "cat": "Periodic Table",
-   "q": "Which element has the symbol Na?",
-   "answer": "Sodium",
+   "q": "What is the chemical symbol for Calcium?",
+   "answer": "Ca",
    "options": [
-    "Neodymium",
-    "Nobelium",
-    "Sodium",
-    "Nickel"
+    "Cu",
+    "Cr",
+    "Ca",
+    "Ce"
    ],
-   "elementN": 11
+   "elementN": 20
   },
   {
-   "id": "q1wgwesnk88zk0",
-   "cat": "Music Trivia",
-   "q": "Which artist released the album 'Thriller'?",
-   "answer": "Michael Jackson",
+   "id": "q32c9vmyirm200",
+   "cat": "Sports",
+   "q": "Which of these jersey numbers has Shaquille O'Neal never worn?",
+   "answer": "35",
    "options": [
-    "Stevie Wonder",
-    "Michael Jackson",
-    "Lionel Richie",
-    "Prince"
+    "35",
+    "32",
+    "33",
+    "36"
    ]
   },
   {
-   "id": "q2fx0zxm6cpz40",
-   "cat": "Movies",
-   "q": "Who played Jack Dawson in 'Titanic'?",
-   "answer": "Leonardo DiCaprio",
+   "id": "q1ompgp2b010g0",
+   "cat": "World Flags",
+   "q": "Which country's flag is this?",
+   "answer": "Malaysia",
    "options": [
-    "Brad Pitt",
-    "Leonardo DiCaprio",
-    "Matt Damon",
-    "Johnny Depp"
+    "Pakistan",
+    "Kyrgyzstan",
+    "Georgia",
+    "Malaysia"
+   ],
+   "big": "🇲🇾"
+  },
+  {
+   "id": "q1uy1uwl6a2io0",
+   "cat": "Music Trivia",
+   "q": "Ringo Starr of The Beatles mainly played what instrument?",
+   "answer": "Drums",
+   "options": [
+    "Bass",
+    "Piano",
+    "Drums",
+    "Guitar"
+   ]
+  },
+  {
+   "id": "q2jh7rxk620400",
+   "cat": "Science",
+   "q": "What does SSD stand for in the context of computer storage?",
+   "answer": " Solid State Drive",
+   "options": [
+    "Software Storage Device",
+    " Solid State Drive",
+    "Secure System Disk",
+    "Super Speed Data"
+   ]
+  },
+  {
+   "id": "q26aj94wqslsw0",
+   "cat": "This Monday in History",
+   "q": "On December 21: In accordance with the Oslo II Accord, Israeli troops withdrew from Bethlehem in preparation for the transfer of control to the Palestinian National Authority.\n\nIn what year did this happen?",
+   "answer": "1995",
+   "options": [
+    "1993",
+    "1995",
+    "1994",
+    "1991"
+   ]
+  },
+  {
+   "id": "q2k3p1dr2hqe00",
+   "cat": "History",
+   "q": "Who is believed to have been the first European to 'discover' the land of New Zealand?",
+   "answer": "Abel Tasman",
+   "options": [
+    "Abel Tasman",
+    "Jeanne Baré",
+    "John Cabot ",
+    "Christopher Columbus"
+   ]
+  },
+  {
+   "id": "q2ua4wuzk6q600",
+   "cat": "History",
+   "q": "Abolitionist John Brown raided the arsenal in which Virginia Town?",
+   "answer": "Harper's Ferry",
+   "options": [
+    "Harrisonburg",
+    "Harper's Ferry",
+    "Martinsburg",
+    "Richmond"
+   ]
+  },
+  {
+   "id": "q3nc5du916ik00",
+   "cat": "This Monday in History",
+   "q": "On December 21: Nepal and the United Kingdom signed the first treaty that defined the international status of Nepal as an independent and a sovereign nation.\n\nIn what year did this happen?",
+   "answer": "1923",
+   "options": [
+    "1934",
+    "1923",
+    "1912",
+    "1915"
+   ]
+  },
+  {
+   "id": "q37j4iso6kg800",
+   "cat": "Music Trivia",
+   "q": "Who had a US and UK number 1 hit in 1962 with the instrumental, 'Telstar'?",
+   "answer": "The Tornados",
+   "options": [
+    "The Ventures",
+    "The Spotnicks",
+    "The Tornados",
+    "The Tremeloes"
    ]
   },
   {
@@ -131,58 +142,46 @@
    "q": "Where in Maryland is Edgar Allan Poe buried?",
    "answer": "Baltimore",
    "options": [
-    "Ellicott City",
-    "Annapolis",
     "Baltimore",
-    "Frederick"
+    "Frederick",
+    "Annapolis",
+    "Ellicott City"
    ]
   },
   {
-   "id": "q3ufajifo7i000",
-   "cat": "Music Trivia",
-   "q": "Which Bad Company song was the band's first big hit in 1974?",
-   "answer": "Can't Get Enough",
+   "id": "qry01j1v6ggg0",
+   "cat": "Sports",
+   "q": "Which professional wrestler fell from the rafters to his death during a live Pay-Per-View event in 1999?",
+   "answer": "Owen Hart",
    "options": [
-    "Rock 'n' Roll Fantasy",
-    "Shooting Star",
-    "Can't Get Enough",
-    "Feel Like Makin' Love"
+    "Owen Hart",
+    "Chris Benoit",
+    "Lex Luger",
+    "Al Snow"
    ]
   },
   {
-   "id": "q1ssdb65122680",
+   "id": "q3j92qaa2ao000",
    "cat": "This Monday in History",
-   "q": "On December 21: HMS Challenger departed Portsmouth on a scientific expedition that laid the foundations of oceanography.\n\nIn what year did this happen?",
-   "answer": "1872",
+   "q": "On December 21: Moscow's Cathedral of the Immaculate Conception was consecrated.\n\nIn what year did this happen?",
+   "answer": "1911",
    "options": [
-    "1873",
-    "1880",
-    "1872",
-    "1870"
+    "1908",
+    "1898",
+    "1892",
+    "1911"
    ]
   },
   {
-   "id": "q2d17nnwyi1340",
-   "cat": "Art & Mythology",
-   "q": "Which artist is known for painting soup cans?",
-   "answer": "Andy Warhol",
+   "id": "q1g0n0qwhsyjk0",
+   "cat": "Movies",
+   "q": "Before getting the shotgun, what did the titular hobo in 'Hobo with a Shotgun' want to purchase?",
+   "answer": "a lawnmower",
    "options": [
-    "Andy Warhol",
-    "Keith Haring",
-    "Jackson Pollock",
-    "Roy Lichtenstein"
-   ]
-  },
-  {
-   "id": "q3lwterdbz1400",
-   "cat": "Science",
-   "q": "What is H2O more commonly known as?",
-   "answer": "Water",
-   "options": [
-    "Ammonia",
-    "Hydrogen peroxide",
-    "Water",
-    "Salt"
+    "a revolver",
+    "a suit",
+    "a lawnmower",
+    "a guitar"
    ]
   }
  ],
