@@ -1,6 +1,6 @@
 {
  "weekKey": "2026-12-20",
- "generatedAt": "2026-12-20T05:21:29.875Z",
+ "generatedAt": "2026-12-20T05:51:43.338Z",
  "quiz": [
   {
    "id": "q132ygnvc8mdc0",
@@ -28,15 +28,15 @@
    "elementN": 20
   },
   {
-   "id": "q32c9vmyirm200",
-   "cat": "Sports",
-   "q": "Which of these jersey numbers has Shaquille O'Neal never worn?",
-   "answer": "35",
+   "id": "qtz058gyye4w0",
+   "cat": "Music Trivia",
+   "q": "Who is the lead singer of The Lumineers?",
+   "answer": "Wesley Schultz",
    "options": [
-    "35",
-    "32",
-    "33",
-    "36"
+    "Wesley Schultz",
+    "Jay Van Dyke",
+    "Neyla Pekarek",
+    "Jeremiah Fraites"
    ]
   },
   {
@@ -53,27 +53,27 @@
    "big": "🇲🇾"
   },
   {
-   "id": "q1uy1uwl6a2io0",
-   "cat": "Music Trivia",
-   "q": "Ringo Starr of The Beatles mainly played what instrument?",
-   "answer": "Drums",
+   "id": "q3f9u66v8sxk00",
+   "cat": "Geography",
+   "q": "What is the capital of South Korea?",
+   "answer": "Seoul",
    "options": [
-    "Bass",
-    "Piano",
-    "Drums",
-    "Guitar"
+    "Taegu",
+    "Kitakyushu",
+    "Pyongyang",
+    "Seoul"
    ]
   },
   {
-   "id": "q2jh7rxk620400",
-   "cat": "Science",
-   "q": "What does SSD stand for in the context of computer storage?",
-   "answer": " Solid State Drive",
+   "id": "qhtg6nniawls0",
+   "cat": "Music Trivia",
+   "q": "Ozzy Osbourne was the lead singer for what metal band?",
+   "answer": "Black Sabbath",
    "options": [
-    "Software Storage Device",
-    " Solid State Drive",
-    "Secure System Disk",
-    "Super Speed Data"
+    "Judas Priest",
+    "Iron Maiden",
+    "AC/DC",
+    "Black Sabbath"
    ]
   },
   {
@@ -89,27 +89,27 @@
    ]
   },
   {
-   "id": "q2k3p1dr2hqe00",
-   "cat": "History",
-   "q": "Who is believed to have been the first European to 'discover' the land of New Zealand?",
-   "answer": "Abel Tasman",
+   "id": "q1fvadttoep5s0",
+   "cat": "Television",
+   "q": "Baron Silas Greenback is the arch nemesis of which cartoon hero?",
+   "answer": "Danger Mouse",
    "options": [
-    "Abel Tasman",
-    "Jeanne Baré",
-    "John Cabot ",
-    "Christopher Columbus"
+    "Bananaman",
+    "SuperTed",
+    "Danger Mouse",
+    "Captain Star"
    ]
   },
   {
-   "id": "q2ua4wuzk6q600",
+   "id": "q21u6mtfbjxz40",
    "cat": "History",
-   "q": "Abolitionist John Brown raided the arsenal in which Virginia Town?",
-   "answer": "Harper's Ferry",
+   "q": "Which one of these was not a beach landing site in the Invasion of Normandy?",
+   "answer": "Silver",
    "options": [
-    "Harrisonburg",
-    "Harper's Ferry",
-    "Martinsburg",
-    "Richmond"
+    "Juno",
+    "Silver",
+    "Sword",
+    "Gold"
    ]
   },
   {
@@ -125,15 +125,15 @@
    ]
   },
   {
-   "id": "q37j4iso6kg800",
-   "cat": "Music Trivia",
-   "q": "Who had a US and UK number 1 hit in 1962 with the instrumental, 'Telstar'?",
-   "answer": "The Tornados",
+   "id": "q2aen0zt4284k0",
+   "cat": "Pop Culture",
+   "q": "What is the name of the city that The Flintstones is based in?",
+   "answer": "Bedrock",
    "options": [
-    "The Ventures",
-    "The Spotnicks",
-    "The Tornados",
-    "The Tremeloes"
+    "Stoneville",
+    "Boulder City",
+    "Rockhampton",
+    "Bedrock"
    ]
   },
   {
@@ -149,15 +149,15 @@
    ]
   },
   {
-   "id": "qry01j1v6ggg0",
-   "cat": "Sports",
-   "q": "Which professional wrestler fell from the rafters to his death during a live Pay-Per-View event in 1999?",
-   "answer": "Owen Hart",
+   "id": "q35pgqxa2ycc00",
+   "cat": "Art & Mythology",
+   "q": "What is the name of the Japanese art of folding paper into decorative shapes and figures?",
+   "answer": "Origami",
    "options": [
-    "Owen Hart",
-    "Chris Benoit",
-    "Lex Luger",
-    "Al Snow"
+    "Ukiyo-e",
+    "Sumi-e",
+    "Origami",
+    "Haiku"
    ]
   },
   {
@@ -173,15 +173,15 @@
    ]
   },
   {
-   "id": "q1g0n0qwhsyjk0",
-   "cat": "Movies",
-   "q": "Before getting the shotgun, what did the titular hobo in 'Hobo with a Shotgun' want to purchase?",
-   "answer": "a lawnmower",
+   "id": "qry01j1v6ggg0",
+   "cat": "Sports",
+   "q": "Which professional wrestler fell from the rafters to his death during a live Pay-Per-View event in 1999?",
+   "answer": "Owen Hart",
    "options": [
-    "a revolver",
-    "a suit",
-    "a lawnmower",
-    "a guitar"
+    "Al Snow",
+    "Lex Luger",
+    "Chris Benoit",
+    "Owen Hart"
    ]
   }
  ],
@@ -192,20 +192,20 @@
    {
     "category": "World",
     "emoji": "🌍",
-    "date": "2026-12-19",
-    "text": "Israeli attacks result in the deaths of eight Palestinians, including a girl and a man who died from wounds sustained the previous night, and three killed in an Israeli strike on a police station in Khan Younis.",
-    "topicUrl": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_(2023%E2%80%93present)",
-    "sourceUrl": "https://aa.com.tr/en/middle-east/israeli-attacks-kill-8-palestinians-including-girl-injure-at-least-8-others-in-gaza/4164386",
-    "sourceName": "Anadolu Agency"
+    "date": "2026-12-17",
+    "text": "A U.S. official says some Cuban leaders have asked the United States for help to leave the country amid an ongoing blockade, deepening economic crisis in the country, nationwide blackouts and the threat by the U.S. government of a military invasion.",
+    "topicUrl": "https://en.wikipedia.org/wiki/Cuba%E2%80%93United_States_relations",
+    "sourceUrl": "https://www.france24.com/en/live-news/20261217-some-cuba-leaders-have-asked-us-for-help-to-leave-country-us-official",
+    "sourceName": "AFP via France 24"
    },
    {
     "category": "World",
     "emoji": "🌍",
-    "date": "2026-12-19",
-    "text": "At least seven people are killed and at least 62 others are injured in clashes between Awami League supporters and security forces in Muksudpur Upazila, Gopalganj District, and Rajoir Upazila, Madaripur District, Bangladesh.",
-    "topicUrl": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-    "sourceUrl": "https://www.tbsnews.net/bangladesh/death-toll-rises-7-al-activists-law-enforcers-clash-gopalganj-madaripur-1637221",
-    "sourceName": "The Business Standard"
+    "date": "2026-12-15",
+    "text": "President Abelardo de la Espriella formally severs diplomatic relations with Cuba and Nicaragua, ordering both countries' diplomatic personnel to leave within 24 hours.",
+    "topicUrl": "https://en.wikipedia.org/wiki/Colombia%E2%80%93Cuba_relations",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/15/colombia-cuts-ties-with-cuba-and-nicaragua-orders-diplomats-to-leave",
+    "sourceName": "Al Jazeera"
    },
    {
     "category": "Politics",
