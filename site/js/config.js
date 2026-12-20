@@ -20,10 +20,10 @@ export const GIFT = {
 // See README.md, "Set up the leaderboard". Leave apiKey '' to switch the leaderboard off.
 // (These values are safe to be public: access is controlled by firestore.rules.)
 export const FIREBASE_CONFIG = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  apiKey: 'AIzaSyBoUOupCZxKS212SAlfbV-0JMQqvE4NS1g',
+  authDomain: 'bad-company-trivia.firebaseapp.com',
+  projectId: 'bad-company-trivia',
+  storageBucket: 'bad-company-trivia.firebasestorage.app',
+  messagingSenderId: '399918326067',
+  appId: '1:399918326067:web:c46eeb048e86029298de46',
 };
