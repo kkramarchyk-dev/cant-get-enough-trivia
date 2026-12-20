@@ -1,39 +1,11 @@
 {
- "updated": "2026-12-20T04:31:51.396Z",
+ "updated": "2026-12-20T04:35:09.526Z",
  "songs": [
-  {
-   "a": "Elton John",
-   "t": "Step into Christmas",
-   "y": 1973,
-   "g": "pop",
-   "chart": true
-  },
   {
    "a": "Ella Langley",
    "t": "Choosin' Texas",
    "y": 2025,
    "g": "country",
-   "chart": true
-  },
-  {
-   "a": "Chuck Berry",
-   "t": "Run Rudolph Run",
-   "y": 1958,
-   "g": "modern-rock",
-   "chart": true
-  },
-  {
-   "a": "Wham!",
-   "t": "Last Christmas",
-   "y": 1984,
-   "g": "pop",
-   "chart": true
-  },
-  {
-   "a": "Taylor Swift",
-   "t": "Christmas Tree Farm",
-   "y": 2019,
-   "g": "pop",
    "chart": true
   },
   {
@@ -55,20 +27,6 @@
    "t": "Been By Now",
    "y": 2026,
    "g": "country",
-   "chart": true
-  },
-  {
-   "a": "Paul McCartney",
-   "t": "Wonderful Christmastime (Edited Version)",
-   "y": 1980,
-   "g": "modern-rock",
-   "chart": true
-  },
-  {
-   "a": "Olivia Rodrigo",
-   "t": "take me home (4 christmas)",
-   "y": 2026,
-   "g": "pop",
    "chart": true
   },
   {
@@ -132,13 +90,6 @@
    "t": "Lies (feat. Lana Del Rey)",
    "y": 2026,
    "g": "country",
-   "chart": true
-  },
-  {
-   "a": "Judy Garland",
-   "t": "Have Yourself A Merry Little Christmas",
-   "y": 1994,
-   "g": "pop",
    "chart": true
   },
   {
