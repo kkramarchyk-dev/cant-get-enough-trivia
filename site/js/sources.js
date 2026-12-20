@@ -98,7 +98,7 @@ const norm = s => String(s).toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').replac
 export const songLabel = s => `${s.t.replace(/\s*\(feat\..*?\)/i, '')} · ${s.a}`;
 export async function findPreview(song) {
   const term = encodeURIComponent(`${song.a} ${song.t.replace(/\(feat\..*?\)/i, '')}`);
-  const r = await jsonp(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=15&country=US`);
+  const r = await jsonp(`https://itunes.apple.com/search?term=${term}&entity=song&limit=15&country=US`);
   const results = (r.results || []).filter(x => x.previewUrl);
   const a = norm(song.a), t = norm(song.t).slice(0, 12);
   const best = results.find(x => norm(x.artistName).includes(a.slice(0, 8)) && norm(x.trackName).startsWith(t))
