@@ -162,10 +162,9 @@ export function otdQuestion(events, dateKey, rng = Math.random, used = new Set()
   const e = pick(pleasant.length ? pleasant : base, rng);
   used.add(e.text);
   const others = evs.filter(x => x.year !== e.year && x.text !== e.text);
-  const shortOthers = others.filter(x => x.text.length <= 120 && !GRIM.test(x.text));
-  if (rng() < 0.5 && e.text.length <= 120 && shortOthers.length >= 3) {
-    const pool = shortOthers.filter(x => !used.has(x.text));
-    const wrong = pickDistinct(pool.length >= 3 ? pool : shortOthers, 3, [], rng).map(x => x.text);
+  const fresh3 = others.filter(x => x.text.length <= 120 && !GRIM.test(x.text) && !used.has(x.text));
+  if (rng() < 0.5 && e.text.length <= 120 && fresh3.length >= 3) {
+    const wrong = pickDistinct(fresh3, 3, [], rng).map(x => x.text);
     wrong.forEach(t => used.add(t)); // don't reuse these events in later questions
     return makeQ('On This Day', `Which of these happened on ${day}, ${e.year}?`, e.text, wrong, rng,
       { note: 'Every option happened on this date, in different years.' });
