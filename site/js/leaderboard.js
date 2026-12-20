@@ -4,6 +4,14 @@ import { FIREBASE_CONFIG } from './config.js';
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2';
 let conn = null;
 
+// Private groups ("crews"): a secret code in the link puts this phone on a
+// separate board that only people with the same link can see.
+export const CREW_RE = /^[A-Za-z0-9]{24,64}$/;
+export function currentCrew() {
+  try { const c = JSON.parse(localStorage.getItem('cge:crew') || 'null'); return c && CREW_RE.test(c.code) ? c : null; } catch { return null; }
+}
+const scoresPath = week => { const c = currentCrew(); return c ? ['crews', c.code, 'weeks', week, 'scores'] : ['weeks', week, 'scores']; };
+
 export const leaderboardEnabled = () => !!(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
 
 function connect() {
@@ -20,7 +28,7 @@ function connect() {
 
 export async function submitScore(week, { name, score, total, seconds }) {
   const { fs, db } = await connect();
-  await fs.addDoc(fs.collection(db, 'weeks', week, 'scores'), {
+  await fs.addDoc(fs.collection(db, ...scoresPath(week)), {
     name: String(name).slice(0, 20), score, total, seconds: Math.round(seconds),
     createdAt: fs.serverTimestamp(),
   });
@@ -29,7 +37,7 @@ export async function submitScore(week, { name, score, total, seconds }) {
 // Small group, so fetch everything and sort here (avoids needing a database index).
 export async function getScores(week) {
   const { fs, db } = await connect();
-  const snap = await fs.getDocs(fs.query(fs.collection(db, 'weeks', week, 'scores'), fs.limit(500)));
+  const snap = await fs.getDocs(fs.query(fs.collection(db, ...scoresPath(week)), fs.limit(500)));
   return snap.docs.map(d => d.data())
     .sort((a, b) => (b.score - a.score) || (a.seconds - b.seconds));
 }

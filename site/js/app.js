@@ -1,6 +1,6 @@
 import * as S from './shared.js';
 import { fetchOTDB, onThisDayBatch, fetchOnThisDay, findPreview, tuneQuestion } from './sources.js';
-import { leaderboardEnabled, submitScore, getScores, submitReport } from './leaderboard.js';
+import { leaderboardEnabled, submitScore, getScores, submitReport, currentCrew, CREW_RE } from './leaderboard.js';
 import { GIFT } from './config.js';
 
 // ============================================================
@@ -9,6 +9,10 @@ import { GIFT } from './config.js';
 const params = new URLSearchParams(location.search);
 const PREVIEW = params.get('preview'); // 'sunday' or 'greeting' (for testing)
 if ((params.get('for') || '').toLowerCase() === GIFT.recipient.toLowerCase()) localStorage.setItem('cge:isRecipient', 'true');
+// Private crew link: ?crew=<secret code>&name=<group name>
+if (CREW_RE.test(params.get('crew') || '')) {
+  localStorage.setItem('cge:crew', JSON.stringify({ code: params.get('crew'), name: (params.get('name') || 'Private group').slice(0, 40) }));
+}
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem('cge:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -473,7 +477,7 @@ async function renderBoard(box, week, myName) {
   box.append(h('p', { class: 'muted' }, 'Loading leaderboard…'));
   try {
     const rows = await getScores(week);
-    fill(box, h('h3', {}, week === 'preview' ? 'Test leaderboard' : `Leaderboard · week of ${S.prettyDate(week)}`),
+    fill(box, h('h3', {}, (currentCrew() ? `🔒 ${currentCrew().name} · ` : '') + (week === 'preview' ? 'Test leaderboard' : `Leaderboard · week of ${S.prettyDate(week)}`)),
       rows.length ? h('ol', { class: 'board' }, rows.map((r, i) => h('li', { class: r.name === myName ? 'me' : '' },
         h('span', { class: 'rank' }, i === 0 ? '🏆' : String(i + 1)),
         h('span', { class: 'name' }, r.name),
@@ -775,7 +779,8 @@ function showHome() {
     h('header', { class: 'hero' },
       h('h1', { class: 'logo' }, "Can't Get Enough"),
       h('p', { class: 'tagline' }, 'Bad Company Trivia Training'),
-      isRecipient() ? h('p', { class: 'hello' }, `Welcome back, ${GIFT.recipient}.`) : null),
+      isRecipient() ? h('p', { class: 'hello' }, `Welcome back, ${GIFT.recipient}.`) : null,
+      currentCrew() ? h('p', { class: 'crew-badge' }, `🔒 ${currentCrew().name} · private leaderboard`) : null),
     sunday,
     h('button', { class: 'brief-card', onclick: () => go('briefing') },
       h('span', { class: 'cat-icon' }, '📰'),
@@ -807,6 +812,9 @@ function showAbout() {
     h('p', {}, 'Practice any category as long as you like. Every Sunday at 6 PM Eastern a 15-question Pop Quiz opens (12 random, 3 from This Monday in History). Everyone gets the same questions, and it closes Monday at 7 PM.'),
     h('h3', {}, 'Credits'),
     h('p', { class: 'muted' }, 'Questions from the Open Trivia Database (opentdb.com, CC BY-SA 4.0) plus hand-written ones. On This Day, the Weekly Briefing and element summaries come from Wikipedia (CC BY-SA). Element data from the open Periodic-Table-JSON and PubChem-based datasets. Maps from the U.S. Census Bureau and Natural Earth (public domain) via us-atlas and world-atlas; country details from countries-list. Song previews are provided courtesy of Apple Music. Not affiliated with the band Bad Company.'),
+    currentCrew() ? h('h3', {}, `🔒 ${currentCrew().name}`) : null,
+    currentCrew() ? h('p', { class: 'muted' }, 'Your Sunday scores go to this private leaderboard, which only people with your group\u2019s link can see. Share that same link to invite someone.') : null,
+    currentCrew() ? h('button', { class: 'btn ghost', onclick: () => { if (confirm(`Leave ${currentCrew().name}? You'll go back to the main leaderboard. You can rejoin with the link.`)) { localStorage.removeItem('cge:crew'); go(''); } } }, `Leave ${currentCrew().name}`) : null,
     leaderboardEnabled() ? h('h3', {}, 'Found a problem?') : null,
     leaderboardEnabled() ? h('p', { class: 'muted' }, 'Spot a wrong answer? Tap \u201c⚑ Report a problem\u201d under any question. For anything else:') : null,
     leaderboardEnabled() ? h('button', { class: 'btn', onclick: () => reportSheet() }, 'Report a bug') : null,
