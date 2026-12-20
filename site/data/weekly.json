@@ -1,152 +1,79 @@
 {
  "weekKey": "2026-12-20",
- "generatedAt": "2026-12-20T05:03:50.497Z",
+ "generatedAt": "2026-12-20T05:15:55.269Z",
  "quiz": [
   {
-   "id": "q28jwg88indz40",
-   "cat": "On This Day",
-   "q": "Which of these happened on December 20, 1980?",
-   "answer": "NBC aired the American football match between the New York Jets and the Miami Dolphins without announcers.",
+   "id": "q2jvq9w3nt6000",
+   "cat": "Art & Mythology",
+   "q": "Who painted 'The Starry Night'?",
+   "answer": "Vincent van Gogh",
    "options": [
-    "NBC aired the American football match between the New York Jets and the Miami Dolphins without announcers.",
-    "Cardinal Jacques Fournier, a Cistercian monk, was elected Pope Benedict XII.",
-    "The superhero Captain America made his first published appearance in the comic book Captain America Comics #1.",
-    "Portugal transferred the sovereignty over Macau, which it had administered since the mid–16th century, to China."
+    "Claude Monet",
+    "Vincent van Gogh",
+    "Edvard Munch",
+    "Paul Cézanne"
+   ]
+  },
+  {
+   "id": "q34zvse9zl9i00",
+   "cat": "Art & Mythology",
+   "q": "Which artist cut off part of his own ear?",
+   "answer": "Vincent van Gogh",
+   "options": [
+    "Vincent van Gogh",
+    "Pablo Picasso",
+    "Salvador Dalí",
+    "Claude Monet"
+   ]
+  },
+  {
+   "id": "q2tv4d6nawoo0",
+   "cat": "World Flags",
+   "q": "Which country's flag is this?",
+   "answer": "Brunei",
+   "options": [
+    "Jordan",
+    "Pakistan",
+    "South Korea",
+    "Brunei"
+   ],
+   "big": "🇧🇳"
+  },
+  {
+   "id": "q1v6fsecjuahs0",
+   "cat": "This Monday in History",
+   "q": "Which of these happened on December 21, 1911?",
+   "answer": "Moscow's Cathedral of the Immaculate Conception was consecrated.",
+   "options": [
+    "The United Nations adopted the International Convention on the Elimination of All Forms of Racial Discrimination.",
+    "The world's heaviest aircraft, the Antonov An-225 Mriya, made its first flight.",
+    "The Pilgrims aboard the Mayflower landed at present-day Plymouth, Massachusetts, to establish the Plymouth Colony.",
+    "Moscow's Cathedral of the Immaculate Conception was consecrated."
    ],
    "note": "Every option happened on this date, in different years."
   },
   {
-   "id": "q3daxn62amps00",
-   "cat": "Movies",
-   "q": "Which movie contains the quote, \"Say hello to my little friend!\"?",
-   "answer": "Scarface",
-   "options": [
-    "Reservoir Dogs",
-    "Scarface",
-    "Goodfellas",
-    "Heat"
-   ]
-  },
-  {
-   "id": "qyxot50lqq680",
+   "id": "q2flydh5d1fr40",
    "cat": "General Knowledge",
-   "q": "What English word means to \"think deeply\"?",
-   "answer": "Contemplate",
+   "q": "Which month has the fewest days?",
+   "answer": "February",
    "options": [
-    "Confiscate",
-    "Condensate",
-    "Contemplate",
-    "Constipate"
+    "April",
+    "November",
+    "June",
+    "February"
    ]
   },
   {
-   "id": "q9irr0pj49tc0",
-   "cat": "Television",
-   "q": "When Donkey Kong died in the \"Donkey Kong Country\" episode \"It's a Wonderful Life\", who was his guardian angel?",
-   "answer": "Eddie the Mean Old Yeti",
+   "id": "q3p8tvj4ka7s00",
+   "cat": "This Monday in History",
+   "q": "On December 21: Lieutenant Kijé, the first film composition by Sergei Prokofiev (pictured), premiered.\n\nIn what year did this happen?",
+   "answer": "1934",
    "options": [
-    "Kiddy Kong",
-    "King K. Rool",
-    "Eddie the Mean Old Yeti",
-    "Diddy Kong"
-   ]
-  },
-  {
-   "id": "q17dulgq4f0yo0",
-   "cat": "Maryland & Local",
-   "q": "Where in Maryland is Edgar Allan Poe buried?",
-   "answer": "Baltimore",
-   "options": [
-    "Baltimore",
-    "Frederick",
-    "Annapolis",
-    "Ellicott City"
-   ]
-  },
-  {
-   "id": "q17e2g5wwv7mo0",
-   "cat": "On This Day",
-   "q": "On December 20: Experimental Breeder Reactor I (EBR-I) near Arco, Idaho, U.S., became the world's first operating nuclear power plant, generating electricity to turn on four 200-watt light bulbs (pictured).\n\nIn what year did this happen?",
-   "answer": "1951",
-   "options": [
-    "1949",
-    "1942",
-    "1938",
-    "1951"
-   ]
-  },
-  {
-   "id": "q1ompgp2b010g0",
-   "cat": "World Flags",
-   "q": "Which country's flag is this?",
-   "answer": "Malaysia",
-   "options": [
-    "Pakistan",
-    "Kyrgyzstan",
-    "Georgia",
-    "Malaysia"
-   ],
-   "big": "🇲🇾"
-  },
-  {
-   "id": "q3dtig83cr1600",
-   "cat": "Science",
-   "q": "On a standard American QWERTY keyboard, what symbol will you enter if you hold the shift key and press 1?",
-   "answer": "Exclamation Mark",
-   "options": [
-    "Percent Sign",
-    "Exclamation Mark",
-    "Asterisk",
-    "Dollar Sign"
-   ]
-  },
-  {
-   "id": "qbn677z1c5gg0",
-   "cat": "On This Day",
-   "q": "On December 20: £26.5 million in cash was stolen from the headquarters of Northern Bank in Belfast, Northern Ireland, in one of the largest bank robberies in British history.\n\nIn what year did this happen?",
-   "answer": "2004",
-   "options": [
-    "2002",
-    "2004",
-    "2003",
-    "2000"
-   ]
-  },
-  {
-   "id": "q1tva9zn1sq8w0",
-   "cat": "Science",
-   "q": "In the hexadecimal system, what number comes after 9?",
-   "answer": "The Letter A",
-   "options": [
-    "10",
-    "The Number 0",
-    "The Letter A",
-    "16"
-   ]
-  },
-  {
-   "id": "q3md7prnpuuw00",
-   "cat": "Periodic Table",
-   "q": "What is the chemical symbol for Calcium?",
-   "answer": "Ca",
-   "options": [
-    "Cu",
-    "Cr",
-    "Ca",
-    "Ce"
-   ],
-   "elementN": 20
-  },
-  {
-   "id": "q1w8sj0celyow0",
-   "cat": "History",
-   "q": "Who succeeded Joseph Stalin as General Secretary of the Communist Party of the Soviet Union?",
-   "answer": "Nikita Khrushchev",
-   "options": [
-    "Nikita Khrushchev",
-    "Leonid Brezhnev",
-    "Mikhail Gorbachev",
-    "Boris Yeltsin"
+    "1944",
+    "1928",
+    "1934",
+    "1932"
    ]
   },
   {
@@ -155,34 +82,107 @@
    "q": "What kind of fish is traditionally used to make lox?",
    "answer": "Salmon",
    "options": [
-    "Whitefish",
+    "Trout",
     "Cod",
-    "Salmon",
-    "Trout"
+    "Whitefish",
+    "Salmon"
    ]
   },
   {
-   "id": "q38blfyghh0e00",
+   "id": "q34l5g69fgpc00",
+   "cat": "Periodic Table",
+   "q": "Which element has the symbol Na?",
+   "answer": "Sodium",
+   "options": [
+    "Neodymium",
+    "Nobelium",
+    "Sodium",
+    "Nickel"
+   ],
+   "elementN": 11
+  },
+  {
+   "id": "q1wgwesnk88zk0",
+   "cat": "Music Trivia",
+   "q": "Which artist released the album 'Thriller'?",
+   "answer": "Michael Jackson",
+   "options": [
+    "Stevie Wonder",
+    "Michael Jackson",
+    "Lionel Richie",
+    "Prince"
+   ]
+  },
+  {
+   "id": "q2fx0zxm6cpz40",
+   "cat": "Movies",
+   "q": "Who played Jack Dawson in 'Titanic'?",
+   "answer": "Leonardo DiCaprio",
+   "options": [
+    "Brad Pitt",
+    "Leonardo DiCaprio",
+    "Matt Damon",
+    "Johnny Depp"
+   ]
+  },
+  {
+   "id": "q17dulgq4f0yo0",
+   "cat": "Maryland & Local",
+   "q": "Where in Maryland is Edgar Allan Poe buried?",
+   "answer": "Baltimore",
+   "options": [
+    "Ellicott City",
+    "Annapolis",
+    "Baltimore",
+    "Frederick"
+   ]
+  },
+  {
+   "id": "q3ufajifo7i000",
+   "cat": "Music Trivia",
+   "q": "Which Bad Company song was the band's first big hit in 1974?",
+   "answer": "Can't Get Enough",
+   "options": [
+    "Rock 'n' Roll Fantasy",
+    "Shooting Star",
+    "Can't Get Enough",
+    "Feel Like Makin' Love"
+   ]
+  },
+  {
+   "id": "q1ssdb65122680",
+   "cat": "This Monday in History",
+   "q": "On December 21: HMS Challenger departed Portsmouth on a scientific expedition that laid the foundations of oceanography.\n\nIn what year did this happen?",
+   "answer": "1872",
+   "options": [
+    "1873",
+    "1880",
+    "1872",
+    "1870"
+   ]
+  },
+  {
+   "id": "q2d17nnwyi1340",
+   "cat": "Art & Mythology",
+   "q": "Which artist is known for painting soup cans?",
+   "answer": "Andy Warhol",
+   "options": [
+    "Andy Warhol",
+    "Keith Haring",
+    "Jackson Pollock",
+    "Roy Lichtenstein"
+   ]
+  },
+  {
+   "id": "q3lwterdbz1400",
    "cat": "Science",
-   "q": "What is the primary addictive substance found in tobacco?",
-   "answer": "Nicotine",
+   "q": "What is H2O more commonly known as?",
+   "answer": "Water",
    "options": [
-    "Nicotine",
-    "Ephedrine",
-    "Glaucine",
-    "Cathinone"
-   ]
-  },
-  {
-   "id": "q3r2mhiqhks800",
-   "cat": "History",
-   "q": "What is the name of the US Navy spy ship which was attacked and captured by North Korean forces in 1968?",
-   "answer": "USS Pueblo",
-   "options": [
-    "USS Pueblo",
-    "USS Indianapolis",
-    "USS Constitution",
-    "USS North Carolina"
+    "Ammonia",
+    "Hydrogen peroxide",
+    "Water",
+    "Salt"
    ]
   }
  ],
