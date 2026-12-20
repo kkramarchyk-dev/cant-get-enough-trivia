@@ -1,6 +1,6 @@
 {
  "weekKey": "2026-12-20",
- "generatedAt": "2026-12-20T00:45:45.228Z",
+ "generatedAt": "2026-12-20T00:47:05.575Z",
  "quiz": [
   {
    "id": "q2a4dyikj8snw0",
@@ -27,63 +27,63 @@
    ]
   },
   {
-   "id": "q1tsdezg87cps0",
-   "cat": "Geography",
-   "q": "What is the capital of the American state of Arizona?",
-   "answer": "Phoenix",
+   "id": "q3ki01bfsb5o00",
+   "cat": "History",
+   "q": "What was the first sport to have been played on the moon?",
+   "answer": "Golf",
    "options": [
-    "Montgomery",
-    "Raleigh",
-    "Tallahassee",
-    "Phoenix"
+    "Soccer",
+    "Football",
+    "Golf",
+    "Tennis"
    ]
   },
   {
-   "id": "q3s3v51uq7z400",
-   "cat": "Music Trivia",
-   "q": "What was The Velvet Underground's first album called?",
-   "answer": "The Velvet Underground & Nico",
+   "id": "q1sph5afo0lq80",
+   "cat": "Movies",
+   "q": "In Mulan (1998), who is the leader of the Huns?",
+   "answer": "Shan Yu",
    "options": [
-    "Loaded",
-    "White Light / White Heat",
-    "The Velvet Underground & Nico",
-    "The Velvet Underground"
+    "Fa Zhou",
+    "Shan Yu",
+    "Li Shang",
+    "Chien-Po"
    ]
   },
   {
-   "id": "q319fz2a7rrw00",
-   "cat": "Music Trivia",
-   "q": "Liam Howlett founded which electronic music group in 1990?",
-   "answer": "The Prodigy",
+   "id": "q1izfu2zoalhc0",
+   "cat": "General Knowledge",
+   "q": "What is Tasmania?",
+   "answer": "An Australian State",
    "options": [
-    "The Crystal Method",
-    "The Chemical Brothers",
-    "The Prodigy",
-    "Infected Mushroom"
+    "A Psychological Disorder",
+    "The Name of a Warner Brothers Cartoon Character",
+    "A flavor of Ben and Jerry's ice-cream",
+    "An Australian State"
    ]
   },
   {
-   "id": "q2zjszqw8qtc00",
-   "cat": "Sports",
-   "q": "Which country hosted the 2022 FIFA World Cup?",
-   "answer": "Qatar",
+   "id": "q41q9b3ok3gm0",
+   "cat": "Movies",
+   "q": "What is the name of the dog that played Toto in the 1939 film \"The Wizard of Oz\"?",
+   "answer": "Terry",
    "options": [
-    "Japan",
-    "Qatar",
-    "Switzerland",
-    "USA"
+    "Terry",
+    "Tommy",
+    "Teddy",
+    "Toto"
    ]
   },
   {
-   "id": "q2k3ofr7b80000",
+   "id": "q2hh7zb484nc00",
    "cat": "Science",
-   "q": "What is the name of the default theme that is installed with Windows XP?",
-   "answer": "Luna",
+   "q": "What was the first Android version specifically optimized for tablets?",
+   "answer": "Honeycomb",
    "options": [
-    "Luna",
-    "Whistler",
-    "Bliss",
-    "Neptune"
+    "Froyo",
+    "Eclair",
+    "Honeycomb",
+    "Marshmellow"
    ]
   },
   {
@@ -111,15 +111,15 @@
    ]
   },
   {
-   "id": "q14r09aof9ge80",
-   "cat": "Pop Culture",
-   "q": "If he was still alive, in what year would Elvis Presley celebrate his 100th birthday?",
-   "answer": "2035",
+   "id": "qi31y18cz1q80",
+   "cat": "Sports",
+   "q": "Edson Arantes do Nascimento is the full name of which legendary football player?",
+   "answer": "Pelé",
    "options": [
-    "2040",
-    "2045",
-    "2030",
-    "2035"
+    "Pelé",
+    "Ronaldinho",
+    "Zico",
+    "Romário"
    ]
   },
   {
@@ -136,27 +136,27 @@
    "note": "Every option happened on this date, in different years."
   },
   {
-   "id": "q1x06cp9sfx280",
+   "id": "q38blfyghh0e00",
    "cat": "Science",
-   "q": "What is the atomic number of Uranium ",
-   "answer": "92",
+   "q": "What is the primary addictive substance found in tobacco?",
+   "answer": "Nicotine",
    "options": [
-    "235",
-    "17",
-    "92",
-    "167"
+    "Cathinone",
+    "Glaucine",
+    "Nicotine",
+    "Ephedrine"
    ]
   },
   {
-   "id": "q1w04ydiq7b1c0",
-   "cat": "General Knowledge",
-   "q": "Which of these colours is NOT featured in the logo for Google?",
-   "answer": "Pink",
+   "id": "q1zwijng0llj40",
+   "cat": "Music Trivia",
+   "q": "Who is the lead singer of Bastille?",
+   "answer": "Dan Smith",
    "options": [
-    "Green",
-    "Blue",
-    "Yellow",
-    "Pink"
+    "Chris Wood",
+    "Will Farquarson",
+    "Kyle Simmons",
+    "Dan Smith"
    ]
   },
   {
@@ -173,15 +173,15 @@
    "big": "🇲🇾"
   },
   {
-   "id": "q2lajtz27czm00",
-   "cat": "Music Trivia",
-   "q": "Which album by American rapper Kanye West contained songs such as \"Love Lockdown\", \"Paranoid\" and \"Heartless\"?",
-   "answer": "808s & Heartbreak",
+   "id": "q3djlkd94fag00",
+   "cat": "Movies",
+   "q": "What was the first feature-length computer-animated movie?",
+   "answer": "Toy Story",
    "options": [
-    "Graduation",
-    "The Life of Pablo",
-    "Late Registration",
-    "808s & Heartbreak"
+    "Tron",
+    "Toy Story",
+    "101 Dalmatians",
+    "Lion king"
    ]
   }
  ],
