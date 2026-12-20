@@ -183,8 +183,9 @@ a { color: var(--steel); }
 .review summary { cursor: pointer; color: var(--steel); padding: 8px 0; }
 .review ol { padding-left: 22px; }
 .review li { margin: 10px 0; }
-.review li.ok .muted { color: var(--ok); }
-.review li.no .muted { color: var(--no); }
+.review .ans { font-size: 14px; margin-top: 2px; }
+.review .ans.right { color: var(--ok); }
+.review .ans.wrong { color: var(--no); }
 
 /* ---------- Briefing & About ---------- */
 .briefing .news { list-style: none; padding: 0; margin: 14px 0; counter-reset: n; }

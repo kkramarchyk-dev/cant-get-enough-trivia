@@ -395,7 +395,10 @@ function sundayResults(setup, prog) {
   const review = h('details', { class: 'review' }, h('summary', {}, 'Review answers'),
     h('ol', {}, prog.quiz.map((q, i) => h('li', { class: prog.answers[i]?.ok ? 'ok' : 'no' },
       h('div', {}, q.q.replace(/\n+/g, ' ')),
-      h('div', { class: 'muted' }, (prog.answers[i]?.ok ? '✓ ' : '✗ ') + q.answer)))));
+      prog.answers[i]?.ok
+        ? h('div', { class: 'ans right' }, '✓ ' + q.answer)
+        : [h('div', { class: 'ans wrong' }, '✗ Your answer: ' + (prog.answers[i]?.pick ?? 'no answer')),
+           h('div', { class: 'ans right' }, '✓ Right answer: ' + q.answer)]))));
   mount(sundayHeader({ ...prog, idx: total - 1 }), h('section', { class: 'summary' },
     h('div', { class: 'big-score' }, `${score}`, h('small', {}, ` / ${total}`)),
     h('p', { class: 'muted' }, `Finished in ${fmtDuration(prog.seconds || 0)}`),
