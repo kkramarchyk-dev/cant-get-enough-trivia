@@ -108,12 +108,23 @@ export async function findPreview(song) {
   return { previewUrl: best.previewUrl, artwork: (best.artworkUrl100 || '').replace('100x100', '300x300'),
     trackUrl: best.trackViewUrl };
 }
+// Wrong answers that sound like the right one:
+//  - one other song by the same artist, when the list has one (so knowing the band isn't enough)
+//  - the rest from artists in the same style ("g" in songs.json), closest in era
 export function tuneQuestion(song, all) {
-  const decade = Math.floor(song.y / 10);
-  const near = all.filter(s => s !== song && s.a !== song.a && Math.abs(Math.floor(s.y / 10) - decade) <= 1);
-  const pool = shuffle(near.length >= 3 ? near : all.filter(s => s !== song));
   const wrong = [];
-  for (const s of pool) { if (wrong.length < 3 && !wrong.includes(songLabel(s))) wrong.push(songLabel(s)); }
+  const add = s => { const l = songLabel(s); if (!wrong.includes(l) && l !== songLabel(song)) wrong.push(l); };
+  const sameArtist = shuffle(all.filter(s => s.a === song.a && s !== song));
+  if (sameArtist.length) add(sameArtist[0]);
+  const usedArtists = new Set([song.a]);
+  const sameStyle = shuffle(all.filter(s => s.g === song.g && s.a !== song.a))
+    .sort((x, y) => Math.abs(x.y - song.y) - Math.abs(y.y - song.y));
+  // Take from the 8 nearest in era (shuffled), one song per artist.
+  for (const s of shuffle(sameStyle.slice(0, 8)).concat(sameStyle.slice(8))) {
+    if (wrong.length >= 3) break;
+    if (!usedArtists.has(s.a)) { usedArtists.add(s.a); add(s); }
+  }
+  for (const s of shuffle(all)) { if (wrong.length >= 3) break; if (!usedArtists.has(s.a)) { usedArtists.add(s.a); add(s); } }
   return makeQ('Name That Tune', 'Name that tune!', songLabel(song), wrong, Math.random,
     { song, id: 'tune' + hashStr(song.a + song.t).toString(36) });
 }
