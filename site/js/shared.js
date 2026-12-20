@@ -336,3 +336,36 @@ export function stateQ(states, rng = Math.random) {
   }
   return makeQ('State Capitals', `${s[2]} is the capital of which state?`, s[0], others(3).map(x => x[0]), rng);
 }
+
+// ----- Season standings -----
+// Sundays (quiz weeks) of a calendar-year season, up to and including lastKey.
+export function seasonWeeks(year, lastKey) {
+  let d = `${year}-01-01`;
+  const [y, m, dd] = d.split('-').map(Number);
+  d = addDays(d, (7 - new Date(Date.UTC(y, m - 1, dd)).getUTCDay()) % 7); // first Sunday
+  const out = [];
+  while (d.startsWith(String(year)) && d <= lastKey) { out.push(d); d = addDays(d, 7); }
+  return out;
+}
+export const playerKey = name => String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+// weeks: [{ week, rows: [{name, score, total, seconds}] }]. Total correct answers,
+// ties broken by total time; a player's best entry counts if they posted twice in a week.
+export function seasonStandings(weeks) {
+  const players = new Map();
+  for (const { week, rows } of weeks) {
+    const best = new Map();
+    for (const r of rows) {
+      const k = playerKey(r.name);
+      if (!k) continue;
+      const b = best.get(k);
+      if (!b || r.score > b.score || (r.score === b.score && r.seconds < b.seconds)) best.set(k, r);
+    }
+    for (const [k, r] of best) {
+      const p = players.get(k) || { name: r.name.trim(), points: 0, seconds: 0, weeks: 0, best: 0, last: '' };
+      p.points += r.score; p.seconds += r.seconds; p.weeks++; p.best = Math.max(p.best, r.score);
+      if (week >= p.last) { p.last = week; p.name = r.name.trim(); } // show their latest spelling
+      players.set(k, p);
+    }
+  }
+  return [...players.values()].sort((a, b) => b.points - a.points || a.seconds - b.seconds || a.name.localeCompare(b.name));
+}

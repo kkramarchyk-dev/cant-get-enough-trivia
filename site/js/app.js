@@ -447,7 +447,7 @@ function sundayResults(setup, prog) {
   mount(sundayHeader({ ...prog, idx: total - 1 }), h('section', { class: 'summary' },
     h('div', { class: 'big-score' }, `${score}`, h('small', {}, ` / ${total}`)),
     h('p', { class: 'muted' }, `Finished in ${fmtDuration(prog.seconds || 0)}`),
-    box, review,
+    box, leaderboardEnabled() ? h('button', { class: 'btn ghost standings-link', onclick: () => go('standings') }, '📈 Season standings') : null, review,
     h('button', { class: 'btn ghost', onclick: () => go('briefing') }, "📰 This week's briefing"),
     h('button', { class: 'btn ghost', onclick: () => go('') }, 'Home')));
 
@@ -497,7 +497,51 @@ function showBoardPage() {
     h('div', { class: 'bar-title' }, '🏆 Leaderboard'), h('div')),
   h('section', { class: 'summary' }, box));
   if (!leaderboardEnabled()) box.append(h('p', { class: 'muted' }, 'The shared leaderboard isn\u2019t switched on yet. See README.md for setup.'));
-  else renderBoard(box, week, store.get('name', ''));
+  else {
+    renderBoard(box, week, store.get('name', ''));
+    box.after(h('button', { class: 'btn ghost standings-link', onclick: () => go('standings') }, '📈 Season standings'));
+  }
+}
+
+// ============================================================
+//  Season standings (calendar year, total correct answers)
+// ============================================================
+async function showStandings(year) {
+  const st = S.quizStatus();
+  const lastKey = st.open ? st.liveKey : st.lastKey;
+  const thisYear = +lastKey.slice(0, 4);
+  year = year || thisYear;
+  const crew = currentCrew();
+  const box = h('div', { class: 'board-box' }, h('p', { class: 'muted' }, 'Adding up the season…'));
+  const years = []; for (let y = thisYear; y >= 2026; y--) years.push(y);
+  const pick = h('select', { class: 'season-pick', 'aria-label': 'Season', onchange: () => showStandings(+pick.value) },
+    years.map(y => h('option', { value: y, selected: y === year }, `${y} season`)));
+  mount(h('header', { class: 'bar' },
+      h('button', { class: 'icon-btn', 'aria-label': 'Back', onclick: () => go('board') }, '←'),
+      h('div', { class: 'bar-title' }, '📈 Season Standings'), h('div')),
+    h('section', { class: 'summary' }, years.length > 1 ? pick : null, box));
+  if (!leaderboardEnabled()) return fill(box, h('p', { class: 'muted' }, 'The shared leaderboard isn\u2019t switched on yet.'));
+  const weeks = S.seasonWeeks(year, year === thisYear ? lastKey : `${year}-12-31`).filter(w => w >= '2026-12-20'); // first quiz
+  try {
+    const data = await Promise.all(weeks.map(async week => ({ week, rows: await getScores(week) })));
+    if (location.hash !== '#standings') return;
+    const played = data.filter(d => d.rows.length);
+    const table = S.seasonStandings(data);
+    const me = S.playerKey(store.get('name', ''));
+    fill(box,
+      h('h3', {}, (crew ? `🔒 ${crew.name} · ` : '') + `${year} season`),
+      h('p', { class: 'muted standings-sub' }, played.length
+        ? `${played.length} ${played.length === 1 ? 'week' : 'weeks'} played · total correct answers · ties go to the faster total time`
+        : 'No quizzes played yet this season.'),
+      table.length ? h('ol', { class: 'board standings' }, table.map((p, i) => h('li', { class: S.playerKey(p.name) === me ? 'me' : '' },
+        h('span', { class: 'rank' }, i === 0 ? '🏆' : String(i + 1)),
+        h('span', { class: 'name' }, p.name, h('small', {}, `${p.weeks} ${p.weeks === 1 ? 'week' : 'weeks'} · best ${p.best}`)),
+        h('span', { class: 'pts' }, `${p.points} pts`),
+        h('span', { class: 'time' }, fmtDuration(p.seconds))))) : null,
+      year === 2026 ? h('p', { class: 'muted standings-sub' }, 'The 2026 season is just the December 20 kickoff quiz. The 2027 race starts January 3.') : null);
+  } catch {
+    fill(box, h('p', { class: 'error' }, "Couldn't load the standings right now."));
+  }
 }
 
 // ============================================================
@@ -852,6 +896,7 @@ function route_() {
   if (r === 'sunday') return showSunday();
   if (r === 'briefing') return showBriefing();
   if (r === 'board') return showBoardPage();
+  if (r === 'standings') return showStandings();
   if (r === 'about') return showAbout();
   if (r === 'ptable') return showTable();
   if (r.startsWith('map/') && MAP_TOPICS[r.slice(4)]) return showMapTopic(r.slice(4));
