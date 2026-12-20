@@ -81,6 +81,8 @@ function chartGroup(genres) {
   return 'pop';
 }
 const normKey = (a, t) => (a + '|' + t.replace(/\(.*?\)|\[.*?\]/g, '')).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9|]/g, '');
+const HOLIDAY_RE = /christmas|xmas|santa|rudolph|reindeer|sleigh|jingle|mistletoe|snow|holiday|noel|navidad|feliz|merry|winter wonderland|silent night|let it snow|new year/i;
+
 async function charts() {
   const out = path.join(dataDir, 'charts.json');
   try {
@@ -91,6 +93,11 @@ async function charts() {
       const genres = (r.genres || []).map(g => g.name);
       if (r.contentAdvisoryRating && /expli/i.test(r.contentAdvisoryRating)) continue; // keep clips clean
       if (genres.some(g => SKIP_GENRES.test(g))) continue;
+      // Apple files most holiday songs under Pop or Rock, so check titles too.
+      if (HOLIDAY_RE.test(r.name)) continue;
+      // Old catalog songs that chart again in December are seasonal; keep only recent releases.
+      const yr = +(r.releaseDate || '').slice(0, 4);
+      if (yr && yr < new Date().getFullYear() - 3) continue;
       const song = { a: r.artistName, t: r.name, y: +(r.releaseDate || '').slice(0, 4) || new Date().getFullYear(), g: chartGroup(genres), chart: true };
       if (!own.has(normKey(song.a, song.t))) songs.push(song);
     }
