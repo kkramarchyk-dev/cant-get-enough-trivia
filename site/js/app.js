@@ -42,7 +42,7 @@ function h(tag, props = {}, ...kids) {
 }
 const fill = (el, ...kids) => el.replaceChildren(...kids.flat().filter(k => k != null && k !== false));
 const app = document.getElementById('app');
-function mount(...nodes) { stopAudio(); clearInterval(tick); app.replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); }
+function mount(...nodes) { stopAudio(); clearInterval(tick); document.body.classList.toggle('playing', !!nodes.find(n => n && n.classList && n.classList.contains('qcard'))); app.replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); }
 let tick = null;
 
 const DIE_FACES = { 1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[28, 28], [50, 50], [72, 72]],
@@ -175,7 +175,8 @@ function playClip(url, vinyl, btn) {
 //  Question card (shared by practice and the Sunday quiz)
 // ============================================================
 function questionCard(q, { onAnswer, chosen = null }) {
-  const opts = h('div', { class: 'options' + (q.flagOptions ? ' flag-options' : '') });
+  const long = q.options.some(o => String(o).length > 55);
+  const opts = h('div', { class: 'options' + (q.flagOptions ? ' flag-options' : '') + (long ? ' long' : '') });
   const feedback = h('div', { class: 'feedback' });
   const card = h('section', { class: 'qcard' },
     h('div', { class: 'qcat' }, q.cat),
@@ -282,7 +283,6 @@ async function showNext() {
       app.querySelector('.bar-score').textContent = `${s.roundScore}/${s.roundCount}`;
       if (s.streak >= 3 && ok) fb.prepend(h('div', { class: 'streak' }, `🔥 ${s.streak} in a row`));
       fb.append(nextBtn);
-      nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     },
   });
   mount(playHeader(),
@@ -374,13 +374,12 @@ function runSunday(setup, prog) {
     onAnswer: (pick, ok, fb) => {
       prog.answers[prog.idx] = { pick, ok }; save();
       fb.append(nextBtn);
-      nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     },
   });
   if (answered) card.querySelector('.feedback').append(nextBtn);
   mount(sundayHeader(prog),
     h('div', { class: 'progress' }, h('span', { style: `width:${(prog.idx / prog.quiz.length) * 100}%` })),
-    PREVIEW === 'sunday' ? h('div', { class: 'notice' }, 'Preview mode: practice run, scores go to a test leaderboard.') : null,
+    PREVIEW === 'sunday' ? h('div', { class: 'notice' }, 'Preview: practice run (test leaderboard).') : null,
     card);
 }
 function sundayResults(setup, prog) {

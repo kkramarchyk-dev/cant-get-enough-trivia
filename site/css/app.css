@@ -211,3 +211,31 @@ a { color: var(--steel); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Phone fit: keep everything on one screen, Next pinned above Safari's bar ---------- */
+body.playing main { padding-bottom: calc(env(safe-area-inset-bottom) + 96px); }
+.btn.next {
+  position: fixed; z-index: 5; left: 16px; right: 16px; width: auto; margin: 0 auto; max-width: 528px;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  box-shadow: 0 -6px 24px rgba(0,0,0,.65), 0 0 0 6px rgba(11,11,12,.85);
+  animation: rise .18s ease-out;
+}
+@keyframes rise { from { transform: translateY(20px); opacity: 0; } }
+body.playing .bar { margin: 0 0 8px; }
+body.playing .progress { margin-bottom: 10px; }
+.qcard { padding: 16px 14px 14px; }
+.qcard .qcat { display: none; }               /* category already shows in the top bar */
+.qtext { font-size: 19px; margin: 0 0 14px; }
+.qsub { font-size: 16px; margin-top: 8px; }
+.options { gap: 8px; }
+.opt { min-height: 50px; padding: 12px 14px; font-size: 16px; }
+.bigflag { font-size: 84px; margin: -4px 0 12px; }
+.flag-options .opt { font-size: 52px; padding: 6px; }
+.vinyl { width: 112px; height: 112px; }
+.tune { gap: 10px; margin-bottom: 14px; }
+.feedback:not(:empty) { margin-top: 12px; gap: 4px; }
+.verdict { font-size: 20px; }
+.feedback .answer { font-size: 15px; }
+.credit img { width: 48px; height: 48px; }
+.options.long .opt { font-size: 14px; line-height: 1.3; padding: 9px 12px; min-height: 44px; }
+.note { font-size: 13px; }
