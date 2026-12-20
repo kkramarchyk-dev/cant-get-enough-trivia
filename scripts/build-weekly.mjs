@@ -71,7 +71,38 @@ async function briefing(key) {
   return { from: days[0], to: days[days.length - 1], items: pickTop(all, 10) };
 }
 
+// ---------- Apple Music Top 100 (for Name That Tune) ----------
+const CHART_URL = 'https://rss.marketingtools.apple.com/api/v2/us/music/most-played/100/songs.json';
+const SKIP_GENRES = /hip-hop|rap|r&b|soul|holiday|christmas|children/i;
+function chartGroup(genres) {
+  const g = genres.filter(x => x !== 'Music')[0] || '';
+  if (/country/i.test(g)) return 'country';
+  if (/rock|alternative|metal|indie|singer/i.test(g)) return 'modern-rock';
+  return 'pop';
+}
+const normKey = (a, t) => (a + '|' + t.replace(/\(.*?\)|\[.*?\]/g, '')).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9|]/g, '');
+async function charts() {
+  const out = path.join(dataDir, 'charts.json');
+  try {
+    const j = await getJSON(CHART_URL);
+    const own = new Set((await readData('songs')).map(s => normKey(s.a, s.t)));
+    const songs = [];
+    for (const r of j.feed?.results || []) {
+      const genres = (r.genres || []).map(g => g.name);
+      if (r.contentAdvisoryRating && /expli/i.test(r.contentAdvisoryRating)) continue; // keep clips clean
+      if (genres.some(g => SKIP_GENRES.test(g))) continue;
+      const song = { a: r.artistName, t: r.name, y: +(r.releaseDate || '').slice(0, 4) || new Date().getFullYear(), g: chartGroup(genres), chart: true };
+      if (!own.has(normKey(song.a, song.t))) songs.push(song);
+    }
+    await writeFile(out, JSON.stringify({ updated: new Date().toISOString(), songs }, null, 1) + '\n');
+    console.log(`Saved ${songs.length} chart songs for Name That Tune.`);
+  } catch (e) {
+    console.warn('Apple chart unavailable, keeping last week\'s:', e.message);
+  }
+}
+
 async function main() {
+  await charts();
   const key = process.env.WEEK_KEY || S.targetQuizKey();
   const out = path.join(dataDir, 'weekly.json');
   let existing = null;

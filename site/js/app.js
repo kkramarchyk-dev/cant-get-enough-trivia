@@ -22,6 +22,11 @@ async function loadData() {
     const r = await fetch(`data/${n}.json`);
     DATA[n] = await r.json();
   }));
+  // This week's Apple Music Top 100 (built by the Sunday job). Optional.
+  try {
+    const r = await fetch('data/charts.json?v=' + S.todayET());
+    if (r.ok) DATA.songs = DATA.songs.concat(((await r.json()).songs || []).filter(s => s.a && s.t));
+  } catch { /* no chart this week */ }
 }
 
 // Tiny DOM helper: h('div', {class: 'x', onclick: fn}, 'text', childNode)

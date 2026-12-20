@@ -95,15 +95,14 @@ function jsonp(url, timeout = 8000) {
   });
 }
 const norm = s => String(s).toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
-export const songLabel = s => `${s.t.replace(/\s*\(feat\..*?\)/i, '')} · ${s.a}`;
+export const songLabel = s => `${s.t.replace(/\s*\((feat|with|from)\b.*?\)|\s*\[.*?\]/gi, '')} · ${s.a}`;
 export async function findPreview(song) {
   const term = encodeURIComponent(`${song.a} ${song.t.replace(/\(feat\..*?\)/i, '')}`);
   const r = await jsonp(`https://itunes.apple.com/search?term=${term}&entity=song&limit=15&country=US`);
   const results = (r.results || []).filter(x => x.previewUrl);
   const a = norm(song.a), t = norm(song.t).slice(0, 12);
-  const best = results.find(x => norm(x.artistName).includes(a.slice(0, 8)) && norm(x.trackName).startsWith(t))
-    || results.find(x => norm(x.trackName).startsWith(t))
-    || null;
+  // Artist must match too, or we might play a cover or karaoke version.
+  const best = results.find(x => norm(x.artistName).includes(a.slice(0, 8)) && norm(x.trackName).startsWith(t)) || null;
   if (!best) throw new Error('no preview');
   return { previewUrl: best.previewUrl, artwork: (best.artworkUrl100 || '').replace('100x100', '300x300'),
     trackUrl: best.trackViewUrl };
@@ -126,5 +125,6 @@ export function tuneQuestion(song, all) {
   }
   for (const s of shuffle(all)) { if (wrong.length >= 3) break; if (!usedArtists.has(s.a)) { usedArtists.add(s.a); add(s); } }
   return makeQ('Name That Tune', 'Name that tune!', songLabel(song), wrong, Math.random,
-    { song, id: 'tune' + hashStr(song.a + song.t).toString(36) });
+    { song, id: 'tune' + hashStr(song.a + song.t).toString(36),
+      note: song.chart ? "Current hit: it's on Apple Music's Top 100 this week." : undefined });
 }
