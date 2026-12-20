@@ -238,7 +238,7 @@ export function assembleSundayQuiz(weekKey, data) {
 export const OTDB_CATS = {
   9: 'General Knowledge', 10: 'Literature', 11: 'Movies', 12: 'Music Trivia', 14: 'Television',
   15: 'Pop Culture', 17: 'Science', 18: 'Science', 19: 'Science', 20: 'Art & Mythology',
-  21: 'Sports', 22: 'Geography', 23: 'History', 25: 'Art & Mythology', 26: 'Pop Culture',
+  21: 'Sports', 22: 'Geography', 23: 'History', 25: 'Art & Mythology', 26: 'Pop Culture', 32: 'Pop Culture',
   27: 'Animals & Nature', 28: 'General Knowledge',
 };
 const OTDB_NAME_TO_CAT = {
@@ -255,8 +255,12 @@ const OTDB_NAME_TO_CAT = {
 };
 const dec = s => { try { return decodeURIComponent(s); } catch { return s; } };
 // Turn Open Trivia DB results (encode=url3986) into our question objects.
-export function normalizeOTDB(results, rng = Math.random) {
-  return (results || []).filter(r => r.type === 'multiple' && r.incorrect_answers?.length >= 3).map(r => {
+// Anime/manga questions are too niche for bar trivia, so they're always skipped.
+const ALWAYS_SKIP = ['Entertainment: Japanese Anime & Manga'];
+export function normalizeOTDB(results, rng = Math.random, skip = []) {
+  const drop = new Set([...ALWAYS_SKIP, ...skip]);
+  return (results || []).filter(r => r.type === 'multiple' && r.incorrect_answers?.length >= 3
+    && !drop.has(dec(r.category))).map(r => {
     const cat = OTDB_NAME_TO_CAT[dec(r.category)] || 'General Knowledge';
     return makeQ(cat, dec(r.question), dec(r.correct_answer), r.incorrect_answers.map(dec), rng);
   });

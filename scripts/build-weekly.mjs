@@ -25,15 +25,17 @@ async function getJSON(url) {
 }
 const readData = async n => JSON.parse(await readFile(path.join(dataDir, n + '.json'), 'utf8'));
 
+// Too niche for a mixed crowd on a Sunday night.
+const SUNDAY_SKIP = ['Entertainment: Video Games', 'Entertainment: Comics', 'Entertainment: Board Games'];
 async function openTriviaQuestions(rng) {
   try {
     // Bar-trivia level: easy and medium only (Open Trivia DB allows one request per 5 seconds).
     const out = [];
     for (const level of ['easy', 'medium']) {
       if (out.length) await sleep(5500);
-      const r = await getJSON(`https://opentdb.com/api.php?amount=10&type=multiple&difficulty=${level}&encode=url3986`);
+      const r = await getJSON(`https://opentdb.com/api.php?amount=15&type=multiple&difficulty=${level}&encode=url3986`);
       if (r.response_code !== 0) throw new Error('response_code ' + r.response_code);
-      out.push(...S.normalizeOTDB(r.results, rng));
+      out.push(...S.normalizeOTDB(r.results, rng, SUNDAY_SKIP));
     }
     return S.shuffle(out, rng);
   } catch (e) {

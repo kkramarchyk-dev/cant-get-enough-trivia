@@ -67,7 +67,7 @@ const CATS = [
   { id: 'sports', name: 'Sports', icon: '🏈', otdb: [21], label: 'Sports' },
   { id: 'movies', name: 'Movies', icon: '🎬', otdb: [11], label: 'Movies' },
   { id: 'tv', name: 'Television', icon: '📺', otdb: [14], label: 'Television' },
-  { id: 'popculture', name: 'Pop Culture', icon: '⭐', otdb: [26, 15], label: 'Pop Culture' },
+  { id: 'popculture', name: 'Pop Culture', icon: '⭐', otdb: [26, 32], label: 'Pop Culture' },
   { id: 'tunes', name: 'Name That Tune', icon: '🎵', kind: 'tunes', label: 'Name That Tune' },
   { id: 'music', name: 'Music Trivia', icon: '🎸', otdb: [12], label: 'Music Trivia' },
   { id: 'food', name: 'Food & Drink', icon: '🦀', kind: 'local', bank: 'food', label: 'Food & Drink' },
