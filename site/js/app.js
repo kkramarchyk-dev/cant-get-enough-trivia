@@ -18,7 +18,7 @@ const isRecipient = () => store.get('isRecipient', false) === true;
 
 const DATA = {};
 async function loadData() {
-  await Promise.all(['countries', 'maryland', 'food', 'classics', 'songs'].map(async n => {
+  await Promise.all(['countries', 'maryland', 'food', 'classics', 'songs', 'elements'].map(async n => {
     const r = await fetch(`data/${n}.json`);
     DATA[n] = await r.json();
   }));
@@ -80,6 +80,7 @@ const CATS = [
   { id: 'general', name: 'General Knowledge', icon: '💡', otdb: [9], label: 'General Knowledge' },
   { id: 'artmyth', name: 'Art & Mythology', icon: '🎨', otdb: [25, 20], label: 'Art & Mythology' },
   { id: 'animals', name: 'Animals & Nature', icon: '🦅', otdb: [27], label: 'Animals & Nature' },
+  { id: 'ptable', name: 'Periodic Table', icon: '⚗️', kind: 'elements', label: 'Periodic Table' },
 ];
 const RANDOM = { id: 'random', name: 'Roll the Dice', icon: '🎲', label: 'Random Mix' };
 const catById = id => id === 'random' ? RANDOM : CATS.find(c => c.id === id);
@@ -128,6 +129,7 @@ async function batchFor(cat) {
     }
   }
   if (cat.kind === 'tunes') return tuneBatch();
+  if (cat.kind === 'elements') return Array.from({ length: 12 }, () => S.elementQ(DATA.elements));
   // Open Trivia DB categories
   const extra = cat.gen === 'capital' ? [S.capitalQ(C), S.capitalQ(C), S.capitalQ(C)] : [];
   try {
@@ -482,6 +484,69 @@ async function showBriefing() {
 }
 
 // ============================================================
+//  Periodic Table (study view + element cards)
+// ============================================================
+let tableExpanded = false;
+function showTable() {
+  const els = DATA.elements;
+  const legend = h('div', { class: 'pt-legend' }, Object.entries(S.ELEMENT_CATS).map(([k, v]) =>
+    h('span', { class: 'pt-chip c-' + k }, v.replace(' (properties unknown)', ''))));
+  const grid = h('div', { class: 'pt-grid' },
+    els.map(e => h('button', { class: `pt-cell c-${e.c}`, style: `grid-column:${e.x};grid-row:${e.y > 7 ? e.y + 1 : e.y}`,
+      'aria-label': `${e.name}, ${e.n}`, onclick: () => elementCard(e.n) },
+      h('span', { class: 'pt-n' }, e.n), h('span', { class: 'pt-s' }, e.s), h('span', { class: 'pt-name' }, e.name))),
+    h('div', { class: 'pt-gap', style: 'grid-column:3;grid-row:6' }, '57–71'),
+    h('div', { class: 'pt-gap', style: 'grid-column:3;grid-row:7' }, '89–103'));
+  const wrap = h('div', { class: 'pt-wrap' + (tableExpanded ? ' expanded' : '') }, grid);
+  const toggle = h('button', { class: 'btn ghost small', onclick: () => {
+    tableExpanded = !tableExpanded;
+    wrap.classList.toggle('expanded', tableExpanded);
+    toggle.textContent = tableExpanded ? '⤡ Fit to screen' : '⤢ Expand';
+  } }, tableExpanded ? '⤡ Fit to screen' : '⤢ Expand');
+  mount(h('header', { class: 'bar' },
+      h('button', { class: 'icon-btn', 'aria-label': 'Home', onclick: () => go('') }, '✕'),
+      h('div', { class: 'bar-title' }, '⚗️ Periodic Table'), h('div')),
+    h('p', { class: 'pt-hint' }, 'Tap any element to learn about it. Expand (or turn your phone sideways) for bigger squares.'),
+    h('div', { class: 'pt-actions' }, toggle, h('button', { class: 'btn small', onclick: () => go('play/ptable') }, 'Quiz me')),
+    wrap, legend);
+}
+
+const wikiCache = {};
+function elementCard(n) {
+  const els = DATA.elements;
+  const e = els[n - 1];
+  document.querySelector('.pt-sheet')?.remove();
+  const blurb = h('div', { class: 'pt-blurb muted' }, 'Loading from Wikipedia…');
+  const row = (k, v) => v ? h('div', { class: 'pt-row' }, h('span', {}, k), h('strong', {}, v)) : null;
+  const close = () => sheet.remove();
+  const step = d => { const m = n + d; if (m >= 1 && m <= els.length) elementCard(m); };
+  const sheet = h('div', { class: 'pt-sheet', role: 'dialog', 'aria-modal': 'true', onclick: ev => { if (ev.target === sheet) close(); } },
+    h('div', { class: 'pt-card' },
+      h('div', { class: 'pt-card-top' },
+        h('div', { class: `pt-tile c-${e.c}` }, h('span', { class: 'pt-n' }, e.n), h('span', { class: 'pt-s' }, e.s)),
+        h('div', {}, h('h2', {}, e.name), h('div', { class: 'muted' }, S.ELEMENT_CATS[e.c])),
+        h('button', { class: 'icon-btn', 'aria-label': 'Close', onclick: close }, '✕')),
+      h('p', { class: 'pt-fact' }, e.fact),
+      h('div', { class: 'pt-rows' },
+        row('Atomic number', String(e.n)), row('Atomic mass', String(e.mass)), row('State at room temp', e.phase),
+        row('Discovered', e.found), row('Discovered by', e.by), row('Named by', e.named)),
+      blurb,
+      h('div', { class: 'pt-nav' },
+        h('button', { class: 'btn ghost small', disabled: n === 1, onclick: () => step(-1) }, '← ' + (els[n - 2]?.s || '')),
+        h('button', { class: 'btn ghost small', disabled: n === els.length, onclick: () => step(1) }, (els[n]?.s || '') + ' →'))));
+  document.body.append(sheet);
+  const title = { Mercury: 'Mercury (element)', Aluminum: 'Aluminium', Cesium: 'Caesium' }[e.name] || e.name;
+  const show = d => {
+    if (!d?.extract) throw new Error('no summary');
+    fill(blurb, d.thumbnail ? h('img', { src: d.thumbnail.source, alt: '', class: 'pt-img', onerror: ev => ev.target.remove() }) : null,
+      h('p', {}, d.extract),
+      h('a', { href: d.content_urls?.mobile?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`, target: '_blank', rel: 'noopener' }, 'Read more on Wikipedia ↗'));
+  };
+  (wikiCache[n] ||= fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`).then(r => r.ok ? r.json() : Promise.reject(r.status)))
+    .then(show).catch(() => { delete wikiCache[n]; fill(blurb, 'Wikipedia summary unavailable right now (check your connection).'); });
+}
+
+// ============================================================
 //  Home
 // ============================================================
 function fmtCountdown(ms) {
@@ -512,7 +577,7 @@ function showHome() {
         : `Opens ${fmtWhen(st.opensAt)} · tap for last week's scores`)));
 
   const grid = h('div', { class: 'grid' }, CATS.map(c =>
-    h('button', { class: 'cat', onclick: () => go('play/' + c.id) }, h('span', { class: 'cat-icon' }, c.icon), h('span', {}, c.name))));
+    h('button', { class: 'cat', onclick: () => go(c.kind === 'elements' ? 'ptable' : 'play/' + c.id) }, h('span', { class: 'cat-icon' }, c.icon), h('span', {}, c.name))));
 
   const roll = h('button', { class: 'roll', onclick: () => {
     roll.classList.add('rolling');
@@ -554,7 +619,7 @@ function showAbout() {
     h('h3', {}, 'How it works'),
     h('p', {}, 'Practice any category as long as you like. Every Sunday at 6 PM Eastern a 15-question Pop Quiz opens (12 random, 3 On This Day). Everyone gets the same questions, and it closes Monday at 7 PM.'),
     h('h3', {}, 'Credits'),
-    h('p', { class: 'muted' }, 'Questions from the Open Trivia Database (opentdb.com, CC BY-SA 4.0) plus hand-written ones. On This Day and the Weekly Briefing come from Wikipedia (CC BY-SA). Song previews are provided courtesy of Apple Music. Not affiliated with the band Bad Company.'),
+    h('p', { class: 'muted' }, 'Questions from the Open Trivia Database (opentdb.com, CC BY-SA 4.0) plus hand-written ones. On This Day, the Weekly Briefing and element summaries come from Wikipedia (CC BY-SA). Element data from the open Periodic-Table-JSON and PubChem-based datasets. Song previews are provided courtesy of Apple Music. Not affiliated with the band Bad Company.'),
     h('button', { class: 'btn ghost', onclick: () => { if (confirm('Reset your stats and seen-question history on this phone?')) { Object.keys(localStorage).filter(k => k.startsWith('cge:seen') || k === 'cge:stats').forEach(k => localStorage.removeItem(k)); go(''); } } }, 'Reset my stats')));
 }
 
@@ -590,6 +655,7 @@ function route_() {
   if (r === 'briefing') return showBriefing();
   if (r === 'board') return showBoardPage();
   if (r === 'about') return showAbout();
+  if (r === 'ptable') return showTable();
   showHome();
 }
 window.addEventListener('hashchange', route_);

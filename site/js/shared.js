@@ -266,3 +266,43 @@ export function normalizeOTDB(results, rng = Math.random, skip = []) {
     return makeQ(cat, dec(r.question), dec(r.correct_answer), r.incorrect_answers.map(dec), rng);
   });
 }
+
+// ----- Periodic Table questions -----
+// elements rows: {n, s, name, mass, c (category), fact, ...}
+export const ELEMENT_CATS = {
+  alkali: 'alkali metal', alkaline: 'alkaline earth metal', transition: 'transition metal', post: 'post-transition metal',
+  metalloid: 'metalloid', nonmetal: 'nonmetal', halogen: 'halogen', noble: 'noble gas',
+  lanthanide: 'lanthanide', actinide: 'actinide', unknown: 'superheavy (properties unknown)',
+};
+// Elements that come up at bar trivia; the rest still appear, just less often.
+const FAMOUS = new Set([...Array.from({ length: 56 }, (_, i) => i + 1), 74, 78, 79, 80, 82, 83, 86, 88, 92, 94]);
+export function elementQ(els, rng = Math.random) {
+  const famous = els.filter(e => FAMOUS.has(e.n));
+  const e = rng() < 0.85 ? pick(famous, rng) : pick(els, rng);
+  const near = els.filter(x => x !== e && Math.abs(x.n - e.n) <= 20);
+  const pool = near.length >= 3 ? near : els.filter(x => x !== e);
+  const wrong = (rows) => pickDistinct(rows.length >= 3 ? rows : pool, 3, [e], rng);
+  const cat = 'Periodic Table';
+  const r = rng();
+  const stem = e.name.toLowerCase().slice(0, 5);
+  if (r < 0.3) {
+    // Symbol -> name; prefer names starting with the same letter as the symbol
+    const alike = els.filter(x => x !== e && x.name[0] === e.s[0]);
+    return makeQ(cat, `Which element has the symbol ${e.s}?`, e.name, wrong(alike).map(x => x.name), rng, { elementN: e.n });
+  }
+  if (r < 0.55) {
+    // Name -> symbol; prefer symbols sharing the first letter
+    const alike = els.filter(x => x !== e && x.s[0] === e.s[0] || x.s[0] === e.name[0]).filter(x => x !== e);
+    return makeQ(cat, `What is the chemical symbol for ${e.name}?`, e.s, wrong(alike).map(x => x.s), rng, { elementN: e.n });
+  }
+  if (r < 0.85 && !e.fact.toLowerCase().includes(stem)) {
+    const sameCat = els.filter(x => x !== e && x.c === e.c);
+    return makeQ(cat, `Which element is this?\n\n${e.fact}`, e.name, wrong(near.length ? near : sameCat).map(x => x.name), rng, { elementN: e.n });
+  }
+  if (r < 0.93) {
+    return makeQ(cat, `Which element has atomic number ${e.n}?`, e.name, wrong(near).map(x => x.name), rng, { elementN: e.n });
+  }
+  // "Which of these is a noble gas?"
+  const others = els.filter(x => x.c !== e.c && x.c !== 'unknown');
+  return makeQ(cat, `Which of these is a ${ELEMENT_CATS[e.c]}?`, e.name, pickDistinct(others, 3, [e], rng).map(x => x.name), rng, { elementN: e.n });
+}
