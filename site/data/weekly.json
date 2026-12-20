@@ -1,173 +1,42 @@
 {
  "weekKey": "2026-12-20",
- "generatedAt": "2026-12-20T00:48:42.070Z",
+ "generatedAt": "2026-12-20T04:59:33.625Z",
  "quiz": [
   {
-   "id": "q2f0ois3axm800",
-   "cat": "History",
-   "q": "Who was the 40th President of the USA?",
-   "answer": "Ronald Reagan",
-   "options": [
-    "Ronald Reagan",
-    "Jimmy Carter",
-    "Bill Clinton",
-    "Richard Nixon"
-   ]
-  },
-  {
-   "id": "qdy00md5xk5c0",
+   "id": "q3hul5nhfyae00",
    "cat": "Food & Drink",
-   "q": "Which popular candy bar was named after a family horse?",
-   "answer": "Snickers",
+   "q": "What is the main ingredient in a traditional pesto alla genovese?",
+   "answer": "Basil",
    "options": [
-    "Baby Ruth",
-    "Three Musketeers",
-    "Snickers",
-    "Milky Way"
+    "Arugula",
+    "Parsley",
+    "Spinach",
+    "Basil"
    ]
   },
   {
-   "id": "q2a4dyikj8snw0",
-   "cat": "Maryland & Local",
-   "q": "'Mr. Boh,' the one-eyed mustached mascot, represents which Baltimore beer?",
-   "answer": "National Bohemian",
+   "id": "q3md7prnpuuw00",
+   "cat": "Periodic Table",
+   "q": "What is the chemical symbol for Calcium?",
+   "answer": "Ca",
    "options": [
-    "Gunther",
-    "National Bohemian",
-    "Arrow",
-    "Pabst Blue Ribbon"
-   ]
+    "Cu",
+    "Cr",
+    "Ca",
+    "Ce"
+   ],
+   "elementN": 20
   },
   {
-   "id": "q2sfe7f5bedi00",
-   "cat": "General Knowledge",
-   "q": "Red Vines is a brand of what type of candy?",
-   "answer": "Licorice",
-   "options": [
-    "Bubblegum",
-    "Lollipop",
-    "Chocolate",
-    "Licorice"
-   ]
-  },
-  {
-   "id": "qx8u7g2o7dqo0",
-   "cat": "Television",
-   "q": "Grant Gustin plays which superhero on the CW show of the same name?",
-   "answer": "The Flash",
-   "options": [
-    "The Arrow",
-    "The Flash",
-    "Daredevil",
-    "Black Canary"
-   ]
-  },
-  {
-   "id": "q1gld0crsr1a80",
-   "cat": "General Knowledge",
-   "q": "On a dartboard, what number is directly opposite No. 1?",
-   "answer": "19",
-   "options": [
-    "15",
-    "20",
-    "19",
-    "12"
-   ]
-  },
-  {
-   "id": "q3c7rnlyczjc00",
-   "cat": "Television",
-   "q": "In Game of Thrones, what continent lies across the Narrow Sea from Westeros?",
-   "answer": "Essos",
-   "options": [
-    "Westereast",
-    "Esuntos",
-    "Easteros",
-    "Essos"
-   ]
-  },
-  {
-   "id": "q11tkxpr8k2m80",
-   "cat": "Animals & Nature",
-   "q": "Wombats are native to which Country?",
-   "answer": "Australia",
-   "options": [
-    "Papua New Guinea",
-    "New Zealand",
-    "Australia",
-    "Palau"
-   ]
-  },
-  {
-   "id": "q1fmzi6ukf2rk0",
-   "cat": "On This Day",
-   "q": "On December 20: Portugal transferred the sovereignty over Macau, which it had administered since the mid–16th century, to China.\n\nIn what year did this happen?",
-   "answer": "1999",
-   "options": [
-    "1994",
-    "1993",
-    "1996",
-    "1999"
-   ]
-  },
-  {
-   "id": "q3aycd6pumya00",
-   "cat": "On This Day",
-   "q": "On December 20: NBC aired the American football match between the New York Jets and the Miami Dolphins without announcers.\n\nIn what year did this happen?",
-   "answer": "1980",
-   "options": [
-    "1986",
-    "1975",
-    "1980",
-    "1973"
-   ]
-  },
-  {
-   "id": "q1c3rkx57kbk00",
+   "id": "q1eksax9skfpc0",
    "cat": "Sports",
-   "q": "Who was the top scorer of the 2014 FIFA World Cup?",
-   "answer": "James Rodríguez",
+   "q": "Which player holds the NHL record of 2,857 points?",
+   "answer": "Wayne Gretzky",
    "options": [
-    "James Rodríguez",
-    "Neymar",
-    "Lionel Messi",
-    "Thomas Müller"
-   ]
-  },
-  {
-   "id": "q2sl00s1o3ea00",
-   "cat": "Music Trivia",
-   "q": "According to their 1974 hit, what were Brownsville Station doing \"In The Boys' Room\"?",
-   "answer": "Smokin'",
-   "options": [
-    "Peein'",
-    "Smokin'",
-    "Lovin'",
-    "Hangin'"
-   ]
-  },
-  {
-   "id": "q6ktun9sicio0",
-   "cat": "On This Day",
-   "q": "On December 20: Led by George Cathcart, British troops defeated Basuto and Taung forces at the Battle of Berea in present-day Lesotho, leading to an offer of peace from King Moshoeshoe I.\n\nIn what year did this happen?",
-   "answer": "1852",
-   "options": [
-    "1834",
-    "1861",
-    "1845",
-    "1852"
-   ]
-  },
-  {
-   "id": "q2dmj786l778k0",
-   "cat": "General Knowledge",
-   "q": "What is the name of the extra pedal on a manual or standard transmission car?",
-   "answer": "Clutch",
-   "options": [
-    "Shifter",
-    "Parking Brake",
-    "Clutch",
-    "Booster"
+    "Gordie Howe",
+    "Mario Lemieux ",
+    "Wayne Gretzky",
+    "Sidney Crosby"
    ]
   },
   {
@@ -182,6 +51,139 @@
     "Malaysia"
    ],
    "big": "🇲🇾"
+  },
+  {
+   "id": "q2lajtz27czm00",
+   "cat": "Music Trivia",
+   "q": "Which album by American rapper Kanye West contained songs such as \"Love Lockdown\", \"Paranoid\" and \"Heartless\"?",
+   "answer": "808s & Heartbreak",
+   "options": [
+    "Graduation",
+    "The Life of Pablo",
+    "Late Registration",
+    "808s & Heartbreak"
+   ]
+  },
+  {
+   "id": "q3kbxiok4n1k0",
+   "cat": "Geography",
+   "q": "What African country has Portuguese as its official language?",
+   "answer": "Mozambique",
+   "options": [
+    "Mozambique",
+    "Togo",
+    "Gabon",
+    "Botswana"
+   ]
+  },
+  {
+   "id": "qc8e6r783maw0",
+   "cat": "On This Day",
+   "q": "Which of these happened on December 20, 1999?",
+   "answer": "Portugal transferred the sovereignty over Macau, which it had administered since the mid–16th century, to China.",
+   "options": [
+    "NBC aired the American football match between the New York Jets and the Miami Dolphins without announcers.",
+    "Portugal transferred the sovereignty over Macau, which it had administered since the mid–16th century, to China.",
+    "Cardinal Jacques Fournier, a Cistercian monk, was elected Pope Benedict XII.",
+    "The superhero Captain America made his first published appearance in the comic book Captain America Comics #1."
+   ],
+   "note": "Every option happened on this date, in different years."
+  },
+  {
+   "id": "q6hlgaxo5ldg0",
+   "cat": "Science",
+   "q": "Which psychological term refers to the stress of holding contrasting beliefs?",
+   "answer": "Cognitive Dissonance",
+   "options": [
+    "Blind Sight",
+    "Flip-Flop Syndrome",
+    "Split-Brain",
+    "Cognitive Dissonance"
+   ]
+  },
+  {
+   "id": "q2hjddacozpa00",
+   "cat": "Music Trivia",
+   "q": "Which famous rapper is featured in Jack Ü (Skrillex and Diplo)'s 2015 single called \"Febreze\"?",
+   "answer": "2 Chainz",
+   "options": [
+    "Future",
+    "2 Chainz",
+    "Fatman Scoop",
+    "Kendrick Lamar"
+   ]
+  },
+  {
+   "id": "q17e2g5wwv7mo0",
+   "cat": "On This Day",
+   "q": "On December 20: Experimental Breeder Reactor I (EBR-I) near Arco, Idaho, U.S., became the world's first operating nuclear power plant, generating electricity to turn on four 200-watt light bulbs (pictured).\n\nIn what year did this happen?",
+   "answer": "1951",
+   "options": [
+    "1960",
+    "1951",
+    "1942",
+    "1945"
+   ]
+  },
+  {
+   "id": "q3ivpfp2cdig00",
+   "cat": "Literature",
+   "q": "Who wrote \"Harry Potter\"?",
+   "answer": "J.K. Rowling",
+   "options": [
+    "Terry Pratchett",
+    "Daniel Radcliffe",
+    "J.R.R. Tolkien",
+    "J.K. Rowling"
+   ]
+  },
+  {
+   "id": "q11c7myjhz5fk0",
+   "cat": "Maryland & Local",
+   "q": "NASA's Goddard Space Flight Center is located in which Maryland city?",
+   "answer": "Greenbelt",
+   "options": [
+    "College Park",
+    "Greenbelt",
+    "Columbia",
+    "Laurel"
+   ]
+  },
+  {
+   "id": "qtogr8olqreo0",
+   "cat": "History",
+   "q": "What year were the Marian Reforms instituted in the Roman Republic?",
+   "answer": "107 BCE",
+   "options": [
+    "42 BCE",
+    "264 BCE",
+    "107 BCE",
+    "102 CE"
+   ]
+  },
+  {
+   "id": "q2xl2e6wgakq00",
+   "cat": "On This Day",
+   "q": "On December 20: Mandated by the Dayton Agreement that ended the Bosnian War, the NATO-led Implementation Force began peacekeeping operations in Bosnia and Herzegovina.\n\nIn what year did this happen?",
+   "answer": "1995",
+   "options": [
+    "1990",
+    "1989",
+    "1992",
+    "1995"
+   ]
+  },
+  {
+   "id": "q1dogt7k1c6rk0",
+   "cat": "General Knowledge",
+   "q": "Trypophobia is the fear of ",
+   "answer": "groups of holes",
+   "options": [
+    "eating too much",
+    "public speaking",
+    "swimming in deep water",
+    "groups of holes"
+   ]
   }
  ],
  "briefing": {
@@ -192,19 +194,19 @@
     "category": "World",
     "emoji": "🌍",
     "date": "2026-12-19",
-    "text": "At least seven people are killed and at least 62 others are injured in clashes between Awami League supporters and security forces in Muksudpur Upazila, Gopalganj District, and Rajoir Upazila, Madaripur District, Bangladesh.",
-    "topicUrl": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
-    "sourceUrl": "https://www.tbsnews.net/bangladesh/death-toll-rises-7-al-activists-law-enforcers-clash-gopalganj-madaripur-1637221",
-    "sourceName": "The Business Standard"
+    "text": "Israeli attacks result in the deaths of eight Palestinians, including a girl and a man who died from wounds sustained the previous night, and three killed in an Israeli strike on a police station in Khan Younis.",
+    "topicUrl": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_(2023%E2%80%93present)",
+    "sourceUrl": "https://aa.com.tr/en/middle-east/israeli-attacks-kill-8-palestinians-including-girl-injure-at-least-8-others-in-gaza/4164386",
+    "sourceName": "Anadolu Agency"
    },
    {
     "category": "World",
     "emoji": "🌍",
-    "date": "2026-12-18",
-    "text": "The Houthis attack a power station in Jazan Province, Saudi Arabia.",
-    "topicUrl": "https://en.wikipedia.org/wiki/Middle_Eastern_crisis_(2023%E2%80%93present)",
-    "sourceUrl": "https://english.alarabiya.net/News/middle-east/2026/12/18/houthis-attacked-power-distribution-station-in-jazan-saudiled-coalition-says",
-    "sourceName": "Al Arabiya"
+    "date": "2026-12-19",
+    "text": "At least seven people are killed and at least 62 others are injured in clashes between Awami League supporters and security forces in Muksudpur Upazila, Gopalganj District, and Rajoir Upazila, Madaripur District, Bangladesh.",
+    "topicUrl": "https://en.wikipedia.org/wiki/2026_Bangladesh_political_violence",
+    "sourceUrl": "https://www.tbsnews.net/bangladesh/death-toll-rises-7-al-activists-law-enforcers-clash-gopalganj-madaripur-1637221",
+    "sourceName": "The Business Standard"
    },
    {
     "category": "Politics",
