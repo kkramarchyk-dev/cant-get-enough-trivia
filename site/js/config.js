@@ -7,7 +7,7 @@
 export const GIFT = {
   recipient: 'Marty',
   // Sign-off line at the bottom of the greeting, e.g. 'Love, Sam'. Leave '' for none.
-  from: '',
+  from: 'Love, Kat',
   message: [
     "Here's a little training camp for Bad Company.",
     'Practice any category, any time: history, sports, music clips, Maryland trivia and more. It never runs out.',
