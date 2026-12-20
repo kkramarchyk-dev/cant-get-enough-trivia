@@ -302,3 +302,13 @@ body.playing .progress { margin-bottom: 10px; }
 .pt-img { float: right; width: 96px; height: auto; max-height: 120px; object-fit: cover; border-radius: 8px; margin: 0 0 8px 12px; }
 .pt-nav { display: flex; justify-content: space-between; margin-top: 16px; clear: both; }
 .pt-nav .btn:disabled { opacity: .3; }
+
+/* ---------- Report a problem ---------- */
+.report-link { background: none; border: 0; padding: 4px 0; color: var(--muted); font: 13px var(--body); text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+.report-card h2 { margin: 0; font-family: var(--display); font-size: 22px; }
+.report-q { font-size: 14px; margin: 12px 0; }
+.report-reasons { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.report-chip { --ec: #8d8f96; cursor: pointer; font-size: 14px; padding: 6px 12px; }
+.report-chip.on { --ec: #e6e7ea; background: #e6e7ea; color: #111; }
+.report-note { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font: 16px var(--body); resize: vertical; }
+.report-status { min-height: 20px; font-size: 14px; margin: 6px 0; }

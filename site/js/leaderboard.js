@@ -33,3 +33,17 @@ export async function getScores(week) {
   return snap.docs.map(d => d.data())
     .sort((a, b) => (b.score - a.score) || (a.seconds - b.seconds));
 }
+
+// "Report a problem" inbox. Reports can only be created from the app;
+// read them in the Firebase console (Firestore > reports).
+export async function submitReport(r) {
+  const { fs, db } = await connect();
+  const cut = (v, n) => String(v ?? '').slice(0, n);
+  await fs.addDoc(fs.collection(db, 'reports'), {
+    kind: r.kind === 'question' ? 'question' : 'bug',
+    reason: cut(r.reason, 40), note: cut(r.note, 1000),
+    question: cut(r.question, 600), answer: cut(r.answer, 300), pick: cut(r.pick, 300), category: cut(r.category, 60),
+    where: cut(r.where, 120), device: cut(navigator.userAgent, 300),
+    createdAt: fs.serverTimestamp(),
+  });
+}

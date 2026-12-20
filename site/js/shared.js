@@ -199,6 +199,13 @@ export function birthQuestion(births, dateKey, rng = Math.random, used = new Set
 
 // ---------- The Sunday pop quiz ----------
 // data: { otdb: [question objects], countries, maryland, food, classics: {cat: rows}, otdEvents: [] }
+// Walk a fixed shuffled order, one row per week, so a question can't repeat
+// until the whole bank has been used (102 weeks for Maryland, 82 for food).
+function weeklyRow(rows, name, weekKey) {
+  const order = shuffle(rows.map((_, i) => i), seededRng('order-' + name));
+  const week = Math.round((Date.parse(weekKey) - Date.parse('2026-12-20')) / (7 * 864e5));
+  return rows[order[((week % rows.length) + rows.length) % rows.length]];
+}
 export function assembleSundayQuiz(weekKey, data) {
   const rng = seededRng('sunday-' + weekKey);
   const seen = new Set();
@@ -218,8 +225,8 @@ export function assembleSundayQuiz(weekKey, data) {
   }
   randoms.push(flagQ(data.countries, rng));
   if (data.elements?.length) randoms.push(elementQ(data.elements, rng));
-  randoms.push(bankQ('Maryland & Local', pick(data.maryland, rng), rng));
-  randoms.push(bankQ('Food & Drink', pick(data.food, rng), rng));
+  randoms.push(bankQ('Maryland & Local', weeklyRow(data.maryland, 'maryland', weekKey), rng));
+  randoms.push(bankQ('Food & Drink', weeklyRow(data.food, 'food', weekKey), rng));
 
   const history = [];
   const used = new Set();

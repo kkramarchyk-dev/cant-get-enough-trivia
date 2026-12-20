@@ -1,6 +1,6 @@
 import * as S from './shared.js';
 import { fetchOTDB, onThisDayBatch, fetchOnThisDay, findPreview, tuneQuestion } from './sources.js';
-import { leaderboardEnabled, submitScore, getScores } from './leaderboard.js';
+import { leaderboardEnabled, submitScore, getScores, submitReport } from './leaderboard.js';
 import { GIFT } from './config.js';
 
 // ============================================================
@@ -216,6 +216,7 @@ function questionCard(q, { onAnswer, chosen = null }) {
         q.preview.artwork ? h('img', { src: q.preview.artwork, alt: '', width: 72, height: 72 }) : null,
         q.preview.trackUrl ? h('a', { href: q.preview.trackUrl, target: '_blank', rel: 'noopener' }, 'Listen on Apple Music ↗') : null,
       ) : null,
+      leaderboardEnabled() ? h('button', { class: 'report-link', onclick: () => reportSheet({ q, pick }) }, '⚑ Report a problem with this question') : null,
     );
     return ok;
   }
@@ -228,6 +229,40 @@ function questionCard(q, { onAnswer, chosen = null }) {
   if (chosen != null) { opts.dataset.done = '1'; reveal(chosen); }
   return card;
 }
+// ----- Report a problem (saved to Firebase; read in the Firebase console) -----
+function reportSheet({ q = null, pick = null } = {}) {
+  document.querySelector('.pt-sheet')?.remove();
+  const reasons = q ? ['Wrong answer', 'Confusing question', 'Typo', 'Music clip problem', 'Other'] : null;
+  let reason = reasons ? reasons[0] : 'Bug';
+  const chips = reasons ? h('div', { class: 'report-reasons' }, reasons
+    .filter(r => r !== 'Music clip problem' || q.preview)
+    .map((r, i) => h('button', { class: 'pt-chip report-chip' + (i ? '' : ' on'), onclick: ev => {
+      reason = r; chips.querySelectorAll('.report-chip').forEach(b => b.classList.toggle('on', b === ev.currentTarget));
+    } }, r))) : null;
+  const note = h('textarea', { class: 'report-note', rows: 4, maxlength: 1000,
+    placeholder: q ? 'What\u2019s wrong? (optional, e.g. the right answer)' : 'What happened? What were you doing?' });
+  const status = h('div', { class: 'report-status muted' });
+  const send = h('button', { class: 'btn', onclick: async () => {
+    if (!q && !note.value.trim()) { status.textContent = 'Please describe the problem.'; return; }
+    send.disabled = true; status.textContent = 'Sending…';
+    try {
+      await submitReport({ kind: q ? 'question' : 'bug', reason, note: note.value.trim(),
+        question: q?.q, answer: q?.answer, pick, category: q?.cat, where: location.hash || 'home' });
+      fill(card, h('h2', {}, 'Thanks!'), h('p', {}, 'Your report was sent. It helps keep the questions honest.'),
+        h('button', { class: 'btn', onclick: () => sheet.remove() }, 'Done'));
+    } catch {
+      send.disabled = false; status.textContent = 'Couldn\u2019t send right now. Check your connection and try again.';
+    }
+  } }, 'Send report');
+  const card = h('div', { class: 'pt-card report-card' },
+    h('div', { class: 'pt-card-top' }, h('h2', {}, q ? 'Report this question' : 'Report a bug'),
+      h('button', { class: 'icon-btn', 'aria-label': 'Close', onclick: () => sheet.remove() }, '✕')),
+    q ? h('p', { class: 'report-q muted' }, String(q.q).replace(/\n+/g, ' '), h('br'), 'Our answer: ', h('strong', {}, q.answer)) : null,
+    chips, note, status, send);
+  const sheet = h('div', { class: 'pt-sheet', role: 'dialog', 'aria-modal': 'true', onclick: ev => { if (ev.target === sheet) sheet.remove(); } }, card);
+  document.body.append(sheet);
+}
+
 const CHEERS = ['Nailed it!', 'Correct!', 'Straight shooter!', "That's right!", 'Rock on!', 'Bang on!'];
 const pick_ok = () => S.pick(CHEERS);
 
@@ -620,6 +655,9 @@ function showAbout() {
     h('p', {}, 'Practice any category as long as you like. Every Sunday at 6 PM Eastern a 15-question Pop Quiz opens (12 random, 3 On This Day). Everyone gets the same questions, and it closes Monday at 7 PM.'),
     h('h3', {}, 'Credits'),
     h('p', { class: 'muted' }, 'Questions from the Open Trivia Database (opentdb.com, CC BY-SA 4.0) plus hand-written ones. On This Day, the Weekly Briefing and element summaries come from Wikipedia (CC BY-SA). Element data from the open Periodic-Table-JSON and PubChem-based datasets. Song previews are provided courtesy of Apple Music. Not affiliated with the band Bad Company.'),
+    leaderboardEnabled() ? h('h3', {}, 'Found a problem?') : null,
+    leaderboardEnabled() ? h('p', { class: 'muted' }, 'Spot a wrong answer? Tap \u201c⚑ Report a problem\u201d under any question. For anything else:') : null,
+    leaderboardEnabled() ? h('button', { class: 'btn', onclick: () => reportSheet() }, 'Report a bug') : null,
     h('button', { class: 'btn ghost', onclick: () => { if (confirm('Reset your stats and seen-question history on this phone?')) { Object.keys(localStorage).filter(k => k.startsWith('cge:seen') || k === 'cge:stats').forEach(k => localStorage.removeItem(k)); go(''); } } }, 'Reset my stats')));
 }
 

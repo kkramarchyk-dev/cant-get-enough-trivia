@@ -21,5 +21,20 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow update, delete: if false;
     }
+    // "Report a problem" inbox: the app can add reports; only you can read them (Firebase console).
+    match /reports/{reportId} {
+      allow read, update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(['kind', 'reason', 'note', 'question', 'answer', 'pick', 'category', 'where', 'device', 'createdAt'])
+        && request.resource.data.kind in ['question', 'bug']
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 40
+        && request.resource.data.note is string && request.resource.data.note.size() <= 1000
+        && request.resource.data.question is string && request.resource.data.question.size() <= 600
+        && request.resource.data.answer is string && request.resource.data.answer.size() <= 300
+        && request.resource.data.pick is string && request.resource.data.pick.size() <= 300
+        && request.resource.data.category is string && request.resource.data.category.size() <= 60
+        && request.resource.data.where is string && request.resource.data.where.size() <= 120
+        && request.resource.data.device is string && request.resource.data.device.size() <= 300
+        && request.resource.data.createdAt == request.time;
+    }
   }
 }
