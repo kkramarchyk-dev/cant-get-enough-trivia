@@ -1,42 +1,78 @@
 {
  "weekKey": "2026-12-20",
- "generatedAt": "2026-12-20T04:59:33.625Z",
+ "generatedAt": "2026-12-20T05:03:50.497Z",
  "quiz": [
   {
-   "id": "q3hul5nhfyae00",
-   "cat": "Food & Drink",
-   "q": "What is the main ingredient in a traditional pesto alla genovese?",
-   "answer": "Basil",
+   "id": "q28jwg88indz40",
+   "cat": "On This Day",
+   "q": "Which of these happened on December 20, 1980?",
+   "answer": "NBC aired the American football match between the New York Jets and the Miami Dolphins without announcers.",
    "options": [
-    "Arugula",
-    "Parsley",
-    "Spinach",
-    "Basil"
+    "NBC aired the American football match between the New York Jets and the Miami Dolphins without announcers.",
+    "Cardinal Jacques Fournier, a Cistercian monk, was elected Pope Benedict XII.",
+    "The superhero Captain America made his first published appearance in the comic book Captain America Comics #1.",
+    "Portugal transferred the sovereignty over Macau, which it had administered since the mid–16th century, to China."
+   ],
+   "note": "Every option happened on this date, in different years."
+  },
+  {
+   "id": "q3daxn62amps00",
+   "cat": "Movies",
+   "q": "Which movie contains the quote, \"Say hello to my little friend!\"?",
+   "answer": "Scarface",
+   "options": [
+    "Reservoir Dogs",
+    "Scarface",
+    "Goodfellas",
+    "Heat"
    ]
   },
   {
-   "id": "q3md7prnpuuw00",
-   "cat": "Periodic Table",
-   "q": "What is the chemical symbol for Calcium?",
-   "answer": "Ca",
+   "id": "qyxot50lqq680",
+   "cat": "General Knowledge",
+   "q": "What English word means to \"think deeply\"?",
+   "answer": "Contemplate",
    "options": [
-    "Cu",
-    "Cr",
-    "Ca",
-    "Ce"
-   ],
-   "elementN": 20
+    "Confiscate",
+    "Condensate",
+    "Contemplate",
+    "Constipate"
+   ]
   },
   {
-   "id": "q1eksax9skfpc0",
-   "cat": "Sports",
-   "q": "Which player holds the NHL record of 2,857 points?",
-   "answer": "Wayne Gretzky",
+   "id": "q9irr0pj49tc0",
+   "cat": "Television",
+   "q": "When Donkey Kong died in the \"Donkey Kong Country\" episode \"It's a Wonderful Life\", who was his guardian angel?",
+   "answer": "Eddie the Mean Old Yeti",
    "options": [
-    "Gordie Howe",
-    "Mario Lemieux ",
-    "Wayne Gretzky",
-    "Sidney Crosby"
+    "Kiddy Kong",
+    "King K. Rool",
+    "Eddie the Mean Old Yeti",
+    "Diddy Kong"
+   ]
+  },
+  {
+   "id": "q17dulgq4f0yo0",
+   "cat": "Maryland & Local",
+   "q": "Where in Maryland is Edgar Allan Poe buried?",
+   "answer": "Baltimore",
+   "options": [
+    "Baltimore",
+    "Frederick",
+    "Annapolis",
+    "Ellicott City"
+   ]
+  },
+  {
+   "id": "q17e2g5wwv7mo0",
+   "cat": "On This Day",
+   "q": "On December 20: Experimental Breeder Reactor I (EBR-I) near Arco, Idaho, U.S., became the world's first operating nuclear power plant, generating electricity to turn on four 200-watt light bulbs (pictured).\n\nIn what year did this happen?",
+   "answer": "1951",
+   "options": [
+    "1949",
+    "1942",
+    "1938",
+    "1951"
    ]
   },
   {
@@ -53,136 +89,100 @@
    "big": "🇲🇾"
   },
   {
-   "id": "q2lajtz27czm00",
-   "cat": "Music Trivia",
-   "q": "Which album by American rapper Kanye West contained songs such as \"Love Lockdown\", \"Paranoid\" and \"Heartless\"?",
-   "answer": "808s & Heartbreak",
-   "options": [
-    "Graduation",
-    "The Life of Pablo",
-    "Late Registration",
-    "808s & Heartbreak"
-   ]
-  },
-  {
-   "id": "q3kbxiok4n1k0",
-   "cat": "Geography",
-   "q": "What African country has Portuguese as its official language?",
-   "answer": "Mozambique",
-   "options": [
-    "Mozambique",
-    "Togo",
-    "Gabon",
-    "Botswana"
-   ]
-  },
-  {
-   "id": "qc8e6r783maw0",
-   "cat": "On This Day",
-   "q": "Which of these happened on December 20, 1999?",
-   "answer": "Portugal transferred the sovereignty over Macau, which it had administered since the mid–16th century, to China.",
-   "options": [
-    "NBC aired the American football match between the New York Jets and the Miami Dolphins without announcers.",
-    "Portugal transferred the sovereignty over Macau, which it had administered since the mid–16th century, to China.",
-    "Cardinal Jacques Fournier, a Cistercian monk, was elected Pope Benedict XII.",
-    "The superhero Captain America made his first published appearance in the comic book Captain America Comics #1."
-   ],
-   "note": "Every option happened on this date, in different years."
-  },
-  {
-   "id": "q6hlgaxo5ldg0",
+   "id": "q3dtig83cr1600",
    "cat": "Science",
-   "q": "Which psychological term refers to the stress of holding contrasting beliefs?",
-   "answer": "Cognitive Dissonance",
+   "q": "On a standard American QWERTY keyboard, what symbol will you enter if you hold the shift key and press 1?",
+   "answer": "Exclamation Mark",
    "options": [
-    "Blind Sight",
-    "Flip-Flop Syndrome",
-    "Split-Brain",
-    "Cognitive Dissonance"
+    "Percent Sign",
+    "Exclamation Mark",
+    "Asterisk",
+    "Dollar Sign"
    ]
   },
   {
-   "id": "q2hjddacozpa00",
-   "cat": "Music Trivia",
-   "q": "Which famous rapper is featured in Jack Ü (Skrillex and Diplo)'s 2015 single called \"Febreze\"?",
-   "answer": "2 Chainz",
-   "options": [
-    "Future",
-    "2 Chainz",
-    "Fatman Scoop",
-    "Kendrick Lamar"
-   ]
-  },
-  {
-   "id": "q17e2g5wwv7mo0",
+   "id": "qbn677z1c5gg0",
    "cat": "On This Day",
-   "q": "On December 20: Experimental Breeder Reactor I (EBR-I) near Arco, Idaho, U.S., became the world's first operating nuclear power plant, generating electricity to turn on four 200-watt light bulbs (pictured).\n\nIn what year did this happen?",
-   "answer": "1951",
+   "q": "On December 20: £26.5 million in cash was stolen from the headquarters of Northern Bank in Belfast, Northern Ireland, in one of the largest bank robberies in British history.\n\nIn what year did this happen?",
+   "answer": "2004",
    "options": [
-    "1960",
-    "1951",
-    "1942",
-    "1945"
+    "2002",
+    "2004",
+    "2003",
+    "2000"
    ]
   },
   {
-   "id": "q3ivpfp2cdig00",
-   "cat": "Literature",
-   "q": "Who wrote \"Harry Potter\"?",
-   "answer": "J.K. Rowling",
+   "id": "q1tva9zn1sq8w0",
+   "cat": "Science",
+   "q": "In the hexadecimal system, what number comes after 9?",
+   "answer": "The Letter A",
    "options": [
-    "Terry Pratchett",
-    "Daniel Radcliffe",
-    "J.R.R. Tolkien",
-    "J.K. Rowling"
+    "10",
+    "The Number 0",
+    "The Letter A",
+    "16"
    ]
   },
   {
-   "id": "q11c7myjhz5fk0",
-   "cat": "Maryland & Local",
-   "q": "NASA's Goddard Space Flight Center is located in which Maryland city?",
-   "answer": "Greenbelt",
+   "id": "q3md7prnpuuw00",
+   "cat": "Periodic Table",
+   "q": "What is the chemical symbol for Calcium?",
+   "answer": "Ca",
    "options": [
-    "College Park",
-    "Greenbelt",
-    "Columbia",
-    "Laurel"
-   ]
+    "Cu",
+    "Cr",
+    "Ca",
+    "Ce"
+   ],
+   "elementN": 20
   },
   {
-   "id": "qtogr8olqreo0",
+   "id": "q1w8sj0celyow0",
    "cat": "History",
-   "q": "What year were the Marian Reforms instituted in the Roman Republic?",
-   "answer": "107 BCE",
+   "q": "Who succeeded Joseph Stalin as General Secretary of the Communist Party of the Soviet Union?",
+   "answer": "Nikita Khrushchev",
    "options": [
-    "42 BCE",
-    "264 BCE",
-    "107 BCE",
-    "102 CE"
+    "Nikita Khrushchev",
+    "Leonid Brezhnev",
+    "Mikhail Gorbachev",
+    "Boris Yeltsin"
    ]
   },
   {
-   "id": "q2xl2e6wgakq00",
-   "cat": "On This Day",
-   "q": "On December 20: Mandated by the Dayton Agreement that ended the Bosnian War, the NATO-led Implementation Force began peacekeeping operations in Bosnia and Herzegovina.\n\nIn what year did this happen?",
-   "answer": "1995",
+   "id": "q132ygnvc8mdc0",
+   "cat": "Food & Drink",
+   "q": "What kind of fish is traditionally used to make lox?",
+   "answer": "Salmon",
    "options": [
-    "1990",
-    "1989",
-    "1992",
-    "1995"
+    "Whitefish",
+    "Cod",
+    "Salmon",
+    "Trout"
    ]
   },
   {
-   "id": "q1dogt7k1c6rk0",
-   "cat": "General Knowledge",
-   "q": "Trypophobia is the fear of ",
-   "answer": "groups of holes",
+   "id": "q38blfyghh0e00",
+   "cat": "Science",
+   "q": "What is the primary addictive substance found in tobacco?",
+   "answer": "Nicotine",
    "options": [
-    "eating too much",
-    "public speaking",
-    "swimming in deep water",
-    "groups of holes"
+    "Nicotine",
+    "Ephedrine",
+    "Glaucine",
+    "Cathinone"
+   ]
+  },
+  {
+   "id": "q3r2mhiqhks800",
+   "cat": "History",
+   "q": "What is the name of the US Navy spy ship which was attacked and captured by North Korean forces in 1968?",
+   "answer": "USS Pueblo",
+   "options": [
+    "USS Pueblo",
+    "USS Indianapolis",
+    "USS Constitution",
+    "USS North Carolina"
    ]
   }
  ],
