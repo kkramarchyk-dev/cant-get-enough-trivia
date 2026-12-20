@@ -321,3 +321,18 @@ export function elementQ(els, rng = Math.random) {
   const others = els.filter(x => x.c !== e.c && x.c !== 'unknown');
   return makeQ(cat, `Which of these is a ${ELEMENT_CATS[e.c]}?`, e.name, pickDistinct(others, 3, [e], rng).map(x => x.name), rng, { elementN: e.n });
 }
+
+// ----- State capitals -----
+// states rows: [name, abbr, capital, largestCity, nickname, year, region, fact]
+export function stateQ(states, rng = Math.random) {
+  const s = pick(states, rng);
+  const near = states.filter(x => x !== s && x[6] === s[6]);
+  const others = n => pickDistinct(near.length >= n ? near : states.filter(x => x !== s), n, [s], rng);
+  if (rng() < 0.7) {
+    // The classic trap: offer the state's biggest city when it isn't the capital.
+    const trap = s[3] !== s[2] ? [s[3]] : [];
+    const wrong = [...trap, ...others(3).map(x => x[2]).filter(c => c !== s[3])].slice(0, 3);
+    return makeQ('State Capitals', `What is the capital of ${s[0]}?`, s[2], wrong, rng);
+  }
+  return makeQ('State Capitals', `${s[2]} is the capital of which state?`, s[0], others(3).map(x => x[0]), rng);
+}

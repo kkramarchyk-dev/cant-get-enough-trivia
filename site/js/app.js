@@ -18,7 +18,7 @@ const isRecipient = () => store.get('isRecipient', false) === true;
 
 const DATA = {};
 async function loadData() {
-  await Promise.all(['countries', 'maryland', 'food', 'classics', 'songs', 'elements'].map(async n => {
+  await Promise.all(['countries', 'maryland', 'food', 'classics', 'songs', 'elements', 'states'].map(async n => {
     const r = await fetch(`data/${n}.json`);
     DATA[n] = await r.json();
   }));
@@ -81,6 +81,8 @@ const CATS = [
   { id: 'artmyth', name: 'Art & Mythology', icon: '🎨', otdb: [25, 20], label: 'Art & Mythology' },
   { id: 'animals', name: 'Animals & Nature', icon: '🦅', otdb: [27], label: 'Animals & Nature' },
   { id: 'ptable', name: 'Periodic Table', icon: '⚗️', kind: 'elements', label: 'Periodic Table' },
+  { id: 'statecaps', name: 'State Capitals', icon: '🏛️', kind: 'states', label: 'State Capitals' },
+  { id: 'worldcaps', name: 'World Capitals', icon: '🌍', kind: 'world', label: 'World Capitals' },
 ];
 const RANDOM = { id: 'random', name: 'Roll the Dice', icon: '🎲', label: 'Random Mix' };
 const catById = id => id === 'random' ? RANDOM : CATS.find(c => c.id === id);
@@ -107,7 +109,7 @@ async function batchFor(cat) {
   offlineNotice = '';
   const C = DATA.countries;
   if (cat.id === 'random') {
-    const extras = [S.flagQ(C), S.capitalQ(C), S.elementQ(DATA.elements), ...drawBank(DATA.maryland, 'Maryland & Local', 1), ...drawBank(DATA.food, 'Food & Drink', 1)];
+    const extras = [S.flagQ(C), S.capitalQ(C), S.elementQ(DATA.elements), S.stateQ(DATA.states), ...drawBank(DATA.maryland, 'Maryland & Local', 1), ...drawBank(DATA.food, 'Food & Drink', 1)];
     try {
       return S.shuffle([...notSeen(await fetchOTDB(null, 8)), ...extras]);
     } catch {
@@ -130,6 +132,8 @@ async function batchFor(cat) {
   }
   if (cat.kind === 'tunes') return tuneBatch();
   if (cat.kind === 'elements') return Array.from({ length: 12 }, () => S.elementQ(DATA.elements));
+  if (cat.kind === 'states') return Array.from({ length: 12 }, () => S.stateQ(DATA.states));
+  if (cat.kind === 'world') return Array.from({ length: 12 }, () => ({ ...S.capitalQ(DATA.countries), cat: 'World Capitals' }));
   // Open Trivia DB categories
   const extra = cat.gen === 'capital' ? [S.capitalQ(C), S.capitalQ(C), S.capitalQ(C)] : [];
   try {
@@ -582,6 +586,154 @@ function elementCard(n) {
 }
 
 // ============================================================
+//  State & World Capitals (map + list study views)
+// ============================================================
+async function loadJSON(name) {
+  if (!DATA[name]) DATA[name] = await (await fetch(`data/${name}.json`)).json();
+  return DATA[name];
+}
+const STATE_ORDER = 'DE PA NJ GA CT MA MD SC NH VA NY NC RI VT KY TN OH LA IN MS IL AL ME MO AR MI FL TX IA WI CA MN OR KS WV NV NE CO ND SD MT WA ID WY UT OK NM AZ AK HI'.split(' ');
+const ordinal = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+const REGION_COLORS = { 'New England': 'transition', 'Mid-Atlantic': 'noble', South: 'alkali', Midwest: 'alkaline', Southwest: 'lanthanide', West: 'nonmetal',
+  Europe: 'transition', Asia: 'alkali', Africa: 'alkaline', Americas: 'nonmetal', Oceania: 'noble' };
+const names = (type, codes) => { try { const dn = new Intl.DisplayNames(['en'], { type }); return codes.map(c => dn.of(c)).filter((n, i) => n && n.toLowerCase() !== codes[i].toLowerCase()).join(', '); } catch { return ''; } };
+
+const MAP_TOPICS = {
+  statecaps: {
+    title: 'State Capitals', icon: '🏛️', map: 'us-map', quiz: 'play/statecaps', what: 'state',
+    async items() {
+      return DATA.states.map(([name, abbr, capital, largest, nick, year, region, fact]) => ({
+        key: name, name, capital, region, tile: abbr, sub: nick, fact,
+        rows: [['Capital', capital], ['Largest city', largest === capital ? `${largest} (also the capital)` : largest],
+          ['Nickname', nick], ['Statehood', `${year} (${ordinal(STATE_ORDER.indexOf(abbr) + 1)} state)`], ['Region', region]],
+        wiki: [`${capital}, ${name}`, capital],
+      })).sort((a, b) => a.name.localeCompare(b.name));
+    },
+  },
+  worldcaps: {
+    title: 'World Capitals', icon: '🌍', map: 'world-map', quiz: 'play/worldcaps', what: 'country',
+    async items() {
+      const rows = await loadJSON('world-capitals');
+      return rows.map(r => ({
+        key: r.c, name: r.name, capital: r.capital, region: r.region, tile: S.flagEmoji(r.c), flag: true, sub: r.region, fact: r.fact,
+        rows: [['Capital', r.capital], ['Region', r.region], ['Currency', names('currency', r.cur)], ['Languages', names('language', r.lang)]],
+        wiki: [r.wiki || r.capital, `${r.capital}, ${r.name}`],
+      }));
+    },
+  },
+};
+const mapState = { statecaps: { view: 'map', zoom: 1 }, worldcaps: { view: 'map', zoom: 1 } };
+
+async function showMapTopic(id) {
+  const T = MAP_TOPICS[id], st = mapState[id];
+  const header = h('header', { class: 'bar' },
+    h('button', { class: 'icon-btn', 'aria-label': 'Home', onclick: () => go('') }, '✕'),
+    h('div', { class: 'bar-title' }, `${T.icon} ${T.title}`), h('div'));
+  mount(header, h('div', { class: 'loading' }, dieSVG(2, 'die rolling'), h('p', {}, 'Unfolding the map…')));
+  let items, map;
+  try { [items, map] = await Promise.all([T.items(), loadJSON(T.map)]); } catch {
+    return mount(header, h('div', { class: 'empty' }, h('p', {}, "Couldn't load the map. Check your connection."),
+      h('button', { class: 'btn', onclick: () => showMapTopic(id) }, 'Try again')));
+  }
+  if (location.hash !== '#map/' + id) return;
+  const byKey = new Map(items.map(it => [it.key, it]));
+  const open = it => mapCard(items, items.indexOf(it), svgBox);
+
+  // Map (paths come from our own bundled data)
+  const svgBox = h('div', { class: 'map-svg', html:
+    `<svg viewBox="0 0 ${map.w} ${map.h}" role="img" aria-label="Map of ${T.title}">` +
+    map.shapes.map(sh => {
+      const it = byKey.get(sh.id);
+      return it ? `<path d="${sh.d}" data-k="${sh.id}" class="c-${REGION_COLORS[it.region] || 'unknown'}"><title>${it.name}</title></path>`
+        : `<path d="${sh.d}" class="map-off"></path>`;
+    }).join('') + '</svg>' });
+  svgBox.addEventListener('click', ev => { const p = ev.target.closest('path[data-k]'); if (p) open(byKey.get(p.dataset.k)); });
+  const mapWrap = h('div', { class: 'map-wrap' }, svgBox);
+  const setZoom = z => {
+    // Keep the middle of the current view in the middle after zooming.
+    const cx = (mapWrap.scrollLeft + mapWrap.clientWidth / 2) / (mapWrap.scrollWidth || 1);
+    const cy = (mapWrap.scrollTop + mapWrap.clientHeight / 2) / (mapWrap.scrollHeight || 1);
+    st.zoom = z; svgBox.style.width = (z * 100) + '%'; zoomLabel.textContent = z === 1 ? 'Fit' : z + '×';
+    requestAnimationFrame(() => {
+      mapWrap.scrollLeft = cx * mapWrap.scrollWidth - mapWrap.clientWidth / 2;
+      mapWrap.scrollTop = cy * mapWrap.scrollHeight - mapWrap.clientHeight / 2;
+    });
+  };
+  const zoomLabel = h('span', { class: 'zoom-label' });
+  const zooms = [1, 2, 3, 5];
+  const zoomBar = h('div', { class: 'zoom-bar' },
+    h('button', { class: 'icon-btn', 'aria-label': 'Zoom out', onclick: () => setZoom(zooms[Math.max(0, zooms.indexOf(st.zoom) - 1)]) }, '−'),
+    zoomLabel,
+    h('button', { class: 'icon-btn', 'aria-label': 'Zoom in', onclick: () => setZoom(zooms[Math.min(zooms.length - 1, zooms.indexOf(st.zoom) + 1)]) }, '+'));
+  setZoom(st.zoom);
+  const legend = h('div', { class: 'pt-legend' }, [...new Set(items.map(it => it.region))].map(r => h('span', { class: `pt-chip c-${REGION_COLORS[r]}` }, r)));
+  const mapView = h('div', {}, zoomBar, mapWrap, legend,
+    h('p', { class: 'pt-hint' }, T.what === 'country' ? 'Tiny countries (islands, microstates) are easier to find in the List.' : 'Washington, D.C. (gray) isn\u2019t a state.'));
+
+  // List
+  const search = h('input', { class: 'map-search', type: 'search', placeholder: `Search ${T.what} or capital`, autocomplete: 'off' });
+  const list = h('div', { class: 'map-list' });
+  const renderList = () => {
+    const q = search.value.trim().toLowerCase();
+    fill(list, items.filter(it => !q || it.name.toLowerCase().includes(q) || it.capital.toLowerCase().includes(q)).map(it =>
+      h('button', { class: 'map-row', onclick: () => open(it) },
+        h('span', { class: 'map-row-tile' + (it.flag ? ' flag' : '') }, it.tile),
+        h('span', { class: 'map-row-name' }, it.name), h('span', { class: 'map-row-cap' }, it.capital))));
+    if (!list.children.length) list.append(h('p', { class: 'muted' }, 'No matches.'));
+  };
+  search.addEventListener('input', renderList); renderList();
+  const listView = h('div', {}, search, list);
+
+  const body = h('div');
+  const tabs = h('div', { class: 'seg' }, ['map', 'list'].map(v => h('button', { class: 'seg-btn', 'data-v': v, onclick: () => setView(v) }, v === 'map' ? '🗺️ Map' : '☰ List')));
+  const setView = v => { st.view = v; fill(body, v === 'map' ? mapView : listView); tabs.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('on', b.dataset.v === v)); };
+  mount(header,
+    h('p', { class: 'pt-hint' }, `Tap any ${T.what} to see its capital and more.`),
+    h('div', { class: 'pt-actions' }, tabs, h('button', { class: 'btn small', onclick: () => go(T.quiz) }, 'Quiz me')),
+    body);
+  setView(st.view);
+}
+
+async function wikiInto(box, titles) {
+  for (const t of titles) {
+    try {
+      const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);
+      if (!r.ok) continue;
+      const d = await r.json();
+      if (!d.extract || d.type === 'disambiguation') continue;
+      return fill(box, d.thumbnail ? h('img', { src: d.thumbnail.source, alt: '', class: 'pt-img', onerror: ev => ev.target.remove() }) : null,
+        h('p', {}, d.extract),
+        h('a', { href: d.content_urls?.mobile?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(t)}`, target: '_blank', rel: 'noopener' }, 'Read more on Wikipedia ↗'));
+    } catch { /* try the next title */ }
+  }
+  fill(box, 'Wikipedia summary unavailable right now (check your connection).');
+}
+
+function mapCard(items, i, svgBox) {
+  const it = items[i];
+  document.querySelector('.pt-sheet')?.remove();
+  svgBox?.querySelectorAll('path.sel').forEach(p => p.classList.remove('sel'));
+  svgBox?.querySelector(`path[data-k="${it.key}"]`)?.classList.add('sel');
+  const blurb = h('div', { class: 'pt-blurb muted' }, `Loading ${it.capital.split(/[;(,]/)[0].trim()} from Wikipedia…`);
+  const close = () => { sheet.remove(); svgBox?.querySelectorAll('path.sel').forEach(p => p.classList.remove('sel')); };
+  const step = d => { const j = i + d; if (j >= 0 && j < items.length) mapCard(items, j, svgBox); };
+  const sheet = h('div', { class: 'pt-sheet', role: 'dialog', 'aria-modal': 'true', onclick: ev => { if (ev.target === sheet) close(); } },
+    h('div', { class: 'pt-card' },
+      h('div', { class: 'pt-card-top' },
+        h('div', { class: `pt-tile map-tile c-${REGION_COLORS[it.region] || 'unknown'}` + (it.flag ? ' flag' : '') }, h('span', { class: 'pt-s' }, it.tile)),
+        h('div', {}, h('h2', {}, it.name), h('div', { class: 'muted' }, it.sub)),
+        h('button', { class: 'icon-btn', 'aria-label': 'Close', onclick: close }, '✕')),
+      it.fact ? h('p', { class: 'pt-fact' }, it.fact) : null,
+      h('div', { class: 'pt-rows' }, it.rows.map(([k, v]) => v ? h('div', { class: 'pt-row' }, h('span', {}, k), h('strong', {}, v)) : null)),
+      blurb,
+      h('div', { class: 'pt-nav' },
+        h('button', { class: 'btn ghost small', disabled: i === 0, onclick: () => step(-1) }, '← ' + (items[i - 1]?.name || '')),
+        h('button', { class: 'btn ghost small', disabled: i === items.length - 1, onclick: () => step(1) }, (items[i + 1]?.name || '') + ' →'))));
+  document.body.append(sheet);
+  wikiInto(blurb, it.wiki);
+}
+
+// ============================================================
 //  Home
 // ============================================================
 function fmtCountdown(ms) {
@@ -612,7 +764,7 @@ function showHome() {
         : `Opens ${fmtWhen(st.opensAt)} · tap for last week's scores`)));
 
   const grid = h('div', { class: 'grid' }, CATS.map(c =>
-    h('button', { class: 'cat', onclick: () => go(c.kind === 'elements' ? 'ptable' : 'play/' + c.id) }, h('span', { class: 'cat-icon' }, c.icon), h('span', {}, c.name))));
+    h('button', { class: 'cat', onclick: () => go(c.kind === 'elements' ? 'ptable' : MAP_TOPICS[c.id] ? 'map/' + c.id : 'play/' + c.id) }, h('span', { class: 'cat-icon' }, c.icon), h('span', {}, c.name))));
 
   const roll = h('button', { class: 'roll', onclick: () => {
     roll.classList.add('rolling');
@@ -654,7 +806,7 @@ function showAbout() {
     h('h3', {}, 'How it works'),
     h('p', {}, 'Practice any category as long as you like. Every Sunday at 6 PM Eastern a 15-question Pop Quiz opens (12 random, 3 from This Monday in History). Everyone gets the same questions, and it closes Monday at 7 PM.'),
     h('h3', {}, 'Credits'),
-    h('p', { class: 'muted' }, 'Questions from the Open Trivia Database (opentdb.com, CC BY-SA 4.0) plus hand-written ones. On This Day, the Weekly Briefing and element summaries come from Wikipedia (CC BY-SA). Element data from the open Periodic-Table-JSON and PubChem-based datasets. Song previews are provided courtesy of Apple Music. Not affiliated with the band Bad Company.'),
+    h('p', { class: 'muted' }, 'Questions from the Open Trivia Database (opentdb.com, CC BY-SA 4.0) plus hand-written ones. On This Day, the Weekly Briefing and element summaries come from Wikipedia (CC BY-SA). Element data from the open Periodic-Table-JSON and PubChem-based datasets. Maps from the U.S. Census Bureau and Natural Earth (public domain) via us-atlas and world-atlas; country details from countries-list. Song previews are provided courtesy of Apple Music. Not affiliated with the band Bad Company.'),
     leaderboardEnabled() ? h('h3', {}, 'Found a problem?') : null,
     leaderboardEnabled() ? h('p', { class: 'muted' }, 'Spot a wrong answer? Tap \u201c⚑ Report a problem\u201d under any question. For anything else:') : null,
     leaderboardEnabled() ? h('button', { class: 'btn', onclick: () => reportSheet() }, 'Report a bug') : null,
@@ -694,6 +846,7 @@ function route_() {
   if (r === 'board') return showBoardPage();
   if (r === 'about') return showAbout();
   if (r === 'ptable') return showTable();
+  if (r.startsWith('map/') && MAP_TOPICS[r.slice(4)]) return showMapTopic(r.slice(4));
   showHome();
 }
 window.addEventListener('hashchange', route_);

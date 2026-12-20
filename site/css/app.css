@@ -312,3 +312,29 @@ body.playing .progress { margin-bottom: 10px; }
 .report-chip.on { --ec: #e6e7ea; background: #e6e7ea; color: #111; }
 .report-note { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font: 16px var(--body); resize: vertical; }
 .report-status { min-height: 20px; font-size: 14px; margin: 6px 0; }
+
+/* ---------- State & World Capitals ---------- */
+.seg { flex: 1; display: flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.seg-btn { flex: 1; border: 0; background: transparent; color: var(--muted); font: 600 15px var(--body); border-radius: 999px; padding: 8px 6px; cursor: pointer; }
+.seg-btn.on { background: #e6e7ea; color: #111; }
+.zoom-bar { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 6px; }
+.zoom-bar .icon-btn { width: 40px; height: 40px; font-size: 22px; }
+.zoom-label { color: var(--muted); font-size: 14px; min-width: 32px; text-align: center; }
+.map-wrap { overflow: auto; -webkit-overflow-scrolling: touch; margin: 0 -12px; padding: 0 4px; max-height: 62dvh; border-radius: 8px; }
+.map-svg { width: 100%; }
+.map-svg svg { display: block; width: 100%; height: auto; }
+.map-svg path { fill: color-mix(in srgb, var(--ec) 38%, #141416); stroke: #0b0b0c; stroke-width: .6; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .15s; }
+.map-svg path:active { fill: color-mix(in srgb, var(--ec) 70%, #141416); }
+.map-svg path.sel { fill: var(--ec); }
+.map-svg path.map-off { fill: #2a2a2e; cursor: default; }
+.map-search { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: 16px var(--body); margin-bottom: 10px; }
+.map-list { display: grid; gap: 4px; }
+.map-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font: 15px var(--body); text-align: left; cursor: pointer; }
+.map-row:active { background: var(--panel-2); }
+.map-row-tile { flex: none; min-width: 34px; font: 700 13px var(--body); color: var(--steel); text-align: center; }
+.map-row-tile.flag { font-size: 24px; }
+.map-row-name { flex: 1; font-weight: 600; }
+.map-row-cap { color: var(--muted); text-align: right; font-size: 14px; max-width: 48%; }
+.map-tile .pt-s { font-size: 26px; }
+.map-tile.flag { background: var(--panel-2); }
+.map-tile.flag .pt-s { font-size: 44px; }
