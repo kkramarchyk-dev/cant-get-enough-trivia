@@ -205,7 +205,7 @@ export function assembleSundayQuiz(weekKey, data) {
   const take = (q) => { if (q && !seen.has(q.id)) { seen.add(q.id); return q; } return null; };
   const randoms = [];
   for (const q of (data.otdb || [])) {
-    if (randoms.length >= 9) break;
+    if (randoms.length >= 8) break;
     if (take(q)) randoms.push(q);
   }
   // Fill any shortfall from the built-in classic questions (deterministic).
@@ -213,10 +213,11 @@ export function assembleSundayQuiz(weekKey, data) {
     .filter(([cat]) => cat !== 'History')
     .flatMap(([cat, rows]) => rows.map(r => [cat, r]));
   for (const [cat, row] of shuffle(classicRows, rng)) {
-    if (randoms.length >= 9) break;
+    if (randoms.length >= 8) break;
     const q = take(bankQ(cat, row, rng)); if (q) randoms.push(q);
   }
   randoms.push(flagQ(data.countries, rng));
+  if (data.elements?.length) randoms.push(elementQ(data.elements, rng));
   randoms.push(bankQ('Maryland & Local', pick(data.maryland, rng), rng));
   randoms.push(bankQ('Food & Drink', pick(data.food, rng), rng));
 

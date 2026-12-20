@@ -120,10 +120,10 @@ async function main() {
   }
   console.log('Building Pop Quiz and Briefing for Sunday', key);
   const rng = S.seededRng('otdb-' + key);
-  const [countries, maryland, food, classics] = await Promise.all(
-    ['countries', 'maryland', 'food', 'classics'].map(readData));
+  const [countries, maryland, food, classics, elements] = await Promise.all(
+    ['countries', 'maryland', 'food', 'classics', 'elements'].map(readData));
   const [otdb, otdEvents, brief] = await Promise.all([openTriviaQuestions(rng), onThisDay(key), briefing(key)]);
-  const quiz = S.assembleSundayQuiz(key, { otdb, countries, maryland, food, classics, otdEvents });
+  const quiz = S.assembleSundayQuiz(key, { otdb, countries, maryland, food, classics, elements, otdEvents });
   const weekly = { weekKey: key, generatedAt: new Date().toISOString(), quiz, briefing: brief };
   await writeFile(out, JSON.stringify(weekly, null, 1) + '\n');
   console.log(`Wrote ${quiz.length} questions and ${brief.items.length} briefing stories.`);

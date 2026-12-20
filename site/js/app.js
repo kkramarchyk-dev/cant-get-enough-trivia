@@ -107,7 +107,7 @@ async function batchFor(cat) {
   offlineNotice = '';
   const C = DATA.countries;
   if (cat.id === 'random') {
-    const extras = [S.flagQ(C), S.capitalQ(C), ...drawBank(DATA.maryland, 'Maryland & Local', 1), ...drawBank(DATA.food, 'Food & Drink', 1)];
+    const extras = [S.flagQ(C), S.capitalQ(C), S.elementQ(DATA.elements), ...drawBank(DATA.maryland, 'Maryland & Local', 1), ...drawBank(DATA.food, 'Food & Drink', 1)];
     try {
       return S.shuffle([...notSeen(await fetchOTDB(null, 8)), ...extras]);
     } catch {
