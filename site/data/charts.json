@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:10:44.359Z",
+ "updated": "2026-12-20T22:47:07.100Z",
  "songs": [
   {
    "a": "Ella Langley",
@@ -58,17 +58,17 @@
    "chart": true
   },
   {
-   "a": "Olivia Dean",
-   "t": "A Couple Minutes",
-   "y": 2025,
-   "g": "pop",
-   "chart": true
-  },
-  {
    "a": "Ella Langley",
    "t": "Be Her",
    "y": 2026,
    "g": "country",
+   "chart": true
+  },
+  {
+   "a": "Olivia Dean",
+   "t": "A Couple Minutes",
+   "y": 2025,
+   "g": "pop",
    "chart": true
   },
   {
@@ -79,10 +79,24 @@
    "chart": true
   },
   {
+   "a": "Zach Bryan & Lana Del Rey",
+   "t": "Lies (feat. Lana Del Rey)",
+   "y": 2026,
+   "g": "country",
+   "chart": true
+  },
+  {
    "a": "Ashe",
    "t": "Stop The Wedding!",
    "y": 2026,
    "g": "pop",
+   "chart": true
+  },
+  {
+   "a": "Morgan Wallen",
+   "t": "Don't We",
+   "y": 2025,
+   "g": "country",
    "chart": true
   }
  ]
