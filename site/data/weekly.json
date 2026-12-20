@@ -1,6 +1,6 @@
 {
  "weekKey": "2026-12-20",
- "generatedAt": "2026-12-20T00:30:02.915Z",
+ "generatedAt": "2026-12-20T00:31:43.501Z",
  "quiz": [
   {
    "id": "qc8e6r783maw0",
@@ -28,75 +28,75 @@
    ]
   },
   {
-   "id": "q2ad7h7g1sev40",
-   "cat": "Science",
-   "q": "What organelle aids in synthesis of DNA in cells?",
-   "answer": "Ribosomes",
+   "id": "qvsk6kuc62xc0",
+   "cat": "Sports",
+   "q": "Which country did Kabaddi, a contact sport involving tackling, originate from?",
+   "answer": "India",
    "options": [
-    "Nuclei",
-    "Mitochondria",
-    "Lysosomes",
-    "Ribosomes"
-   ]
-  },
-  {
-   "id": "q3b3sptr7xkc00",
-   "cat": "Movies",
-   "q": "Who plays Jack Burton in the movie \"Big Trouble in Little China?\"",
-   "answer": "Kurt Russell",
-   "options": [
-    "John Cusack",
-    "Harrison Ford",
-    "Patrick Swayze",
-    "Kurt Russell"
-   ]
-  },
-  {
-   "id": "q2aen0zt4284k0",
-   "cat": "Pop Culture",
-   "q": "What is the name of the city that The Flintstones is based in?",
-   "answer": "Bedrock",
-   "options": [
-    "Rockhampton",
-    "Bedrock",
-    "Boulder City",
-    "Stoneville"
-   ]
-  },
-  {
-   "id": "q30u294pc3h000",
-   "cat": "Science",
-   "q": "What is the mathematical formula of Ohm's law?",
-   "answer": "V = I*R",
-   "options": [
-    "I = V*R",
-    "V = I / R",
-    "V = I*R",
-    "R = V*I"
-   ]
-  },
-  {
-   "id": "q389hy4v1gfc00",
-   "cat": "Pop Culture",
-   "q": "In \"Civilization 5\", which civilization can only settle one city?",
-   "answer": "Venice",
-   "options": [
-    "Portugal",
-    "Liechtenstein",
+    "Australia",
+    "Turkey",
     "India",
-    "Venice"
+    "Cambodia"
    ]
   },
   {
-   "id": "q2ozgjy36h7y00",
-   "cat": "Pop Culture",
-   "q": "What numbers did Sayaka Maizono write on the wall in Dangan Ronpa Trigger Happy Havoc?",
-   "answer": "11037",
+   "id": "q22upcj1m601s0",
+   "cat": "Music Trivia",
+   "q": "Who is the frontman of the band 30 Seconds to Mars?",
+   "answer": "Jared Leto",
    "options": [
-    "55730",
-    "4, 8, 15, 16, 23, 42",
-    "11037",
-    "3, 9, 11, 12, 15, 17,"
+    "Gerard Way",
+    "Mike Shinoda",
+    "Jared Leto",
+    "Matthew Bellamy"
+   ]
+  },
+  {
+   "id": "q2axl95vrftzw0",
+   "cat": "Science",
+   "q": "What is the unit of electrical resistance?",
+   "answer": "Ohm",
+   "options": [
+    "Tesla",
+    "Ohm",
+    "Joule",
+    "Mho"
+   ]
+  },
+  {
+   "id": "q38jxau9322w00",
+   "cat": "History",
+   "q": "Which modern country is known as \"The Graveyard of Empires\"?",
+   "answer": "Afghanistan",
+   "options": [
+    "Iraq",
+    "China",
+    "Afghanistan",
+    "Russia"
+   ]
+  },
+  {
+   "id": "q3gqr3xlqb5i00",
+   "cat": "History",
+   "q": "In which year did the Invasion of Kuwait by Iraq occur?",
+   "answer": "1990",
+   "options": [
+    "1992",
+    "1990",
+    "1986",
+    "1988"
+   ]
+  },
+  {
+   "id": "q3mv1yfz98ww00",
+   "cat": "Music Trivia",
+   "q": "In what year was the smash hit song \"Scatman's World\" released?",
+   "answer": "1995",
+   "options": [
+    "1995",
+    "1996",
+    "1994",
+    "1993"
    ]
   },
   {
@@ -136,15 +136,15 @@
    ]
   },
   {
-   "id": "q2vlv42razvs00",
-   "cat": "Science",
-   "q": "What does the yellow diamond on the NFPA 704 fire diamond represent?",
-   "answer": "Reactivity",
+   "id": "q2pnvu2nmryc00",
+   "cat": "Movies",
+   "q": "Which movie of film director Stanley Kubrick is known to be an adaptation of a Stephen King novel?",
+   "answer": "The Shining",
    "options": [
-    "Reactivity",
-    "Flammability",
-    "Radioactivity",
-    "Health"
+    "The Shining",
+    "Eyes Wide Shut",
+    " Dr. Strangelove ",
+    "2001: A Space Odyssey"
    ]
   },
   {
@@ -161,27 +161,27 @@
    "big": "🇲🇾"
   },
   {
-   "id": "q12x52y431mcw0",
-   "cat": "History",
-   "q": "How did the Vikings call their short-lived colony in today's Canada?",
-   "answer": "Vínland",
+   "id": "q1srq85azpakg0",
+   "cat": "Sports",
+   "q": "Who was the first footballer to score 200 goals in the English Premier League?",
+   "answer": "Alan Shearer",
    "options": [
-    "Skåne",
-    "Hålogaland",
-    "Føroyar",
-    "Vínland"
+    "Wayne Rooney",
+    "Thierry Henry",
+    "Alan Shearer",
+    "Robbie Fowler"
    ]
   },
   {
-   "id": "qukjqyxng4vk0",
+   "id": "q1nnzkrru457k0",
    "cat": "Music Trivia",
-   "q": "Who recorded the album called \"Down to the Moon\" in 1986?",
-   "answer": "Andreas Vollenweider",
+   "q": "Band Aid's 'Do They Know It's Christmas' was recorded to raise awareness of which issue in Ethiopia?",
+   "answer": "Famine",
    "options": [
-    "Jean-Michel Jarre",
-    "Bing Crosby",
-    "Andreas Vollenweider",
-    "Enya"
+    "Famine",
+    "Pollution",
+    "Terrorism",
+    "Human rights violations"
    ]
   }
  ],
