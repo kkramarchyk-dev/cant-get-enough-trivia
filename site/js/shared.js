@@ -146,6 +146,8 @@ export function capitalQ(countries, rng = Math.random) {
 
 // ---------- "On This Day" questions from Wikipedia's feed ----------
 // events: [{ text, year }]  births: [{ text, year }]
+// Steer away from deaths and disasters when lighter options exist.
+const GRIM = /\b(kill|killed|killing|dead|death|deaths|died|murder|murdered|massacre|crash|crashed|disappeared|body|bodies|bomb|bombing|shooting|shot|executed|execution|genocide|terrorist|suicide|abducted|raped?)\b/i;
 const cleanEvt = s => String(s || '').replace(/\s+/g, ' ').trim();
 export function otdQuestion(events, dateKey, rng = Math.random, used = new Set()) {
   const day = prettyDate(dateKey);
@@ -155,7 +157,9 @@ export function otdQuestion(events, dateKey, rng = Math.random, used = new Set()
   if (fresh.length < 1 || evs.length < 4) return null;
   // Prefer events from 1700 on: more recognisable at a bar trivia night.
   const modern = fresh.filter(e => e.year >= 1700);
-  const e = pick(modern.length ? modern : fresh, rng);
+  const base = modern.length ? modern : fresh;
+  const pleasant = base.filter(e => !GRIM.test(e.text));
+  const e = pick(pleasant.length ? pleasant : base, rng);
   used.add(e.text);
   const others = evs.filter(x => x.year !== e.year && x.text !== e.text);
   const shortOthers = others.filter(x => x.text.length <= 120);

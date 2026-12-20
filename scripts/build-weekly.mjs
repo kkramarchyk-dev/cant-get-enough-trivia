@@ -27,9 +27,15 @@ const readData = async n => JSON.parse(await readFile(path.join(dataDir, n + '.j
 
 async function openTriviaQuestions(rng) {
   try {
-    const r = await getJSON('https://opentdb.com/api.php?amount=20&type=multiple&encode=url3986');
-    if (r.response_code !== 0) throw new Error('response_code ' + r.response_code);
-    return S.normalizeOTDB(r.results, rng);
+    // Bar-trivia level: easy and medium only (Open Trivia DB allows one request per 5 seconds).
+    const out = [];
+    for (const level of ['easy', 'medium']) {
+      if (out.length) await sleep(5500);
+      const r = await getJSON(`https://opentdb.com/api.php?amount=10&type=multiple&difficulty=${level}&encode=url3986`);
+      if (r.response_code !== 0) throw new Error('response_code ' + r.response_code);
+      out.push(...S.normalizeOTDB(r.results, rng));
+    }
+    return S.shuffle(out, rng);
   } catch (e) {
     console.warn('Open Trivia DB unavailable, using built-in questions:', e.message);
     return [];

@@ -46,9 +46,11 @@ function firstWikiTarget(s) {
 function firstSource(s) {
   const m = s.match(/\[(https?:\/\/[^\s\]]+)(?:\s+([^\]]*))?\]/);
   if (!m) return {};
-  const name = (m[2] || '').replace(/[()]/g, '').trim();
+  const name = (m[2] || '').replace(/'{2,}/g, '').replace(/[()]/g, '').trim();
   return { sourceUrl: m[1], sourceName: name || new URL(m[1]).hostname.replace(/^www\./, '') };
 }
+// Stories Americans at a Maryland trivia night are most likely to be asked about.
+const US_RE = /\b(United States|U\.S\.|US|American|Americans|Congress|Senate|House of Representatives|Supreme Court|White House|President Trump|Trump|Pentagon|Federal Reserve|NASA|NFL|NBA|MLB|NHL|Hollywood|Grammy|Oscar|Emmy|Golden Globe|Taylor Swift|Apple|Google|Microsoft|Amazon|Meta|OpenAI|Tesla|Nvidia|Maryland|Baltimore|Washington, D\.C\.|New York|California|Texas|Florida)\b/;
 const wikiUrl = t => t ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent(t.replace(/ /g, '_')) : null;
 const isStory = t => t.split(' ').length >= 7 && /[.!?]$/.test(t);
 
@@ -94,7 +96,8 @@ export function pickTop(items, n = 10) {
   }
   const ranked = [...topics.values()].map(t => {
     const latest = t.items.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
-    return { ...t, score: t.days.size * 3 + t.items.length, pick: latest };
+    const us = t.items.some(i => US_RE.test(i.text) || US_RE.test(i.topic)) ? 6 : 0;
+    return { ...t, score: t.days.size * 3 + t.items.length + us, pick: latest };
   }).sort((a, b) => b.score - a.score || b.pick.date.localeCompare(a.pick.date));
   const chosen = [];
   for (const slot of SLOTS) {
