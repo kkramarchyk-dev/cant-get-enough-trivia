@@ -4,7 +4,7 @@ A trivia web app for iPhone (or any phone). Free to run, hosted on GitHub Pages.
 
 - **17 practice categories** plus "Roll the Dice" (random mix). Questions come from the free
   Open Trivia Database, Wikipedia's "On this day" feed, generated flag/capital questions, and
-  hand-written Maryland & Local and Food & Drink banks.
+  hand-written Maryland & Local, Food & Drink and Potent Potables banks.
 - **Name That Tune**: 12-second clips from Apple's free song previews.
 - **Sunday Pop Quiz**: opens Sunday 6 PM Eastern, closes Monday 7 PM. 15 questions
   (12 random + 3 "This Monday in History" questions about the Monday of trivia night), the same for everyone, with a shared leaderboard.

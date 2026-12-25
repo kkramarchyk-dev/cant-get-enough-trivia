@@ -22,7 +22,7 @@ const isRecipient = () => store.get('isRecipient', false) === true;
 
 const DATA = {};
 async function loadData() {
-  await Promise.all(['countries', 'maryland', 'food', 'classics', 'songs', 'elements', 'states'].map(async n => {
+  await Promise.all(['countries', 'maryland', 'food', 'potables', 'classics', 'songs', 'elements', 'states'].map(async n => {
     const r = await fetch(`data/${n}.json`);
     DATA[n] = await r.json();
   }));
@@ -80,6 +80,7 @@ const CATS = [
   { id: 'tunes', name: 'Name That Tune', icon: '🎵', kind: 'tunes', label: 'Name That Tune' },
   { id: 'music', name: 'Music Trivia', icon: '🎸', otdb: [12], label: 'Music Trivia' },
   { id: 'food', name: 'Food & Drink', icon: '🦀', kind: 'local', bank: 'food', label: 'Food & Drink' },
+  { id: 'potables', name: 'Potent Potables', icon: '🍸', kind: 'local', bank: 'potables', label: 'Potent Potables' },
   { id: 'maryland', name: 'Maryland & Local', icon: '🐢', kind: 'local', bank: 'maryland', label: 'Maryland & Local' },
   { id: 'general', name: 'General Knowledge', icon: '💡', otdb: [9], label: 'General Knowledge' },
   { id: 'artmyth', name: 'Art & Mythology', icon: '🎨', otdb: [25, 20], label: 'Art & Mythology' },
@@ -113,7 +114,7 @@ async function batchFor(cat) {
   offlineNotice = '';
   const C = DATA.countries;
   if (cat.id === 'random') {
-    const extras = [S.flagQ(C), S.capitalQ(C), S.elementQ(DATA.elements), S.stateQ(DATA.states), ...drawBank(DATA.maryland, 'Maryland & Local', 1), ...drawBank(DATA.food, 'Food & Drink', 1)];
+    const extras = [S.flagQ(C), S.capitalQ(C), S.elementQ(DATA.elements), S.stateQ(DATA.states), ...drawBank(DATA.maryland, 'Maryland & Local', 1), ...drawBank(DATA.food, 'Food & Drink', 1), ...drawBank(DATA.potables, 'Potent Potables', 1)];
     try {
       return S.shuffle([...notSeen(await fetchOTDB(null, 8)), ...extras]);
     } catch {
