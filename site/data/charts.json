@@ -1,24 +1,10 @@
 {
- "updated": "2026-12-27T19:31:36.959Z",
+ "updated": "2026-12-27T23:14:07.733Z",
  "songs": [
   {
    "a": "Ella Langley",
    "t": "Choosin' Texas",
    "y": 2025,
-   "g": "country",
-   "chart": true
-  },
-  {
-   "a": "KAROL G, Judeline & rusowsky",
-   "t": "BbY WOW",
-   "y": 2026,
-   "g": "pop",
-   "chart": true
-  },
-  {
-   "a": "Morgan Wallen",
-   "t": "Last Thing You Need",
-   "y": 2026,
    "g": "country",
    "chart": true
   },
@@ -30,8 +16,15 @@
    "chart": true
   },
   {
-   "a": "Olivia Rodrigo",
-   "t": "stupid song",
+   "a": "Morgan Wallen",
+   "t": "Last Thing You Need",
+   "y": 2026,
+   "g": "country",
+   "chart": true
+  },
+  {
+   "a": "KAROL G, Judeline & rusowsky",
+   "t": "BbY WOW",
    "y": 2026,
    "g": "pop",
    "chart": true
@@ -44,17 +37,10 @@
    "chart": true
   },
   {
-   "a": "Olivia Dean",
-   "t": "A Couple Minutes",
-   "y": 2025,
+   "a": "Olivia Rodrigo",
+   "t": "stupid song",
+   "y": 2026,
    "g": "pop",
-   "chart": true
-  },
-  {
-   "a": "Morgan Wallen",
-   "t": "I'm The Problem",
-   "y": 2025,
-   "g": "country",
    "chart": true
   },
   {
@@ -72,8 +58,15 @@
    "chart": true
   },
   {
+   "a": "Olivia Dean",
+   "t": "A Couple Minutes",
+   "y": 2025,
+   "g": "pop",
+   "chart": true
+  },
+  {
    "a": "Morgan Wallen",
-   "t": "Don't We",
+   "t": "I'm The Problem",
    "y": 2025,
    "g": "country",
    "chart": true
@@ -86,6 +79,13 @@
    "chart": true
   },
   {
+   "a": "Morgan Wallen",
+   "t": "Don't We",
+   "y": 2025,
+   "g": "country",
+   "chart": true
+  },
+  {
    "a": "Ashe",
    "t": "Stop The Wedding!",
    "y": 2026,
@@ -93,10 +93,59 @@
    "chart": true
   },
   {
+   "a": "STELLA LEFTY",
+   "t": "Boston",
+   "y": 2026,
+   "g": "country",
+   "chart": true
+  },
+  {
    "a": "Olivia Dean",
    "t": "Man I Need",
    "y": 2025,
    "g": "pop",
+   "chart": true
+  },
+  {
+   "a": "Morgan Wallen",
+   "t": "Just In Case",
+   "y": 2025,
+   "g": "country",
+   "chart": true
+  },
+  {
+   "a": "Morgan Wallen",
+   "t": "Thinkin’ Bout Me",
+   "y": 2023,
+   "g": "country",
+   "chart": true
+  },
+  {
+   "a": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
+   "t": "Flower In A Hurricane",
+   "y": 2026,
+   "g": "modern-rock",
+   "chart": true
+  },
+  {
+   "a": "Morgan Wallen",
+   "t": "Cowgirls (feat. ERNEST)",
+   "y": 2023,
+   "g": "country",
+   "chart": true
+  },
+  {
+   "a": "Olivia Dean",
+   "t": "So Easy (To Fall In Love)",
+   "y": 2025,
+   "g": "pop",
+   "chart": true
+  },
+  {
+   "a": "Morgan Wallen & Tate McRae",
+   "t": "What I Want",
+   "y": 2025,
+   "g": "country",
    "chart": true
   }
  ]
