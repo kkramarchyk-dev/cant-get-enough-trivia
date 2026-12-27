@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:47:07.100Z",
+ "updated": "2026-12-27T19:31:36.959Z",
  "songs": [
   {
    "a": "Ella Langley",
@@ -30,6 +30,13 @@
    "chart": true
   },
   {
+   "a": "Olivia Rodrigo",
+   "t": "stupid song",
+   "y": 2026,
+   "g": "pop",
+   "chart": true
+  },
+  {
    "a": "Tate McRae",
    "t": "Housewife",
    "y": 2026,
@@ -37,9 +44,9 @@
    "chart": true
   },
   {
-   "a": "Olivia Rodrigo",
-   "t": "stupid song",
-   "y": 2026,
+   "a": "Olivia Dean",
+   "t": "A Couple Minutes",
+   "y": 2025,
    "g": "pop",
    "chart": true
   },
@@ -65,17 +72,10 @@
    "chart": true
   },
   {
-   "a": "Olivia Dean",
-   "t": "A Couple Minutes",
+   "a": "Morgan Wallen",
+   "t": "Don't We",
    "y": 2025,
-   "g": "pop",
-   "chart": true
-  },
-  {
-   "a": "Justice, SZA, King Gizzard & The Lizard Wizard & Tame Impala",
-   "t": "Flower In A Hurricane",
-   "y": 2026,
-   "g": "modern-rock",
+   "g": "country",
    "chart": true
   },
   {
@@ -93,10 +93,10 @@
    "chart": true
   },
   {
-   "a": "Morgan Wallen",
-   "t": "Don't We",
+   "a": "Olivia Dean",
+   "t": "Man I Need",
    "y": 2025,
-   "g": "country",
+   "g": "pop",
    "chart": true
   }
  ]

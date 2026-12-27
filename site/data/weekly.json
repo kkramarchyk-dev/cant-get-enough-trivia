@@ -1,283 +1,284 @@
 {
- "weekKey": "2026-12-20",
- "generatedAt": "2026-12-20T05:51:43.338Z",
+ "weekKey": "2026-12-27",
+ "generatedAt": "2026-12-27T19:31:42.878Z",
  "quiz": [
   {
-   "id": "q132ygnvc8mdc0",
+   "id": "q3oj2sz32hxk00",
    "cat": "Food & Drink",
-   "q": "What kind of fish is traditionally used to make lox?",
-   "answer": "Salmon",
+   "q": "Maryland-style crab cakes are traditionally seasoned with which spice blend?",
+   "answer": "Old Bay",
    "options": [
-    "Whitefish",
-    "Cod",
-    "Salmon",
-    "Trout"
+    "Herbes de Provence",
+    "Cajun seasoning",
+    "Za'atar",
+    "Old Bay"
    ]
   },
   {
-   "id": "q3md7prnpuuw00",
-   "cat": "Periodic Table",
-   "q": "What is the chemical symbol for Calcium?",
-   "answer": "Ca",
+   "id": "q2g9xeo0sezdw0",
+   "cat": "Sports",
+   "q": "Which of these teams isn't a member of the NHL's \"Original Six\" era?",
+   "answer": "Philadelphia Flyers",
    "options": [
-    "Cu",
-    "Cr",
-    "Ca",
-    "Ce"
-   ],
-   "elementN": 20
-  },
-  {
-   "id": "qtz058gyye4w0",
-   "cat": "Music Trivia",
-   "q": "Who is the lead singer of The Lumineers?",
-   "answer": "Wesley Schultz",
-   "options": [
-    "Wesley Schultz",
-    "Jay Van Dyke",
-    "Neyla Pekarek",
-    "Jeremiah Fraites"
+    "Boston Bruins",
+    "New York Rangers",
+    "Philadelphia Flyers",
+    "Toronto Maple Leafs"
    ]
   },
   {
-   "id": "q1ompgp2b010g0",
+   "id": "q3daxn62amps00",
+   "cat": "Movies",
+   "q": "Which movie contains the quote, \"Say hello to my little friend!\"?",
+   "answer": "Scarface",
+   "options": [
+    "Reservoir Dogs",
+    "Heat",
+    "Scarface",
+    "Goodfellas"
+   ]
+  },
+  {
+   "id": "q1g5svcr2zt7k0",
    "cat": "World Flags",
    "q": "Which country's flag is this?",
-   "answer": "Malaysia",
+   "answer": "Norway",
    "options": [
-    "Pakistan",
-    "Kyrgyzstan",
-    "Georgia",
-    "Malaysia"
+    "Norway",
+    "Bosnia and Herzegovina",
+    "Montenegro",
+    "France"
    ],
-   "big": "🇲🇾"
+   "big": "🇳🇴"
   },
   {
-   "id": "q3f9u66v8sxk00",
+   "id": "q5gmru6cd2cc0",
    "cat": "Geography",
-   "q": "What is the capital of South Korea?",
-   "answer": "Seoul",
+   "q": "Which is the smallest country in the world?",
+   "answer": "Vatican City",
    "options": [
-    "Taegu",
-    "Kitakyushu",
-    "Pyongyang",
-    "Seoul"
+    "Lesotho",
+    "Titania",
+    "Vatican City",
+    "Monaco City"
    ]
   },
   {
-   "id": "qhtg6nniawls0",
-   "cat": "Music Trivia",
-   "q": "Ozzy Osbourne was the lead singer for what metal band?",
-   "answer": "Black Sabbath",
-   "options": [
-    "Judas Priest",
-    "Iron Maiden",
-    "AC/DC",
-    "Black Sabbath"
-   ]
-  },
-  {
-   "id": "q26aj94wqslsw0",
-   "cat": "This Monday in History",
-   "q": "On December 21: In accordance with the Oslo II Accord, Israeli troops withdrew from Bethlehem in preparation for the transfer of control to the Palestinian National Authority.\n\nIn what year did this happen?",
-   "answer": "1995",
-   "options": [
-    "1993",
-    "1995",
-    "1994",
-    "1991"
-   ]
-  },
-  {
-   "id": "q1fvadttoep5s0",
-   "cat": "Television",
-   "q": "Baron Silas Greenback is the arch nemesis of which cartoon hero?",
-   "answer": "Danger Mouse",
-   "options": [
-    "Bananaman",
-    "SuperTed",
-    "Danger Mouse",
-    "Captain Star"
-   ]
-  },
-  {
-   "id": "q21u6mtfbjxz40",
-   "cat": "History",
-   "q": "Which one of these was not a beach landing site in the Invasion of Normandy?",
-   "answer": "Silver",
-   "options": [
-    "Juno",
-    "Silver",
-    "Sword",
-    "Gold"
-   ]
-  },
-  {
-   "id": "q3nc5du916ik00",
-   "cat": "This Monday in History",
-   "q": "On December 21: Nepal and the United Kingdom signed the first treaty that defined the international status of Nepal as an independent and a sovereign nation.\n\nIn what year did this happen?",
-   "answer": "1923",
-   "options": [
-    "1934",
-    "1923",
-    "1912",
-    "1915"
-   ]
-  },
-  {
-   "id": "q2aen0zt4284k0",
-   "cat": "Pop Culture",
-   "q": "What is the name of the city that The Flintstones is based in?",
-   "answer": "Bedrock",
-   "options": [
-    "Stoneville",
-    "Boulder City",
-    "Rockhampton",
-    "Bedrock"
-   ]
-  },
-  {
-   "id": "q17dulgq4f0yo0",
+   "id": "q10uvxn96xe800",
    "cat": "Maryland & Local",
-   "q": "Where in Maryland is Edgar Allan Poe buried?",
-   "answer": "Baltimore",
+   "q": "What were the names of the two ships that brought Maryland's first colonists in 1634?",
+   "answer": "The Ark and the Dove",
    "options": [
-    "Baltimore",
-    "Frederick",
-    "Annapolis",
-    "Ellicott City"
+    "The Nina and the Pinta",
+    "The Mayflower and the Speedwell",
+    "The Susan Constant and the Godspeed",
+    "The Ark and the Dove"
    ]
   },
   {
-   "id": "q35pgqxa2ycc00",
-   "cat": "Art & Mythology",
-   "q": "What is the name of the Japanese art of folding paper into decorative shapes and figures?",
-   "answer": "Origami",
+   "id": "q311e1l15uce00",
+   "cat": "Music Trivia",
+   "q": "Which of the following songs was not originally released by Sir Elton John? ",
+   "answer": "You'll Be In My Heart",
    "options": [
-    "Ukiyo-e",
-    "Sumi-e",
-    "Origami",
-    "Haiku"
+    "Candle in the Wind",
+    "Crocodile Rock",
+    "I Don't Wanna Go On With You Like That",
+    "You'll Be In My Heart"
    ]
   },
   {
-   "id": "q3j92qaa2ao000",
+   "id": "q4u98nt9hmj20",
    "cat": "This Monday in History",
-   "q": "On December 21: Moscow's Cathedral of the Immaculate Conception was consecrated.\n\nIn what year did this happen?",
-   "answer": "1911",
+   "q": "Which of these happened on December 28, 2009?",
+   "answer": "Tibetan dissident filmmaker Dhondup Wangchen was imprisoned for subversion by Chinese authorities after a secret trial.",
    "options": [
-    "1908",
-    "1898",
-    "1892",
-    "1911"
+    "An earthquake destroyed the city of Dvin, Armenia, resulting in about 30,000 casualties.",
+    "Tibetan dissident filmmaker Dhondup Wangchen was imprisoned for subversion by Chinese authorities after a secret trial.",
+    "The last confirmed sighting of the now-extinct huia occurred in the Tararua Range on New Zealand's North Island.",
+    "Niamey was selected as the capital of the Colony of Niger, replacing Zinder."
+   ],
+   "note": "Every option happened on this date, in different years."
+  },
+  {
+   "id": "q22mfjgndnoio0",
+   "cat": "Periodic Table",
+   "q": "What is the chemical symbol for Vanadium?",
+   "answer": "V",
+   "options": [
+    "Ge",
+    "As",
+    "V",
+    "Al"
+   ],
+   "elementN": 23
+  },
+  {
+   "id": "qawd4eyg5g040",
+   "cat": "Science",
+   "q": "The \"Tibia\" is found in which part of the body?",
+   "answer": "Leg",
+   "options": [
+    "Head",
+    "Leg",
+    "Hand",
+    "Arm"
    ]
   },
   {
-   "id": "qry01j1v6ggg0",
-   "cat": "Sports",
-   "q": "Which professional wrestler fell from the rafters to his death during a live Pay-Per-View event in 1999?",
-   "answer": "Owen Hart",
+   "id": "qxoj70cwqvsw0",
+   "cat": "This Monday in History",
+   "q": "On December 28: Portuguese conquest of the Gaza Empire: Portuguese cavalry officer Mouzinho de Albuquerque captured and deposed emperor Gungunhana, in what is now Mozambique.\n\nIn what year did this happen?",
+   "answer": "1895",
    "options": [
-    "Al Snow",
-    "Lex Luger",
-    "Chris Benoit",
-    "Owen Hart"
+    "1912",
+    "1916",
+    "1895",
+    "1874"
+   ]
+  },
+  {
+   "id": "qrzalpf1dnwg0",
+   "cat": "Geography",
+   "q": "Which nation claims ownership of Antarctica?",
+   "answer": "No one, but there are claims.",
+   "options": [
+    "United Nations",
+    "United States of America",
+    "No one, but there are claims.",
+    "Australia"
+   ]
+  },
+  {
+   "id": "ql0cpjxqe45s0",
+   "cat": "This Monday in History",
+   "q": "On December 28: Up to 1,000 lumber workers initiated a labor strike against the Virginia and Rainy Lake Lumber Company in Minnesota, United States, which lasted over a month.\n\nIn what year did this happen?",
+   "answer": "1916",
+   "options": [
+    "1925",
+    "1902",
+    "1916",
+    "1910"
+   ]
+  },
+  {
+   "id": "q2fr7tyhhf4is0",
+   "cat": "General Knowledge",
+   "q": "Which of the following blood component forms a plug at the site of injuries?",
+   "answer": "Platelets",
+   "options": [
+    "White blood cells",
+    "Red blood cells",
+    "Blood plasma",
+    "Platelets"
+   ]
+  },
+  {
+   "id": "q23ftqjjr4b280",
+   "cat": "Music Trivia",
+   "q": "What is the best selling album of all time from 1976 to 2018?",
+   "answer": "Thriller",
+   "options": [
+    "Abbey Road",
+    "The Dark Side of the Moon",
+    "Thriller",
+    "Back in Black"
    ]
   }
  ],
  "briefing": {
-  "from": "2026-12-13",
-  "to": "2026-12-19",
+  "from": "2026-12-20",
+  "to": "2026-12-26",
   "items": [
    {
     "category": "World",
     "emoji": "🌍",
-    "date": "2026-12-17",
-    "text": "A U.S. official says some Cuban leaders have asked the United States for help to leave the country amid an ongoing blockade, deepening economic crisis in the country, nationwide blackouts and the threat by the U.S. government of a military invasion.",
-    "topicUrl": "https://en.wikipedia.org/wiki/Cuba%E2%80%93United_States_relations",
-    "sourceUrl": "https://www.france24.com/en/live-news/20261217-some-cuba-leaders-have-asked-us-for-help-to-leave-country-us-official",
-    "sourceName": "AFP via France 24"
+    "date": "2026-12-26",
+    "text": "The Dominican Republic government seizes 70,000 gallons of fuel from the Comoros Islands-flagged merchant vessel Grace docked in Bajos de Haina, on the suspicion that it was bound for Cuba.",
+    "topicUrl": "https://en.wikipedia.org/wiki/2026_United_States_fuel_blockade_on_Cuba",
+    "sourceUrl": "https://apnews.com/article/cuba-diesel-seize-dominican-republic-dc44950b2b0bf90b9931e6a265db58d4",
+    "sourceName": "AP"
    },
    {
     "category": "World",
     "emoji": "🌍",
-    "date": "2026-12-15",
-    "text": "President Abelardo de la Espriella formally severs diplomatic relations with Cuba and Nicaragua, ordering both countries' diplomatic personnel to leave within 24 hours.",
-    "topicUrl": "https://en.wikipedia.org/wiki/Colombia%E2%80%93Cuba_relations",
-    "sourceUrl": "https://www.aljazeera.com/news/2026/12/15/colombia-cuts-ties-with-cuba-and-nicaragua-orders-diplomats-to-leave",
-    "sourceName": "Al Jazeera"
+    "date": "2026-12-23",
+    "text": "Saudi Arabia provides US$59.6 million (224 million SAR) in funding to Yemen's internationally-recognized government for economic stability and development in the country, and to strengthen state institutions, according to Yemeni president Rashad al-Alimi.",
+    "topicUrl": "https://en.wikipedia.org/wiki/Saudi_Arabia%E2%80%93Yemen_relations",
+    "sourceUrl": "https://english.alarabiya.net/News/middle-east/2026/12/23/saudi-arabia-provides-over-596-mln-in-fresh-budget-support-to-yemen",
+    "sourceName": "Al Arabiya"
    },
    {
     "category": "Politics",
     "emoji": "🏛️",
-    "date": "2026-12-17",
-    "text": "The Philippine Senate votes 15–4 with one abstention to convict vice president Sara Duterte for betrayal of public trust and culpable violation of the constitution, removing her from the position, and perpetually disqualifying her from holding public office.",
-    "topicUrl": "https://en.wikipedia.org/wiki/Impeachment_trial_of_Sara_Duterte",
-    "sourceUrl": "https://www.afp.com/en/senate-votes-oust-philippine-vp-duterte-office",
-    "sourceName": "AFP"
+    "date": "2026-12-23",
+    "text": "The Philippine Congress confirms senator Tito Sotto as vice president, succeeding Sara Duterte who was convicted by impeachment and removed from office.",
+    "topicUrl": "https://en.wikipedia.org/wiki/2026_Philippine_vice_presidential_confirmation",
+    "sourceUrl": "https://www.reuters.com/world/asia-pacific/philippine-congress-approves-vicente-sotto-vice-president-2026-12-23/",
+    "sourceName": "Reuters"
    },
    {
     "category": "Business",
     "emoji": "💼",
-    "date": "2026-12-14",
-    "text": "Indian prime minister Narendra Modi and United States president Donald Trump announce the signing of a US$500 billion trade deal between India and the U.S. during the G20 summit in Doral, Florida.",
-    "topicUrl": "https://en.wikipedia.org/wiki/2026_G20_Miami_summit",
-    "sourceUrl": "https://www.reuters.com/world/india/india-us-likely-sign-trade-deal-monday-afternoon-ani-reports-2026-12-14/",
-    "sourceName": "Reuters"
+    "date": "2026-12-23",
+    "text": "United States president Donald Trump announces that China and the U.S. have agreed to extend their trade truce under the Busan Agreement for six months, maintaining existing tariff rates until July 10, 2027.",
+    "topicUrl": "https://en.wikipedia.org/wiki/China%E2%80%93United_States_trade_war",
+    "sourceUrl": "https://www.afp.com/en/us-says-china-trade-truce-extended-until-july-10",
+    "sourceName": "AFP"
    },
    {
     "category": "Science & Tech",
     "emoji": "🔬",
-    "date": "2026-12-14",
-    "text": "Dubai crown prince Hamdan bin Mohammed Al Maktoum announces that Dubai, United Arab Emirates, has completed its first test flight of its electric flying taxi from Dubai International Airport to Dubai Marina.",
-    "topicUrl": "https://en.wikipedia.org/wiki/Crown_Prince_of_Dubai",
-    "sourceUrl": "https://www.khaleejtimes.com/uae/transport/dubai-air-taxi-flies-airport-to-dubai-marina-route-in-trial-flight-2",
-    "sourceName": "Khaleej Times"
+    "date": "2026-12-22",
+    "text": "SpaceX Starship lands Flight 16 at the Boca Chica spaceport in Texas, United States, successfully by propulsive landing tower catch, marking the first fully recovered superheavy rocket mission.",
+    "topicUrl": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+    "sourceUrl": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
+    "sourceName": "Space.com"
    },
    {
     "category": "Pop Culture",
     "emoji": "🎬",
-    "date": "2026-12-16",
-    "text": "Shadow library Anna's Archive announces the end of its operations following an enforcement action.",
-    "topicUrl": "https://en.wikipedia.org/wiki/Shadow_library",
-    "sourceUrl": "https://torrentfreak.com/annas-archive-shuts-down-following-apparent-enforcement-action/",
-    "sourceName": "TorrentFreak"
+    "date": "2026-12-22",
+    "text": "Rentrak reports that the North American box office will surpass $10 billion revenue mark for the first time since 2019, a year before the COVID-19 pandemic.",
+    "topicUrl": "https://en.wikipedia.org/wiki/Impact_of_the_COVID-19_pandemic_on_cinema",
+    "sourceUrl": "https://www.axios.com/2026/12/22/hollywood-domestic-box-office-10-billion",
+    "sourceName": "Axios"
    },
    {
     "category": "Pop Culture",
     "emoji": "🎬",
-    "date": "2026-12-14",
-    "text": "Merriam-Webster declares the word \"agency\" their word of the year for 2026.",
-    "topicUrl": "https://en.wikipedia.org/wiki/Merriam-Webster",
-    "sourceUrl": "https://apnews.com/article/merriam-webster-word-of-year-2026-agency-521f09e8a7aa486c13096bd8017b6b31",
-    "sourceName": "AP"
+    "date": "2026-12-20",
+    "text": "The Iranian Computer and Video Games Foundation announces that Iran has banned the sale of the American video game Grand Theft Auto VI in the country, joining Iraq in doing so.",
+    "topicUrl": "https://en.wikipedia.org/wiki/Censorship_in_Iran",
+    "sourceUrl": "https://www.cnn.com/2026/12/20/middleeast/iran-gta-vi-ban-intl",
+    "sourceName": "CNN"
    },
    {
     "category": "Sports",
     "emoji": "🏅",
-    "date": "2026-12-18",
-    "text": "In association football, Vancouver Whitecaps FC wins their first Major League Soccer championship after defeating the New England Revolution 1–0 at BC Place in Vancouver, Canada.",
-    "topicUrl": "https://en.wikipedia.org/wiki/MLS_Cup_2026",
-    "sourceUrl": "https://www.theguardian.com/football/2026/dec/18/mls-cup-vancovuer-whitecaps-new-england-revolution",
-    "sourceName": "The Guardian"
+    "date": "2026-12-22",
+    "text": "The National Basketball Association approves an expansion team in Las Vegas, Nevada, U.S., to an ownership group led by Nancy Walton Laurie and her husband Bill, to begin play in the 2029–30 season.",
+    "topicUrl": "https://en.wikipedia.org/wiki/Expansion_of_the_NBA",
+    "sourceUrl": "https://www.afp.com/en/nba-approves-las-vegas-expansion-franchise-tip-2029",
+    "sourceName": "AFP"
    },
    {
     "category": "Health & Environment",
     "emoji": "🩺",
-    "date": "2026-12-14",
-    "text": "The Peruvian health ministry declares a 90-day nationwide public health emergency following an increase in dengue infections associated with El Niño, having recorded 154,415 cases and 193 deaths in 2026 as of December 10.",
-    "topicUrl": "https://en.wikipedia.org/wiki/2026%E2%80%932027_El_Ni%C3%B1o_event",
-    "sourceUrl": "https://www.afp.com/en/peru-declares-90-day-health-emergency-over-dengue",
-    "sourceName": "AFP"
+    "date": "2026-12-23",
+    "text": "Kenya's Ministry of Health declares the country Ebola-free after forty-two days of no new infections.",
+    "topicUrl": "https://en.wikipedia.org/wiki/2026_Ebola_epidemic",
+    "sourceUrl": "https://www.dw.com/en/kenya-ebola-outbreak-over-says-health-ministry/a-80283318",
+    "sourceName": "DW"
    },
    {
     "category": "Law & Crime",
     "emoji": "⚖️",
-    "date": "2026-12-18",
-    "text": "A jury in the Manhattan federal court convicts U.S. soldier Gannon Ken Van Dyke of wire fraud for using insider knowledge to bet on the ousting of former Venezuelan president Nicolás Maduro and win over $400,000 on Polymarket. Van Dyke was acquitted of charges of four other charges related to fraud.",
-    "topicUrl": "https://en.wikipedia.org/wiki/2026_United_States_intervention_in_Venezuela",
-    "sourceUrl": "https://www.reuters.com/legal/government/us-soldier-convicted-trial-over-polymarket-bets-maduros-ouster-2026-12-18/",
-    "sourceName": "Reuters"
+    "date": "2026-12-26",
+    "text": "Three children and a woman are killed, and two more children are injured, in a mass stabbing at an apartment in St. Petersburg, Florida, United States. The perpetrator is arrested.",
+    "topicUrl": "https://en.wikipedia.org/wiki/2026_St._Petersburg%2C_Florida%2C_stabbing",
+    "sourceUrl": "https://apnews.com/article/florida-st-petersburg-stabbing-murder-family-4bed26151c7526eab594d798db4621fc",
+    "sourceName": "AP"
    }
   ]
  }
